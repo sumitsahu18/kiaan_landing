@@ -1,5 +1,6 @@
 "use client";
 
+import { useRef } from "react";
 import { motion } from "framer-motion";
 import {
   Activity,
@@ -7,6 +8,8 @@ import {
   Brain,
   Calendar,
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
   CreditCard,
   Database,
   FileText,
@@ -98,6 +101,58 @@ const FEATURED_SOFTWARE_CARDS = [
     ],
     demoHref: "https://clinic-pro.softwaredemolive.live/",
   },
+  {
+    title: "KI Dental Practice Portal",
+    category: "Dental & Aesthetic OS",
+    meta: "4 Role Portals",
+    statusLabel: "Cloud v4.2 Live",
+    badgeLabel: "3D Teeth Charting",
+    image:
+      "/images/top-selling/zealthos/images/ki-dental-practice-preview.png",
+    description:
+      "3D teeth & periodontal charting, AI voice notes, X-ray imaging, NHS claims & aesthetic clinic workflows.",
+    tags: [
+      "3D Teeth & Perio Chart",
+      "AI Voice & X-Ray",
+      "NHS & UDAs Claims",
+      "Aesthetics & PRP",
+    ],
+    demoHref: "https://dental-clinic.kiaansoftwaredemo.shop/",
+  },
+  {
+    title: "KareTrust Care Group",
+    category: "Care & Governance OS",
+    meta: "5 Role Portals",
+    statusLabel: "CQC / Audit Ready",
+    badgeLabel: "Complex Care Suite",
+    image: "/images/top-selling/zealthos/images/karetrust-care-preview.png",
+    description:
+      "Complex care operations, eMAR medication, care plans, risk assessments, HR & family hub portal.",
+    tags: [
+      "Care Plans & eMAR",
+      "Safeguarding & Risk",
+      "HR, Staff & Training",
+      "Family Hub & Audits",
+    ],
+    demoHref: "https://kiaansoftwaredemo.shop/healthcarebmount/login",
+  },
+  {
+    title: "Spine & Brain Institute CRM",
+    category: "Medical Growth & CRM",
+    meta: "10+ Modules",
+    statusLabel: "HIPAA CRM Live",
+    badgeLabel: "Executive Analytics",
+    image: "/images/top-selling/zealthos/images/msbi-crm-preview.png",
+    description:
+      "Healthcare marketing CRM with inbound leads, campaign ROI, CallRail tracking, reputation & vendor management.",
+    tags: [
+      "Marketing & Campaigns",
+      "Inbound Leads & ROI",
+      "Reputation & Vendors",
+      "CallRail & Integrations",
+    ],
+    demoHref: "https://msbi.kiaansoftwaredemo.shop/login",
+  },
 ];
 
 interface HeroProps {
@@ -111,6 +166,18 @@ export function Hero({
   mounted = false,
   onToggleTheme,
 }: HeroProps) {
+  const cardsScrollRef = useRef<HTMLDivElement>(null);
+
+  const scrollCards = (direction: "left" | "right") => {
+    const el = cardsScrollRef.current;
+    if (!el) return;
+    const offset = Math.max(el.clientWidth * 0.75, 300);
+    el.scrollBy({
+      left: direction === "left" ? -offset : offset,
+      behavior: "smooth",
+    });
+  };
+
   return (
     <section
       id="top"
@@ -410,18 +477,40 @@ export function Hero({
           </div>
         </div>
 
-        {/* FEATURED SOFTWARE CARDS — 4-COLUMN UNIQUE VERTICAL GRID */}
-        <div className="mt-5 grid w-full grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {FEATURED_SOFTWARE_CARDS.map((card) => (
-            <div
-              key={card.title}
-              className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border p-3 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-amber-300/50"
-              style={{
-                backgroundColor: "var(--surface-elevated)",
-                borderColor: "var(--border-strong)",
-                boxShadow: "var(--shadow-card)",
-              }}
-            >
+        {/* FEATURED SOFTWARE CARDS — HORIZONTAL SIDE-SCROLL CAROUSEL */}
+        <div className="relative mt-5 w-full">
+          <button
+            type="button"
+            onClick={() => scrollCards("left")}
+            aria-label="Scroll software cards left"
+            className="absolute -left-2 top-1/2 z-20 hidden -translate-y-1/2 items-center justify-center rounded-full border border-purple-300/35 bg-[#160f36]/90 p-2 text-white shadow-xl backdrop-blur-md transition hover:border-amber-300 hover:text-amber-300 sm:inline-flex cursor-pointer"
+          >
+            <ChevronLeft className="h-4 w-4" />
+          </button>
+
+          <button
+            type="button"
+            onClick={() => scrollCards("right")}
+            aria-label="Scroll software cards right"
+            className="absolute -right-2 top-1/2 z-20 hidden -translate-y-1/2 items-center justify-center rounded-full border border-purple-300/35 bg-[#160f36]/90 p-2 text-white shadow-xl backdrop-blur-md transition hover:border-amber-300 hover:text-amber-300 sm:inline-flex cursor-pointer"
+          >
+            <ChevronRight className="h-4 w-4" />
+          </button>
+
+          <div
+            ref={cardsScrollRef}
+            className="flex w-full snap-x snap-mandatory gap-4 overflow-x-auto pb-2 pt-1 scroll-smooth [scrollbar-width:thin]"
+          >
+            {FEATURED_SOFTWARE_CARDS.map((card) => (
+              <div
+                key={card.title}
+                className="group relative flex w-[84vw] shrink-0 snap-start flex-col justify-between overflow-hidden rounded-2xl border p-3 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-amber-300/50 sm:w-[calc(50%-8px)] lg:w-[calc(25%-12px)]"
+                style={{
+                  backgroundColor: "var(--surface-elevated)",
+                  borderColor: "var(--border-strong)",
+                  boxShadow: "var(--shadow-card)",
+                }}
+              >
               {/* Subtle top-edge gradient glow */}
               <div
                 aria-hidden="true"
@@ -531,7 +620,8 @@ export function Hero({
                 </a>
               </div>
             </div>
-          ))}
+            ))}
+          </div>
         </div>
 
         {/* "WHAT YOU WILL GET?" — 6-CARD FEATURE GRID */}
