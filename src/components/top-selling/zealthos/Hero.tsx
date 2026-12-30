@@ -79,7 +79,7 @@ export function Hero({
       className="bg-cosmic-hero relative overflow-x-clip pb-10 sm:pb-12"
     >
       {/* UPPER HERO BANNER WITH BACKGROUND IMAGE */}
-      <div className="relative overflow-hidden border-b border-purple-400/15 py-5 sm:py-6 lg:py-7">
+      <div className="relative overflow-hidden border-b border-purple-400/15 py-3 sm:py-3.5 lg:py-4">
         <img
           src="/images/top-selling/zealthos/images/hero-clinic.jpg"
           alt=""
@@ -96,8 +96,8 @@ export function Hero({
         />
 
         <div className="relative z-10 w-full px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-20">
-          <div className="mb-3 flex flex-wrap items-center justify-between gap-2.5">
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-amber-300 to-yellow-400 px-3 py-1 text-[11.5px] font-extrabold text-slate-950 shadow-[0_8px_24px_-6px_rgba(250,204,21,0.6)]">
+          <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2">
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-amber-300 to-yellow-400 px-2.5 py-0.5 text-[11px] font-extrabold text-slate-950 shadow-[0_8px_24px_-6px_rgba(250,204,21,0.6)]">
               <Sparkles className="h-3 w-3" />
               <span>Healthcare Practice Cloud • KIAAN Technology</span>
             </div>
@@ -107,16 +107,16 @@ export function Hero({
                 type="button"
                 onClick={onToggleTheme}
                 aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-white/25 bg-slate-950/65 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-md transition-all cursor-pointer hover:bg-slate-950/85"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-white/25 bg-slate-950/65 px-2.5 py-1 text-[11.5px] font-semibold text-white backdrop-blur-md transition-all cursor-pointer hover:bg-slate-950/85"
               >
                 {mounted && theme === "light" ? (
                   <>
-                    <Moon size={14} className="text-purple-300" />
+                    <Moon size={13} className="text-purple-300" />
                     <span>Dark</span>
                   </>
                 ) : (
                   <>
-                    <Sun size={14} className="text-amber-300" />
+                    <Sun size={13} className="text-amber-300" />
                     <span>Light</span>
                   </>
                 )}
@@ -124,16 +124,16 @@ export function Hero({
             )}
           </div>
 
-          <div className="grid items-center gap-6 lg:min-h-[300px] lg:grid-cols-12 lg:gap-8">
+          <div className="grid items-center gap-4 lg:grid-cols-12 lg:gap-6">
             {/* LEFT COLUMN */}
             <motion.div
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45 }}
-              className="min-w-0 lg:col-span-6"
+              className="min-w-0 lg:col-span-7"
             >
               <h1
-                className="text-[clamp(1.6rem,3vw,2.5rem)] font-extrabold leading-[1.1] tracking-[-0.025em]"
+                className="text-[clamp(1.35rem,2.35vw,1.95rem)] font-extrabold leading-[1.08] tracking-[-0.025em]"
                 style={{ color: "var(--text-main)" }}
               >
                 Complete Healthcare Practice Software{" "}
@@ -143,7 +143,7 @@ export function Hero({
               </h1>
 
               <p
-                className="mt-2.5 max-w-2xl text-[13.5px] leading-[1.55] sm:text-[15px]"
+                className="mt-1.5 max-w-2xl text-[12.5px] leading-[1.45] sm:text-[13.5px]"
                 style={{ color: "var(--text-muted)" }}
               >
                 Appointments, AI-assisted SOAP notes, NDIS &amp; Medicare EPC
@@ -151,27 +151,27 @@ export function Hero({
                 — unified in one calm workspace.
               </p>
 
-              <ul className="mt-3 grid grid-cols-1 gap-x-4 gap-y-1.5 sm:grid-cols-2">
+              <ul className="mt-2 grid grid-cols-1 gap-x-3 gap-y-0.5 sm:grid-cols-2 xl:grid-cols-3">
                 {HERO_CHECKLIST.map((item) => (
                   <li
                     key={item}
-                    className="flex items-start gap-1.5 text-[12.5px] font-medium sm:text-[13px]"
+                    className="flex items-start gap-1.5 text-[11.5px] font-medium"
                     style={{ color: "var(--text-main)" }}
                   >
-                    <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-400" />
+                    <CheckCircle2 className="mt-0.5 h-3 w-3 shrink-0 text-emerald-400" />
                     <span>{item}</span>
                   </li>
                 ))}
               </ul>
 
-              <div className="mt-4 flex flex-col gap-2.5 sm:flex-row sm:items-center">
+              <div className="mt-2.5 flex flex-wrap items-center gap-2">
                 <a
                   href={BRAND.liveDemoHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="gold-button inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-[13.5px] font-extrabold"
+                  className="gold-button inline-flex items-center justify-center gap-1.5 rounded-lg px-4 py-1.5 text-[12.5px] font-extrabold"
                 >
-                  <Play className="h-3.5 w-3.5 fill-current" />
+                  <Play className="h-3 w-3 fill-current" />
                   <span>Live Demo</span>
                 </a>
 
@@ -179,104 +179,82 @@ export function Hero({
                   href={BRAND.whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="pink-purple-button inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-[13.5px] font-bold"
+                  className="pink-purple-button inline-flex items-center justify-center gap-1.5 rounded-lg px-4 py-1.5 text-[12.5px] font-bold"
                 >
                   <span>Request Consultation</span>
-                  <ArrowRight className="h-4 w-4" />
+                  <ArrowRight className="h-3.5 w-3.5" />
                 </a>
               </div>
             </motion.div>
 
-            {/* RIGHT COLUMN: Multi-Device Mockup + Platform Pills */}
+            {/* RIGHT COLUMN: Compact Device Mockup + Platform Pills */}
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.08 }}
-              className="relative min-w-0 lg:col-span-6"
+              className="relative min-w-0 lg:col-span-5"
             >
-              <div className="relative mx-auto max-w-[540px] pb-2 pt-0 lg:ml-auto lg:mr-0">
-              <div className="ml-auto hidden w-[58%] rounded-xl border border-white/20 bg-white/95 p-2 text-slate-900 shadow-2xl sm:block">
-                <div className="mb-1.5 flex items-center justify-between border-b border-slate-200 pb-1">
-                  <div className="flex items-center gap-1">
-                    <span className="h-1.5 w-1.5 rounded-full bg-rose-400" />
-                    <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                  </div>
-                  <span className="text-[9.5px] font-semibold text-slate-400">
-                    clinic.kiaanhealth.in
-                  </span>
-                </div>
-                <div className="rounded-lg bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50 p-2">
-                  <p className="text-[10.5px] font-extrabold text-indigo-950">
-                    Online Clinic Booking
-                  </p>
-                  <p className="mt-0.5 text-[9.5px] text-slate-600">
-                    Physio • Psychology • Podiatry • Telehealth
-                  </p>
-                </div>
-              </div>
-
-              <div className="relative z-10 sm:-mt-10 sm:w-[82%] rounded-2xl border border-purple-300/30 bg-[#140e32] p-1.5 shadow-[0_28px_70px_-15px_rgba(0,0,0,0.85)]">
-                <div className="overflow-hidden rounded-xl bg-slate-50 text-slate-900">
-                  <div className="flex items-center justify-between bg-[#1e1548] px-3.5 py-2 text-white">
-                    <div className="flex items-center gap-2">
-                      <span className="h-2 w-2 rounded-full bg-emerald-400" />
-                      <span className="text-[11px] font-bold tracking-tight">
+              <div className="relative mx-auto max-w-[460px] pb-1 pt-0 lg:ml-auto lg:mr-0">
+              <div className="relative z-10 sm:w-[84%] rounded-xl border border-purple-300/30 bg-[#140e32] p-1 shadow-[0_18px_45px_-12px_rgba(0,0,0,0.85)]">
+                <div className="overflow-hidden rounded-lg bg-slate-50 text-slate-900">
+                  <div className="flex items-center justify-between bg-[#1e1548] px-3 py-1 text-white">
+                    <div className="flex items-center gap-1.5">
+                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                      <span className="text-[10px] font-bold tracking-tight">
                         KIAAN HealthOS — Dashboard
                       </span>
                     </div>
-                    <span className="rounded-full bg-white/10 px-2 py-0.5 text-[9px] font-semibold text-amber-300">
+                    <span className="rounded-full bg-white/10 px-1.5 py-0.5 text-[8.5px] font-semibold text-amber-300">
                       AES-256 Live
                     </span>
                   </div>
 
-                  <div className="grid grid-cols-12 gap-2.5 p-3">
-                    <div className="col-span-3 hidden space-y-1.5 rounded-lg bg-[#1b1340] p-2 text-[9.5px] font-medium text-slate-300 sm:block">
-                      <div className="rounded bg-purple-600/80 px-2 py-1 font-bold text-white">
+                  <div className="grid grid-cols-12 gap-2 p-2">
+                    <div className="col-span-3 hidden space-y-1 rounded-md bg-[#1b1340] p-1.5 text-[8.5px] font-medium text-slate-300 sm:block">
+                      <div className="rounded bg-purple-600/80 px-1.5 py-0.5 font-bold text-white">
                         Dashboard
                       </div>
-                      <div className="px-2 py-1">Schedule</div>
-                      <div className="px-2 py-1">AI Scribe</div>
-                      <div className="px-2 py-1">NDIS / EPC</div>
-                      <div className="px-2 py-1">Clients</div>
+                      <div className="px-1.5 py-0.5">Schedule</div>
+                      <div className="px-1.5 py-0.5">AI Scribe</div>
+                      <div className="px-1.5 py-0.5">NDIS / EPC</div>
                     </div>
 
-                    <div className="col-span-12 space-y-2.5 sm:col-span-9">
-                      <div className="grid grid-cols-3 gap-2">
-                        <div className="rounded-lg bg-white p-2 shadow-sm ring-1 ring-slate-200/70">
-                          <div className="text-[9px] font-semibold text-slate-500">
+                    <div className="col-span-12 space-y-1.5 sm:col-span-9">
+                      <div className="grid grid-cols-3 gap-1.5">
+                        <div className="rounded-md bg-white p-1.5 shadow-sm ring-1 ring-slate-200/70">
+                          <div className="text-[8px] font-semibold text-slate-500">
                             Appointments
                           </div>
-                          <div className="mt-0.5 text-[14px] font-extrabold text-indigo-950">
+                          <div className="text-[12px] font-extrabold text-indigo-950">
                             2,420
                           </div>
                         </div>
-                        <div className="rounded-lg bg-white p-2 shadow-sm ring-1 ring-slate-200/70">
-                          <div className="text-[9px] font-semibold text-slate-500">
+                        <div className="rounded-md bg-white p-1.5 shadow-sm ring-1 ring-slate-200/70">
+                          <div className="text-[8px] font-semibold text-slate-500">
                             SOAP Notes
                           </div>
-                          <div className="mt-0.5 text-[14px] font-extrabold text-purple-700">
+                          <div className="text-[12px] font-extrabold text-purple-700">
                             1,180
                           </div>
                         </div>
-                        <div className="rounded-lg bg-emerald-50 p-2 shadow-sm ring-1 ring-emerald-200">
-                          <div className="text-[9px] font-semibold text-emerald-700">
+                        <div className="rounded-md bg-emerald-50 p-1.5 shadow-sm ring-1 ring-emerald-200">
+                          <div className="text-[8px] font-semibold text-emerald-700">
                             Claim Ready
                           </div>
-                          <div className="mt-0.5 text-[14px] font-extrabold text-emerald-700">
+                          <div className="text-[12px] font-extrabold text-emerald-700">
                             98.4%
                           </div>
                         </div>
                       </div>
 
-                      <div className="rounded-lg bg-white p-2.5 shadow-sm ring-1 ring-slate-200/70">
-                        <div className="mb-1 flex items-center justify-between text-[9.5px] font-bold text-slate-700">
+                      <div className="rounded-md bg-white p-1.5 shadow-sm ring-1 ring-slate-200/70">
+                        <div className="mb-0.5 flex items-center justify-between text-[8.5px] font-bold text-slate-700">
                           <span>Clinic Utilization Trend</span>
                           <span className="text-emerald-600">+24% this month</span>
                         </div>
                         <svg
-                          viewBox="0 0 260 64"
-                          className="h-14 w-full"
+                          viewBox="0 0 260 44"
+                          className="h-8 w-full"
                           aria-hidden="true"
                         >
                           <defs>
@@ -286,11 +264,11 @@ export function Hero({
                             </linearGradient>
                           </defs>
                           <path
-                            d="M0 54 C30 48, 55 30, 85 34 C115 38, 140 16, 170 22 C200 28, 225 10, 260 12 L260 64 L0 64 Z"
+                            d="M0 38 C30 34, 55 20, 85 24 C115 28, 140 12, 170 16 C200 20, 225 8, 260 10 L260 44 L0 44 Z"
                             fill="url(#zChartGrad)"
                           />
                           <path
-                            d="M0 54 C30 48, 55 30, 85 34 C115 38, 140 16, 170 22 C200 28, 225 10, 260 12"
+                            d="M0 38 C30 34, 55 20, 85 24 C115 28, 140 12, 170 16 C200 20, 225 8, 260 10"
                             fill="none"
                             stroke="#7c3aed"
                             strokeWidth="2.5"
@@ -302,48 +280,46 @@ export function Hero({
                 </div>
               </div>
 
-              <div className="absolute -bottom-1 right-0 z-20 hidden w-[150px] rounded-[22px] border-2 border-purple-200/40 bg-[#120b2e] p-1.5 shadow-2xl sm:block">
-                <div className="overflow-hidden rounded-[16px] bg-white text-slate-900">
-                  <div className="bg-gradient-to-r from-indigo-600 to-purple-600 px-3 py-2.5 text-white">
-                    <div className="text-[9px] opacity-85">Hello,</div>
-                    <div className="text-[11px] font-extrabold">Dr. Sharma 👋</div>
+              <div className="absolute -bottom-1 right-0 z-20 hidden w-[118px] rounded-[16px] border-2 border-purple-200/40 bg-[#120b2e] p-1 shadow-2xl sm:block">
+                <div className="overflow-hidden rounded-[12px] bg-white text-slate-900">
+                  <div className="bg-gradient-to-r from-indigo-600 to-purple-600 px-2 py-1.5 text-white">
+                    <div className="text-[8px] opacity-85">Hello,</div>
+                    <div className="text-[9.5px] font-extrabold">Dr. Sharma 👋</div>
                   </div>
-                  <div className="grid grid-cols-2 gap-1.5 p-2 text-center">
-                    <div className="rounded-lg bg-indigo-50 p-1.5">
-                      <Calendar className="mx-auto h-3.5 w-3.5 text-indigo-600" />
-                      <div className="mt-1 text-[8.5px] font-bold">Schedule</div>
+                  <div className="grid grid-cols-2 gap-1 p-1.5 text-center">
+                    <div className="rounded bg-indigo-50 p-1">
+                      <Calendar className="mx-auto h-3 w-3 text-indigo-600" />
+                      <div className="mt-0.5 text-[7.5px] font-bold">Schedule</div>
                     </div>
-                    <div className="rounded-lg bg-purple-50 p-1.5">
-                      <Sparkles className="mx-auto h-3.5 w-3.5 text-purple-600" />
-                      <div className="mt-1 text-[8.5px] font-bold">AI Scribe</div>
+                    <div className="rounded bg-purple-50 p-1">
+                      <Sparkles className="mx-auto h-3 w-3 text-purple-600" />
+                      <div className="mt-0.5 text-[7.5px] font-bold">AI Scribe</div>
                     </div>
-                    <div className="rounded-lg bg-emerald-50 p-1.5">
-                      <Users className="mx-auto h-3.5 w-3.5 text-emerald-600" />
-                      <div className="mt-1 text-[8.5px] font-bold">Clients</div>
+                    <div className="rounded bg-emerald-50 p-1">
+                      <Users className="mx-auto h-3 w-3 text-emerald-600" />
+                      <div className="mt-0.5 text-[7.5px] font-bold">Clients</div>
                     </div>
-                    <div className="rounded-lg bg-amber-50 p-1.5">
-                      <CreditCard className="mx-auto h-3.5 w-3.5 text-amber-600" />
-                      <div className="mt-1 text-[8.5px] font-bold">Claims</div>
+                    <div className="rounded bg-amber-50 p-1">
+                      <CreditCard className="mx-auto h-3 w-3 text-amber-600" />
+                      <div className="mt-0.5 text-[7.5px] font-bold">Claims</div>
                     </div>
                   </div>
                 </div>
               </div>
             </div>
 
-            <div className="mt-2.5 grid grid-cols-2 gap-2 sm:grid-cols-5">
-              {PLATFORM_PILLS.map((pill, idx) => {
+            <div className="mt-2 flex flex-wrap items-center justify-between gap-1.5">
+              {PLATFORM_PILLS.map((pill) => {
                 const Icon = pill.icon;
                 return (
                   <div
                     key={pill.label}
-                    className={`flex flex-col items-center justify-center rounded-xl border border-white/15 bg-white/95 px-2 py-1.5 text-center shadow-md ${
-                      idx === PLATFORM_PILLS.length - 1 ? "col-span-2 sm:col-span-1" : ""
-                    }`}
+                    className="flex flex-1 min-w-[82px] items-center justify-center gap-1.5 rounded-lg border border-white/15 bg-white/95 px-2 py-1 text-center shadow-sm"
                   >
-                    <div className={`rounded-lg p-1 ${pill.tone}`}>
-                      <Icon className="h-3.5 w-3.5" />
+                    <div className={`rounded p-0.5 ${pill.tone}`}>
+                      <Icon className="h-3 w-3" />
                     </div>
-                    <span className="mt-1 text-[10.5px] font-bold text-slate-900">
+                    <span className="text-[10px] font-bold text-slate-900 whitespace-nowrap">
                       {pill.label}
                     </span>
                   </div>
@@ -358,7 +334,7 @@ export function Hero({
       {/* LOWER HERO CONTENT (NO BACKGROUND IMAGE) */}
       <div className="relative z-10 w-full px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-20">
         {/* CENTERPIECE SPECIAL OFFER PRICING BANNER — FULL WIDTH */}
-        <div className="relative mt-8 w-full sm:mt-10">
+        <div className="relative mt-5 w-full sm:mt-6">
           <div className="relative flex w-full flex-col items-center justify-between gap-4 overflow-hidden rounded-2xl border border-purple-400/35 bg-gradient-to-r from-[#1d1148] via-[#2b1763] to-[#1d1148] px-4 py-5 text-center shadow-[0_24px_60px_-15px_rgba(124,58,237,0.55)] sm:flex-row sm:px-10 sm:py-6 sm:text-left">
             <div className="inline-flex shrink-0 -rotate-2 items-center gap-2 rounded-xl bg-gradient-to-br from-rose-500 to-red-600 px-5 py-3 text-white shadow-lg">
               <Sparkles className="h-4 w-4 text-amber-200" />
