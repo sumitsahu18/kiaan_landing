@@ -242,6 +242,8 @@ export const navLinks = [
                     { name: 'Logistics OS & WMS Software', href: '/top-selling/logistics-wms' },
                     { name: 'MedCare Clinical & Billing Platform', href: '/top-selling/medcare-billing' },
                     { name: 'Allied Health Practice Management', href: '/top-selling/zealthos-allied-health' },
+                    { name: 'Loan and Finance Software', href: '/top-selling/loan-and-finance' },
+                    { name: 'Human Resources Management', href: '/top-selling/human-resource-management' },
                 ],
             },
             { name: 'Custom SaaS Development', href: '/services/saas-development' },

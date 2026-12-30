@@ -67,43 +67,45 @@ export default function SpecialOfferSection() {
       className="relative py-6 lg:py-8 overflow-hidden scroll-mt-24"
       style={{ backgroundColor: "var(--g-bg-offer)" }}
     >
-      {/* 1. Full-Screen Width, Compact-Height Special Offer Price Banner */}
-      <div
-        className="relative z-10 w-full mb-6 border-y border-[#FF4D1C]/30 bg-gradient-to-r from-[#090A0D] via-[#24100B] to-[#090A0D] text-white"
-        style={{ boxShadow: "var(--g-shadow-offer-bar)" }}
-      >
-        <div className="w-full px-4 sm:px-8 lg:px-12 py-3.5 sm:py-4">
-          <div className="flex flex-col lg:flex-row items-center justify-between gap-3 lg:gap-6">
-            {/* Left: Angled Ribbon + Title */}
-            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3">
-              <div
-                className="inline-flex -rotate-2 items-center gap-1.5 px-3.5 py-1 rounded-lg bg-[#FF4D1C] text-white g-font-display text-xs font-bold uppercase tracking-wider shrink-0"
-                style={{ boxShadow: "var(--g-shadow-ember-glow)" }}
-              >
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>Special Offer</span>
+      {/* 1. Contained, Compact-Height Special Offer Price Banner */}
+      <div className="g-section-container relative z-10 mb-6">
+        <div
+          className="w-full rounded-2xl border border-[#FF4D1C]/30 bg-gradient-to-r from-[#090A0D] via-[#24100B] to-[#090A0D] text-white"
+          style={{ boxShadow: "var(--g-shadow-offer-bar)" }}
+        >
+          <div className="w-full px-4 sm:px-6 lg:px-8 py-3.5 sm:py-4">
+            <div className="flex flex-col lg:flex-row items-center justify-between gap-3 lg:gap-6">
+              {/* Left: Angled Ribbon + Title */}
+              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3">
+                <div
+                  className="inline-flex -rotate-2 items-center gap-1.5 px-3.5 py-1 rounded-lg bg-[#FF4D1C] text-white g-font-display text-xs font-bold uppercase tracking-wider shrink-0"
+                  style={{ boxShadow: "var(--g-shadow-ember-glow)" }}
+                >
+                  <Sparkles className="w-3.5 h-3.5" />
+                  <span>Special Offer</span>
+                </div>
+                <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.12em] text-stone-200 text-center lg:text-left">
+                  Complete {siteConfig.productName} Package at Just
+                </p>
               </div>
-              <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.12em] text-stone-200 text-center lg:text-left">
-                Complete {siteConfig.productName} Package at Just
-              </p>
-            </div>
 
-            {/* Center: Bold Price */}
-            <div className="flex items-center justify-center">
-              <span className="g-font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-amber-400 leading-none">
-                ₹15,000 – ₹25,000
-              </span>
-            </div>
+              {/* Center: Bold Price */}
+              <div className="flex items-center justify-center">
+                <span className="g-font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-amber-400 leading-none">
+                  ₹15,000 – ₹25,000
+                </span>
+              </div>
 
-            {/* Right: Actual Value + Save Badge */}
-            <div className="flex flex-wrap items-center justify-center lg:justify-end gap-2.5 shrink-0">
-              <span className="text-xs sm:text-sm text-stone-400">
-                Actual Value:{" "}
-                <span className="line-through text-stone-300 font-semibold">₹50,000+</span>
-              </span>
-              <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#FF4D1C]/20 border border-[#FF4D1C]/50 text-[#FF6E42] text-xs font-bold tracking-wide">
-                Save Up to 70%
-              </span>
+              {/* Right: Actual Value + Save Badge */}
+              <div className="flex flex-wrap items-center justify-center lg:justify-end gap-2.5 shrink-0">
+                <span className="text-xs sm:text-sm text-stone-400">
+                  Actual Value:{" "}
+                  <span className="line-through text-stone-300 font-semibold">₹50,000+</span>
+                </span>
+                <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#FF4D1C]/20 border border-[#FF4D1C]/50 text-[#FF6E42] text-xs font-bold tracking-wide">
+                  Save Up to 70%
+                </span>
+              </div>
             </div>
           </div>
         </div>
