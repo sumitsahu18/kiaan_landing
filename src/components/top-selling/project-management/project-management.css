@@ -1,0 +1,165 @@
+.pm-lp,
+.pm-lp[data-theme="light"] {
+  --pm-bg-page: #faf9f7;
+  --pm-bg-section-alt: #f3f0ea;
+  --pm-bg-card: #ffffff;
+  --pm-bg-card-muted: #f5f2ec;
+  --pm-bg-input: #faf9f7;
+
+  --pm-text-primary: #1a1714;
+  --pm-text-secondary: #4a433b;
+  --pm-text-muted: #72685d;
+
+  --pm-border-subtle: #e5dfd5;
+  --pm-border-strong: #cfc6b8;
+
+  --pm-accent: #d97706;
+  --pm-accent-hover: #b45309;
+  --pm-accent-soft: #fffbeb;
+  --pm-accent-border: #fde68a;
+
+  --pm-shadow-card: 0 4px 20px rgba(26, 23, 20, 0.06);
+  --pm-shadow-card-hover: 0 14px 34px rgba(217, 119, 6, 0.16);
+
+  --pm-font-display: "Space Grotesk", var(--font-manrope), system-ui, sans-serif;
+  --pm-font-body: "Plus Jakarta Sans", var(--font-manrope), system-ui, sans-serif;
+
+  background-color: var(--pm-bg-page);
+  color: var(--pm-text-primary);
+  font-family: var(--pm-font-body);
+  overflow-x: clip;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.pm-lp[data-theme="dark"] {
+  --pm-bg-page: #12100d;
+  --pm-bg-section-alt: #191612;
+  --pm-bg-card: #211d17;
+  --pm-bg-card-muted: #29241c;
+  --pm-bg-input: #16130f;
+
+  --pm-text-primary: #faf7f2;
+  --pm-text-secondary: #d4cdc3;
+  --pm-text-muted: #9e9488;
+
+  --pm-border-subtle: #332c23;
+  --pm-border-strong: #473e32;
+
+  --pm-accent: #f59e0b;
+  --pm-accent-hover: #fbbf24;
+  --pm-accent-soft: rgba(245, 158, 11, 0.14);
+  --pm-accent-border: rgba(251, 191, 36, 0.34);
+
+  --pm-shadow-card: 0 8px 28px rgba(0, 0, 0, 0.38);
+  --pm-shadow-card-hover: 0 16px 40px rgba(245, 158, 11, 0.22);
+}
+
+.pm-lp .pm-font-display {
+  font-family: var(--pm-font-display);
+}
+
+.pm-lp .pm-container {
+  max-width: 90rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  width: 100%;
+}
+
+@media (min-width: 640px) {
+  .pm-lp .pm-container {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .pm-lp .pm-container {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+.pm-lp .pm-grid-pattern {
+  background-image:
+    linear-gradient(rgba(245, 158, 11, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(245, 158, 11, 0.08) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.pm-lp .pm-btn-primary {
+  background: var(--pm-accent);
+  color: #12100d;
+  border: 1px solid transparent;
+  padding: 11px 22px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 13.5px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+}
+
+.pm-lp .pm-btn-primary:hover {
+  background: var(--pm-accent-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(217, 119, 6, 0.34);
+}
+
+.pm-lp .pm-btn-outline {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  padding: 11px 22px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 13.5px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+}
+
+.pm-lp .pm-btn-outline:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.pm-lp .pm-card {
+  background: var(--pm-bg-card);
+  border: 1px solid var(--pm-border-subtle);
+  border-radius: 16px;
+  box-shadow: var(--pm-shadow-card);
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
+}
+
+.pm-lp .pm-card:hover {
+  border-color: var(--pm-accent);
+  box-shadow: var(--pm-shadow-card-hover);
+  transform: translateY(-2px);
+}
+
+.pm-lp .pm-icon-box {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--pm-accent-soft);
+  border: 1px solid var(--pm-accent-border);
+  color: var(--pm-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.22s ease;
+}
+
+.pm-lp .pm-card:hover .pm-icon-box {
+  background: var(--pm-accent);
+  border-color: var(--pm-accent);
+  color: #12100d;
+}

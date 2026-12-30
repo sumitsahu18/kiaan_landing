@@ -244,6 +244,8 @@ export const navLinks = [
                     { name: 'Allied Health Practice Management', href: '/top-selling/zealthos-allied-health' },
                     { name: 'Loan and Finance Software', href: '/top-selling/loan-and-finance' },
                     { name: 'Human Resources Management', href: '/top-selling/human-resource-management' },
+                    { name: 'Business CRM Software', href: '/top-selling/business-crm' },
+                    { name: 'Project Management', href: '/top-selling/project-management' },
                 ],
             },
             { name: 'Custom SaaS Development', href: '/services/saas-development' },
