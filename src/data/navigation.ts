@@ -241,6 +241,8 @@ export const navLinks = [
                     { name: 'Employee Monitoring Software', href: '/top-selling/employee-monitoring' },
                     { name: 'Warehouse Management', href: '/top-selling/logistics-wms' },
                     { name: 'Medical Billing & Clinical Platform', href: '/top-selling/zealthos-allied-health' },
+                    { name: 'Loan and Finance Software', href: '/top-selling/loan-and-finance' },
+                    { name: 'Human Resources Management', href: '/top-selling/human-resource-management' },
                 ],
             },
             { name: 'Custom SaaS Development', href: '/services/saas-development' },

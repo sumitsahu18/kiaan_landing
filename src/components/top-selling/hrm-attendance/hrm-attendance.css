@@ -1,0 +1,167 @@
+.hrm-lp,
+.hrm-lp[data-theme="light"] {
+  --hm-bg-page: #f7f8fc;
+  --hm-bg-section-alt: #eef0f9;
+  --hm-bg-card: #ffffff;
+  --hm-bg-card-muted: #f0f2fb;
+  --hm-bg-input: #f7f8fc;
+
+  --hm-text-primary: #11102a;
+  --hm-text-secondary: #3f3d63;
+  --hm-text-muted: #67658c;
+
+  --hm-border-subtle: #dde0f0;
+  --hm-border-strong: #c2c6e2;
+
+  --hm-accent: #4f46e5;
+  --hm-accent-hover: #4338ca;
+  --hm-accent-soft: #eef2ff;
+  --hm-accent-border: #c7d2fe;
+  --hm-sky: #0284c7;
+
+  --hm-shadow-card: 0 4px 20px rgba(17, 16, 42, 0.06);
+  --hm-shadow-card-hover: 0 14px 34px rgba(79, 70, 229, 0.14);
+
+  --hm-font-display: "Space Grotesk", var(--font-manrope), system-ui, sans-serif;
+  --hm-font-body: "Plus Jakarta Sans", var(--font-manrope), system-ui, sans-serif;
+
+  background-color: var(--hm-bg-page);
+  color: var(--hm-text-primary);
+  font-family: var(--hm-font-body);
+  overflow-x: clip;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.hrm-lp[data-theme="dark"] {
+  --hm-bg-page: #0a0919;
+  --hm-bg-section-alt: #100e26;
+  --hm-bg-card: #161433;
+  --hm-bg-card-muted: #1d1a40;
+  --hm-bg-input: #0e0c21;
+
+  --hm-text-primary: #f4f3ff;
+  --hm-text-secondary: #cbc9e8;
+  --hm-text-muted: #9895bd;
+
+  --hm-border-subtle: #282452;
+  --hm-border-strong: #393470;
+
+  --hm-accent: #6366f1;
+  --hm-accent-hover: #818cf8;
+  --hm-accent-soft: rgba(99, 102, 241, 0.16);
+  --hm-accent-border: rgba(129, 140, 248, 0.35);
+  --hm-sky: #38bdf8;
+
+  --hm-shadow-card: 0 8px 28px rgba(0, 0, 0, 0.36);
+  --hm-shadow-card-hover: 0 16px 40px rgba(99, 102, 241, 0.22);
+}
+
+.hrm-lp .hm-font-display {
+  font-family: var(--hm-font-display);
+}
+
+.hrm-lp .hm-container {
+  max-width: 90rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  width: 100%;
+}
+
+@media (min-width: 640px) {
+  .hrm-lp .hm-container {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hrm-lp .hm-container {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+.hrm-lp .hm-grid-pattern {
+  background-image:
+    linear-gradient(rgba(99, 102, 241, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(99, 102, 241, 0.08) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.hrm-lp .hm-btn-primary {
+  background: var(--hm-accent);
+  color: #ffffff;
+  border: 1px solid transparent;
+  padding: 11px 22px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 13.5px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+}
+
+.hrm-lp .hm-btn-primary:hover {
+  background: var(--hm-accent-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(79, 70, 229, 0.34);
+}
+
+.hrm-lp .hm-btn-outline {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  padding: 11px 22px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 13.5px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+}
+
+.hrm-lp .hm-btn-outline:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.hrm-lp .hm-card {
+  background: var(--hm-bg-card);
+  border: 1px solid var(--hm-border-subtle);
+  border-radius: 16px;
+  box-shadow: var(--hm-shadow-card);
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
+}
+
+.hrm-lp .hm-card:hover {
+  border-color: var(--hm-accent);
+  box-shadow: var(--hm-shadow-card-hover);
+  transform: translateY(-2px);
+}
+
+.hrm-lp .hm-icon-box {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--hm-accent-soft);
+  border: 1px solid var(--hm-accent-border);
+  color: var(--hm-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.22s ease;
+}
+
+.hrm-lp .hm-card:hover .hm-icon-box {
+  background: var(--hm-accent);
+  border-color: var(--hm-accent);
+  color: #ffffff;
+}
