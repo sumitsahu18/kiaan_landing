@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useRef } from "react";
 import { motion } from "framer-motion";
 import {
   ArrowRight,
@@ -9,41 +9,23 @@ import {
   ShieldCheck,
   BarChart3,
   Clock,
-  TrendingUp,
-  Users,
-  Laptop,
-  Smartphone,
   CheckCircle2,
-  ExternalLink,
+  ChevronLeft,
+  ChevronRight,
+  Play,
+  Sun,
+  Moon,
 } from "lucide-react";
 
 const LIVE_DEMO_URL = "https://kiaansoftwaredemo.shop/empmonitoring";
 
-const HERO_PILLARS = [
-  {
-    icon: Activity,
-    title: "Real-Time Presence",
-    value: "Live Status",
-    desc: "Monitor active, idle, and offline workforce states across office and remote teams.",
-  },
-  {
-    icon: BarChart3,
-    title: "Productivity Split",
-    value: "82% Target",
-    desc: "Classify productive, neutral, and unproductive work patterns with clear utilization scores.",
-  },
-  {
-    icon: Clock,
-    title: "Timeline & Shifts",
-    value: "Hour-by-Hour",
-    desc: "Inspect daily shift strips and 7-day rolling focus heatmaps for every department.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Workload Balance",
-    value: "Burnout Guard",
-    desc: "Spot overworked contributors early and rebalance capacity across teams.",
-  },
+const HERO_CHECKLIST = [
+  "Real-Time Workforce Presence",
+  "Productivity & App Split",
+  "Hourly Timeline & Shifts",
+  "Burnout & Workload Guard",
+  "Web + PWA + Mobile Apps",
+  "100% Source Code Ownership",
 ];
 
 const BAR_HEIGHTS = [58, 72, 86, 78, 92, 84, 68];
@@ -70,388 +52,440 @@ const LIVE_AGENTS = [
   },
 ];
 
-export function HeroSection() {
-  return (
-    <section id="if-top" className="relative overflow-hidden py-10 lg:py-12">
-      <div
-        aria-hidden="true"
-        className="if-bg-dot-grid pointer-events-none absolute inset-0 opacity-60"
-      />
-      <motion.div
-        aria-hidden="true"
-        animate={{ scale: [1, 1.08, 1], opacity: [0.18, 0.28, 0.18] }}
-        transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-        className="pointer-events-none absolute -left-24 top-0 h-80 w-80 rounded-full bg-[#B99A5D]/25 blur-3xl"
-      />
-      <motion.div
-        aria-hidden="true"
-        animate={{ scale: [1, 1.1, 1], opacity: [0.15, 0.26, 0.15] }}
-        transition={{
-          duration: 8.5,
-          repeat: Infinity,
-          ease: "easeInOut",
-          delay: 1,
-        }}
-        className="pointer-events-none absolute -right-24 top-10 h-96 w-96 rounded-full bg-[#4A7C59]/25 blur-3xl"
-      />
+const FEATURED_MONITORING_CARDS = [
+  {
+    title: "Live Presence & Activity",
+    category: "Real-Time Telemetry",
+    meta: "Office & Remote",
+    statusLabel: "Live Tracking",
+    badgeLabel: "Agent Sync",
+    image: "/images/top-selling/insightfull/contact-backdrop.jpg",
+    description:
+      "Track active, idle, and offline employee states in real time across hybrid and remote teams.",
+    tags: [
+      "Live Presence",
+      "Active vs Idle",
+      "App & URL Usage",
+      "Multi-Team View",
+    ],
+    demoHref: LIVE_DEMO_URL,
+  },
+  {
+    title: "Productivity & Focus Split",
+    category: "Analytics Engine",
+    meta: "82% Target",
+    statusLabel: "AI Classified",
+    badgeLabel: "Focus Score",
+    image: "/images/top-selling/insightfull/contact-backdrop.jpg",
+    description:
+      "Classify productive, neutral, and unproductive work patterns with department utilization scores.",
+    tags: [
+      "Focus Score",
+      "App Classification",
+      "Department Split",
+      "Weekly Trends",
+    ],
+    demoHref: "#contact",
+  },
+  {
+    title: "Timeline & Shift Heatmaps",
+    category: "Attendance & Shifts",
+    meta: "Hour-by-Hour",
+    statusLabel: "7-Day Heatmap",
+    badgeLabel: "Shift Tracker",
+    image: "/images/top-selling/insightfull/contact-backdrop.jpg",
+    description:
+      "Inspect daily shift strips, clock-in/out logs, and 7-day rolling focus heatmaps per member.",
+    tags: [
+      "Shift Strips",
+      "Clock-In / Out",
+      "7-Day Heatmaps",
+      "Break Tracking",
+    ],
+    demoHref: "#contact",
+  },
+  {
+    title: "Workload & Burnout Guard",
+    category: "Capacity & Compliance",
+    meta: "Auto Alerts",
+    statusLabel: "Balanced",
+    badgeLabel: "Burnout Guard",
+    image: "/images/top-selling/insightfull/contact-backdrop.jpg",
+    description:
+      "Spot overworked contributors early, balance team capacity, and export executive reports.",
+    tags: [
+      "Burnout Guard",
+      "Overtime Alerts",
+      "Executive Reports",
+      "Role Permissions",
+    ],
+    demoHref: "#contact",
+  },
+];
 
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
-          <div className="text-center lg:col-span-6 lg:text-left">
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45 }}
-              className="inline-flex items-center gap-2 rounded-full border border-[#DAD7C9] bg-[#F8F6ED] px-4 py-1.5 text-xs font-semibold text-[#293729] shadow-xs"
-            >
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#B99A5D] opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-[#B99A5D]" />
-              </span>
-              <Sparkles className="h-3.5 w-3.5 text-[#B99A5D]" />
+interface HeroSectionProps {
+  theme?: "light" | "dark";
+  mounted?: boolean;
+  onToggleTheme?: () => void;
+}
+
+export function HeroSection({
+  theme = "light",
+  mounted = false,
+  onToggleTheme,
+}: HeroSectionProps) {
+  const cardsScrollRef = useRef<HTMLDivElement>(null);
+
+  const scrollCards = (direction: "left" | "right") => {
+    const el = cardsScrollRef.current;
+    if (!el) return;
+    const offset = Math.max(el.clientWidth * 0.75, 300);
+    el.scrollBy({
+      left: direction === "left" ? -offset : offset,
+      behavior: "smooth",
+    });
+  };
+
+  return (
+    <section id="if-top" className="relative overflow-x-clip pb-10 sm:pb-12">
+      {/* UPPER HERO BANNER WITH BACKGROUND IMAGE */}
+      <div className="relative overflow-hidden border-b border-[#DAD7C9] py-3 sm:py-3.5 lg:py-4">
+        <img
+          src="/images/top-selling/insightfull/contact-backdrop.jpg"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
+        />
+        <div
+          aria-hidden="true"
+          className={
+            theme === "dark"
+              ? "pointer-events-none absolute inset-0 bg-gradient-to-r from-[#141A14]/94 via-[#1C241C]/88 to-[#141A14]/78"
+              : "pointer-events-none absolute inset-0 bg-gradient-to-r from-[#F2F0E5]/95 via-[#F2F0E5]/88 to-[#F2F0E5]/78"
+          }
+        />
+
+        <div className="relative z-10 w-full px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-20">
+          {/* Top Badge + Theme Toggle Row */}
+          <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2">
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-[#DAD7C9] bg-[#F8F6ED] px-3 py-0.5 text-[11px] font-semibold text-[#293729] shadow-xs">
+              <span className="h-2 w-2 rounded-full bg-[#B99A5D]" />
+              <Sparkles className="h-3 w-3 text-[#B99A5D]" />
               <span>
                 Intelligent Workforce Monitoring &amp; Productivity Analytics
               </span>
-            </motion.div>
+            </div>
 
-            <motion.h1
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.08 }}
-              className="mt-4 text-3xl font-bold leading-[1.1] tracking-tight text-[#292D27] sm:text-5xl lg:text-[3.35rem]"
-            >
-              See Your Workforce Clearly.{" "}
-              <span className="bg-gradient-to-r from-[#354332] via-[#B99A5D] to-[#D4C39B] bg-clip-text text-transparent">
-                Improve Productivity Intelligently.
-              </span>
-            </motion.h1>
-
-            <motion.p
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.16 }}
-              className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-[#77776B] sm:text-base lg:mx-0"
-            >
-              Monitor employee activity, understand workforce performance, and
-              make smarter operational decisions with powerful real-time
-              insights — all from one intelligent platform.
-            </motion.p>
-
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.22 }}
-              className="mt-6 flex flex-wrap items-center justify-center gap-3 lg:justify-start"
-            >
-              <a
-                href={LIVE_DEMO_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="if-btn-shimmer relative inline-flex items-center gap-2 overflow-hidden rounded-xl bg-[#293729] px-6 py-3 text-sm font-semibold text-[#F2F0E5] shadow-md transition-all hover:-translate-y-0.5 hover:bg-[#354332]"
+            {onToggleTheme && (
+              <button
+                type="button"
+                onClick={onToggleTheme}
+                aria-label={`Switch to ${theme === "light" ? "dark" : "light"} theme`}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#DAD7C9] bg-[#F8F6ED] px-2.5 py-1 text-[11.5px] font-semibold text-[#293729] transition-colors hover:bg-[#EAE6D7] cursor-pointer"
               >
-                <span>Live Demo</span>
-                <ExternalLink className="h-4 w-4 text-[#D4C39B]" />
-              </a>
-              <a
-                href="#special-offer"
-                className="inline-flex items-center gap-2 rounded-xl bg-[#B99A5D] px-6 py-3 text-sm font-semibold text-[#293729] shadow-sm transition-all hover:-translate-y-0.5 hover:bg-[#C6A86C]"
-              >
-                <span>View Special Offer</span>
-                <ArrowRight className="h-4 w-4" />
-              </a>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.5, delay: 0.3 }}
-              className="mt-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-xs font-medium text-[#77776B] lg:justify-start"
-            >
-              <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#4A7C59]" />
-                Web + PWA + Mobile Apps
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#4A7C59]" />
-                100% Source Code
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#4A7C59]" />
-                Live Telemetry
-              </span>
-            </motion.div>
+                {mounted && theme === "dark" ? (
+                  <>
+                    <Sun className="h-3.5 w-3.5 text-[#D4C39B]" />
+                    <span>Light</span>
+                  </>
+                ) : (
+                  <>
+                    <Moon className="h-3.5 w-3.5" />
+                    <span>Dark</span>
+                  </>
+                )}
+              </button>
+            )}
           </div>
 
-          <motion.div
-            initial={{ opacity: 0, scale: 0.96, y: 18 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{
-              duration: 0.65,
-              delay: 0.12,
-              ease: [0.22, 1, 0.36, 1],
-            }}
-            className="relative mx-auto w-full max-w-xl lg:col-span-6 lg:max-w-none"
-          >
+          <div className="grid items-center gap-4 lg:grid-cols-12 lg:gap-6">
+            {/* Left Copy Column */}
             <motion.div
-              animate={{ y: [0, -6, 0] }}
-              transition={{ duration: 4.2, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute -right-2 -top-3 z-20 hidden items-center gap-2 rounded-xl border border-[#D4C39B]/45 bg-[#1D271D]/90 px-3.5 py-2 text-xs text-[#F2F0E5] shadow-lg backdrop-blur-md sm:flex"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4 }}
+              className="min-w-0 lg:col-span-7"
             >
-              <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#4A7C59]/25 text-[#86EFAC]">
-                <TrendingUp className="h-4 w-4" />
-              </div>
-              <div>
-                <div className="font-mono text-xs font-bold text-[#F2E6C4]">
-                  +18.4% Focus
-                </div>
-                <div className="text-[10px] text-[#E5E3D6]/70">
-                  vs Last Week
-                </div>
-              </div>
-            </motion.div>
+              <h1 className="text-[clamp(1.35rem,2.35vw,1.95rem)] font-bold leading-[1.08] tracking-tight text-[#292D27]">
+                See Your Workforce Clearly.{" "}
+                <span className="bg-gradient-to-r from-[#354332] via-[#B99A5D] to-[#D4C39B] bg-clip-text text-transparent">
+                  Improve Productivity Intelligently.
+                </span>
+              </h1>
 
-            <motion.div
-              animate={{ y: [0, -5, 0] }}
-              transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-              className="relative overflow-hidden rounded-2xl border border-[#B99A5D]/40 bg-gradient-to-br from-[#1C261C] via-[#222E22] to-[#161E16] p-4 text-[#F2F0E5] shadow-[0_24px_60px_-15px_rgba(0,0,0,0.45)] sm:p-5"
-            >
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#D4C39B]/70 to-transparent"
-              />
+              <p className="mt-1.5 max-w-2xl text-[12.5px] leading-[1.45] text-[#77776B] sm:text-[13.5px]">
+                Monitor employee activity, understand workforce performance, and
+                make smarter operational decisions with real-time insights — all
+                from one intelligent platform.
+              </p>
 
-              <div className="flex items-center justify-between border-b border-[#D4C39B]/15 pb-3">
-                <div className="flex items-center gap-2">
-                  <div className="flex gap-1.5">
-                    <span className="h-2.5 w-2.5 rounded-full bg-[#A84A44]/80" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-[#B99A5D]/85" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-[#4A7C59]" />
-                  </div>
-                  <span className="ml-1.5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#F2F0E5]">
-                    <Laptop className="h-3.5 w-3.5 text-[#D4C39B]" />
-                    Monitoring Center
-                  </span>
-                </div>
+              <ul className="mt-2 grid grid-cols-1 gap-x-3 gap-y-0.5 sm:grid-cols-2 xl:grid-cols-3">
+                {HERO_CHECKLIST.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-start gap-1.5 text-[11.5px] font-medium text-[#292D27]"
+                  >
+                    <CheckCircle2 className="mt-0.5 h-3 w-3 shrink-0 text-[#4A7C59]" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="mt-2.5 flex flex-wrap items-center gap-2">
                 <a
                   href={LIVE_DEMO_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#4A7C59]/40 bg-[#4A7C59]/15 px-2.5 py-0.5 text-[10px] font-semibold text-[#D4C39B] transition-colors hover:border-[#D4C39B]/60 hover:bg-[#4A7C59]/30"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#293729] px-4 py-1.5 text-[12.5px] font-bold text-[#F2F0E5] shadow transition hover:bg-[#354332]"
                 >
-                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#4ADE80]" />
-                  Open Live Demo
-                  <ExternalLink className="h-2.5 w-2.5" />
+                  <Play className="h-3 w-3 fill-current text-[#D4C39B]" />
+                  <span>Live Demo</span>
+                </a>
+
+                <a
+                  href="#contact"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#B99A5D] px-4 py-1.5 text-[12.5px] font-bold text-[#293729] shadow-sm transition hover:bg-[#C6A86C]"
+                >
+                  <span>Request Demo</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
                 </a>
               </div>
+            </motion.div>
 
-              <div className="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-12">
-                <div className="flex flex-col items-center justify-center rounded-xl border border-[#D4C39B]/15 bg-[#151D15]/75 p-3.5 sm:col-span-5">
-                  <div className="relative h-24 w-24">
-                    <svg
-                      viewBox="0 0 100 100"
-                      className="h-full w-full -rotate-90"
-                    >
-                      <circle
-                        cx="50"
-                        cy="50"
-                        r="40"
-                        fill="none"
-                        stroke="#2E3A2E"
-                        strokeWidth="10"
-                      />
-                      <motion.circle
-                        cx="50"
-                        cy="50"
-                        r="40"
-                        fill="none"
-                        stroke="url(#ifOliveGoldRing)"
-                        strokeWidth="10"
-                        strokeLinecap="round"
-                        strokeDasharray={251.2}
-                        initial={{ strokeDashoffset: 251.2 }}
-                        animate={{ strokeDashoffset: 251.2 * (1 - 0.84) }}
-                        transition={{
-                          duration: 1.4,
-                          delay: 0.35,
-                          ease: "easeOut",
-                        }}
-                      />
-                      <defs>
-                        <linearGradient
-                          id="ifOliveGoldRing"
-                          x1="0%"
-                          y1="0%"
-                          x2="100%"
-                          y2="0%"
-                        >
-                          <stop offset="0%" stopColor="#4A7C59" />
-                          <stop offset="100%" stopColor="#D4C39B" />
-                        </linearGradient>
-                      </defs>
-                    </svg>
-                    <div className="absolute inset-0 flex flex-col items-center justify-center">
-                      <span className="font-mono text-xl font-bold text-[#F2E6C4]">
-                        84%
-                      </span>
-                      <span className="text-[9px] uppercase tracking-wider text-[#B5B5A6]">
-                        Productive
-                      </span>
-                    </div>
-                  </div>
-                  <div className="mt-2.5 flex w-full justify-between text-[10px] text-[#B5B5A6]">
-                    <span className="flex items-center gap-1">
-                      <span className="h-1.5 w-1.5 rounded-full bg-[#4A7C59]" />
-                      Active 6.8h
-                    </span>
-                    <span className="flex items-center gap-1">
-                      <span className="h-1.5 w-1.5 rounded-full bg-[#B99A5D]" />
-                      Idle 0.7h
+            {/* Right Compact Telemetry Dashboard Preview */}
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: 0.08 }}
+              className="relative min-w-0 lg:col-span-5"
+            >
+              <div className="mx-auto max-w-[460px] overflow-hidden rounded-xl border border-[#DAD7C9] bg-[#F8F6ED] p-2.5 shadow-lg lg:ml-auto lg:mr-0">
+                <div className="mb-2 flex items-center justify-between border-b border-[#DAD7C9] pb-1.5">
+                  <div className="flex items-center gap-1.5">
+                    <Activity className="h-3.5 w-3.5 text-[#4A7C59]" />
+                    <span className="text-[11px] font-bold text-[#292D27]">
+                      Live Workforce Telemetry
                     </span>
                   </div>
+                  <span className="rounded-full bg-[#4A7C59]/15 px-2 py-0.5 text-[9.5px] font-bold text-[#4A7C59]">
+                    +18.4% Focus
+                  </span>
                 </div>
 
-                <div className="flex flex-col justify-between rounded-xl border border-[#D4C39B]/15 bg-[#151D15]/75 p-3.5 sm:col-span-7">
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-semibold text-[#F2F0E5]">
-                      Weekly Focus Trend
-                    </span>
-                    <span className="font-mono text-[10px] font-semibold text-[#D4C39B]">
-                      Avg 82.4%
-                    </span>
-                  </div>
-                  <div className="mt-3 flex h-24 items-end justify-between gap-2">
-                    {BAR_HEIGHTS.map((height, idx) => (
+                <div className="grid grid-cols-12 gap-2">
+                  {/* Live Teams */}
+                  <div className="col-span-7 space-y-1.5">
+                    {LIVE_AGENTS.map((agent) => (
                       <div
-                        key={idx}
-                        className="flex flex-1 flex-col items-center gap-1.5"
+                        key={agent.name}
+                        className="rounded-lg border border-[#DAD7C9] bg-[#F2F0E5] px-2 py-1.5"
                       >
-                        <div className="flex h-20 w-full items-end overflow-hidden rounded-t-md bg-[#253025]/60">
-                          <motion.div
-                            initial={{ height: 0 }}
-                            animate={{ height: `${height}%` }}
-                            transition={{
-                              duration: 0.75,
-                              delay: 0.25 + idx * 0.08,
-                              ease: [0.22, 1, 0.36, 1],
-                            }}
-                            className={`w-full rounded-t-md ${
-                              idx === 4
-                                ? "bg-gradient-to-t from-[#B99A5D] to-[#E8D7A7]"
-                                : "bg-gradient-to-t from-[#354332] to-[#4A7C59]"
-                            }`}
-                          />
+                        <div className="flex items-center justify-between text-[10px] font-bold text-[#292D27]">
+                          <span className="truncate">{agent.name}</span>
+                          <span className="font-mono text-[#4A7C59]">
+                            {agent.pct}%
+                          </span>
                         </div>
-                        <span className="font-mono text-[9px] text-[#B5B5A6]">
-                          {BAR_DAYS[idx]}
-                        </span>
+                        <div className="mt-0.5 flex items-center justify-between text-[9px] text-[#77776B]">
+                          <span className="truncate">{agent.app}</span>
+                          <span>{agent.status}</span>
+                        </div>
                       </div>
                     ))}
                   </div>
+
+                  {/* 7-Day Focus Bars */}
+                  <div className="col-span-5 flex flex-col justify-between rounded-lg border border-[#DAD7C9] bg-[#293729] p-2 text-[#F2F0E5]">
+                    <div className="flex items-center justify-between text-[9.5px] font-semibold text-[#D4C39B]">
+                      <span>7-Day Focus</span>
+                      <BarChart3 className="h-3 w-3" />
+                    </div>
+                    <div className="mt-2 flex h-16 items-end justify-between gap-1">
+                      {BAR_HEIGHTS.map((h, i) => (
+                        <div
+                          key={i}
+                          className="flex flex-1 flex-col items-center gap-1"
+                        >
+                          <div
+                            className="w-full rounded-t bg-gradient-to-t from-[#B99A5D] to-[#D4C39B]"
+                            style={{ height: `${h}%` }}
+                          />
+                          <span className="text-[8px] text-[#E5E3D6]/75">
+                            {BAR_DAYS[i]}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
                 </div>
               </div>
+            </motion.div>
+          </div>
+        </div>
+      </div>
 
-              <div className="mt-3.5 space-y-2 rounded-xl border border-[#D4C39B]/15 bg-[#151D15]/75 p-3">
-                <div className="flex items-center justify-between text-[11px] font-semibold text-[#D4C39B]">
-                  <span className="inline-flex items-center gap-1.5">
-                    <Users className="h-3.5 w-3.5" />
-                    Live Department Activity
-                  </span>
-                  <span className="font-mono text-[10px] text-[#B5B5A6]">
-                    Real-Time Sync
-                  </span>
-                </div>
-                {LIVE_AGENTS.map((agent, idx) => (
-                  <div
-                    key={agent.name}
-                    className="flex items-center justify-between gap-3 rounded-lg bg-[#1E281E]/75 px-2.5 py-2 text-[11px]"
-                  >
-                    <div className="min-w-0">
-                      <div className="flex items-center gap-1.5 font-semibold text-[#F2F0E5]">
-                        <span className="h-1.5 w-1.5 rounded-full bg-[#4ADE80]" />
-                        <span className="truncate">{agent.name}</span>
+      {/* LOWER HERO CONTENT (NO BACKGROUND IMAGE) */}
+      <div className="relative z-10 w-full px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-20">
+        {/* FULL-WIDTH SPECIAL OFFER PRICING BANNER */}
+        <div className="relative mt-4 w-full sm:mt-5">
+          <div className="relative flex w-full flex-col items-center justify-between gap-3 overflow-hidden rounded-2xl border border-[#B99A5D]/50 bg-gradient-to-r from-[#233023] via-[#293729] to-[#1C261C] px-4 py-4 text-center shadow-[0_18px_40px_-15px_rgba(41,55,41,0.35)] sm:flex-row sm:px-8 sm:py-5 sm:text-left">
+            <div className="inline-flex shrink-0 -rotate-1 items-center gap-2 rounded-xl border border-[#E8D7A7]/60 bg-gradient-to-br from-[#B99A5D] via-[#D4C39B] to-[#B99A5D] px-4 py-2 text-[#1D271D] shadow-md">
+              <Sparkles className="h-4 w-4" />
+              <div className="flex items-baseline gap-1.5 leading-tight sm:block">
+                <span className="text-[10.5px] font-bold uppercase tracking-wider opacity-90 sm:block">
+                  Special
+                </span>
+                <span className="text-[14.5px] font-extrabold sm:block">
+                  Offer
+                </span>
+              </div>
+            </div>
+
+            <div className="flex flex-1 flex-col items-center justify-center gap-1 lg:flex-row lg:gap-5">
+              <p className="text-[13px] font-semibold text-[#D4C39B] sm:text-[14px]">
+                Complete Employee Monitoring Package at Just
+              </p>
+              <div className="font-mono text-[clamp(1.4rem,3.4vw,2rem)] font-extrabold leading-none tracking-tight text-[#F2E6C4]">
+                ₹15,000 – ₹25,000
+              </div>
+            </div>
+
+            <div className="flex shrink-0 flex-wrap items-center justify-center gap-3 text-[12.5px] text-[#E5E3D6]">
+              <span>
+                Actual Value:{" "}
+                <span className="font-mono font-semibold opacity-75 line-through">
+                  ₹50,000+
+                </span>
+              </span>
+              <a
+                href="#contact"
+                className="rounded-full border border-[#E8D7A7]/40 bg-[#B99A5D] px-3.5 py-1.5 text-[12px] font-bold text-[#1C261C] shadow transition hover:bg-[#D4C39B]"
+              >
+                Save Up to 70%
+              </a>
+            </div>
+          </div>
+        </div>
+
+        {/* FEATURED MONITORING SOFTWARE CARDS — HORIZONTAL SIDE-SCROLL CAROUSEL */}
+        <div className="relative mt-5 w-full">
+          <button
+            type="button"
+            onClick={() => scrollCards("left")}
+            aria-label="Scroll monitoring cards left"
+            className="absolute -left-2 top-1/2 z-20 hidden -translate-y-1/2 items-center justify-center rounded-full border border-[#B99A5D]/50 bg-[#233023]/90 p-2 text-[#F2E6C4] shadow-xl backdrop-blur-md transition hover:border-[#D4C39B] sm:inline-flex cursor-pointer"
+          >
+            <ChevronLeft className="h-4 w-4" />
+          </button>
+
+          <button
+            type="button"
+            onClick={() => scrollCards("right")}
+            aria-label="Scroll monitoring cards right"
+            className="absolute -right-2 top-1/2 z-20 hidden -translate-y-1/2 items-center justify-center rounded-full border border-[#B99A5D]/50 bg-[#233023]/90 p-2 text-[#F2E6C4] shadow-xl backdrop-blur-md transition hover:border-[#D4C39B] sm:inline-flex cursor-pointer"
+          >
+            <ChevronRight className="h-4 w-4" />
+          </button>
+
+          <div
+            ref={cardsScrollRef}
+            className="flex w-full snap-x snap-mandatory gap-4 overflow-x-auto pb-2 pt-1 scroll-smooth [scrollbar-width:thin]"
+          >
+            {FEATURED_MONITORING_CARDS.map((card) => (
+              <div
+                key={card.title}
+                className="group relative flex w-[84vw] shrink-0 snap-start flex-col justify-between overflow-hidden rounded-2xl border border-[#DAD7C9] bg-[#F8F6ED] p-3 shadow-md transition-all duration-300 hover:-translate-y-1 hover:border-[#B99A5D] sm:w-[calc(50%-8px)] lg:w-[calc(25%-12px)]"
+              >
+                {/* Top Olive-Gold Accent */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#293729] via-[#B99A5D] to-[#4A7C59]"
+                />
+
+                <div>
+                  {/* Mini Browser-Framed Preview */}
+                  <div className="overflow-hidden rounded-xl border border-[#DAD7C9] bg-[#1C261C] shadow-sm">
+                    <div className="flex items-center justify-between border-b border-white/10 bg-[#233023] px-2.5 py-1">
+                      <div className="flex items-center gap-1">
+                        <span className="h-1.5 w-1.5 rounded-full bg-rose-400" />
+                        <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
+                        <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
                       </div>
-                      <div className="truncate text-[10px] text-[#B5B5A6]">
-                        {agent.app}
-                      </div>
+                      <span className="inline-flex items-center gap-1 rounded-full bg-[#4A7C59]/25 px-1.5 py-0.5 text-[9px] font-bold text-[#D4C39B]">
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#86EFAC]" />
+                        {card.statusLabel}
+                      </span>
                     </div>
-                    <div className="flex w-24 shrink-0 items-center gap-2">
-                      <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[#2E3A2E]">
-                        <motion.div
-                          initial={{ width: 0 }}
-                          animate={{ width: `${agent.pct}%` }}
-                          transition={{ duration: 0.9, delay: 0.5 + idx * 0.12 }}
-                          className="h-full rounded-full bg-gradient-to-r from-[#4A7C59] to-[#D4C39B]"
-                        />
-                      </div>
-                      <span className="font-mono text-[10px] font-bold text-[#F2E6C4]">
-                        {agent.pct}%
+                    <div className="relative overflow-hidden">
+                      <img
+                        src={card.image}
+                        alt={card.title}
+                        className="h-28 w-full object-cover object-center transition-transform duration-500 group-hover:scale-105 sm:h-32"
+                      />
+                      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-[#1C261C]/85 to-transparent" />
+                      <span className="absolute bottom-1.5 left-2 rounded bg-[#B99A5D] px-1.5 py-0.5 text-[9px] font-extrabold text-[#1C261C] shadow">
+                        {card.badgeLabel}
                       </span>
                     </div>
                   </div>
-                ))}
-              </div>
-            </motion.div>
 
-            <motion.div
-              animate={{ y: [0, 5, 0] }}
-              transition={{
-                duration: 4.8,
-                repeat: Infinity,
-                ease: "easeInOut",
-                delay: 0.6,
-              }}
-              className="mt-3 flex items-center justify-between gap-3 rounded-xl border border-[#B99A5D]/40 bg-[#1D271D]/92 px-3.5 py-2.5 text-xs text-[#F2F0E5] shadow-lg backdrop-blur-md sm:absolute sm:-bottom-4 sm:-left-3 sm:mt-0 sm:w-60"
-            >
-              <div className="flex items-center gap-2.5">
-                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#B99A5D]/20 text-[#D4C39B]">
-                  <Smartphone className="h-4 w-4" />
+                  {/* Title & Value Prop */}
+                  <div className="mt-2">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[9.5px] font-extrabold uppercase tracking-[0.12em] text-[#B99A5D]">
+                        {card.category}
+                      </span>
+                      <span className="text-[9.5px] font-semibold text-[#77776B]">
+                        {card.meta}
+                      </span>
+                    </div>
+                    <h3 className="mt-0.5 text-[15px] font-extrabold leading-snug tracking-tight text-[#292D27]">
+                      {card.title}
+                    </h3>
+                    <p className="mt-0.5 line-clamp-2 text-[11px] leading-[1.4] text-[#77776B]">
+                      {card.description}
+                    </p>
+                  </div>
+
+                  {/* Compact Searchable Keyword Pills */}
+                  <div className="mt-2 flex flex-wrap gap-1">
+                    {card.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded border border-[#DAD7C9] bg-[#EAE6D7] px-1.5 py-0.5 text-[10px] font-semibold text-[#292D27]"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
                 </div>
-                <div>
-                  <div className="text-[11px] font-bold text-[#F2E6C4]">
-                    Mobile &amp; PWA Ready
-                  </div>
-                  <div className="text-[10px] text-[#B5B5A6]">
-                    Office &amp; Remote Synced
-                  </div>
+
+                {/* Action Footer */}
+                <div className="mt-2.5 flex items-center gap-2 border-t border-[#DAD7C9] pt-2.5">
+                  <a
+                    href={card.demoHref}
+                    target={card.demoHref.startsWith("http") ? "_blank" : undefined}
+                    rel={
+                      card.demoHref.startsWith("http")
+                        ? "noopener noreferrer"
+                        : undefined
+                    }
+                    className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#293729] px-3 py-1.5 text-[12px] font-extrabold text-[#F2F0E5] shadow transition hover:bg-[#354332]"
+                  >
+                    <Play className="h-3 w-3 fill-current text-[#D4C39B]" />
+                    <span>Live Demo</span>
+                  </a>
+                  <a
+                    href="#contact"
+                    className="inline-flex items-center justify-center gap-1 rounded-lg border border-[#DAD7C9] bg-[#EAE6D7] px-2.5 py-1.5 text-[11.5px] font-bold text-[#292D27] transition hover:border-[#B99A5D]"
+                  >
+                    <span>Enquire</span>
+                    <ArrowRight className="h-3 w-3" />
+                  </a>
                 </div>
               </div>
-              <span className="rounded-full bg-[#4A7C59]/25 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#86EFAC]">
-                ON
-              </span>
-            </motion.div>
-          </motion.div>
-        </div>
-
-        <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {HERO_PILLARS.map((item, idx) => {
-            const Icon = item.icon;
-            return (
-              <motion.div
-                key={item.title}
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-40px" }}
-                transition={{ duration: 0.45, delay: idx * 0.07 }}
-                whileHover={{ y: -4 }}
-                className="group relative overflow-hidden rounded-2xl border border-[#DAD7C9] bg-[#F8F6ED] p-5 shadow-xs transition-all hover:border-[#B99A5D] hover:shadow-md"
-              >
-                <div className="flex items-center justify-between">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#293729] text-[#D4C39B] transition-transform duration-300 group-hover:scale-105">
-                    <Icon className="h-5 w-5" />
-                  </div>
-                  <span className="rounded-full border border-[#DAD7C9] bg-[#F2F0E5] px-2.5 py-0.5 text-[11px] font-semibold text-[#293729]">
-                    {item.value}
-                  </span>
-                </div>
-                <h2 className="mt-3.5 text-base font-semibold text-[#292D27]">
-                  {item.title}
-                </h2>
-                <p className="mt-1 text-sm leading-relaxed text-[#77776B]">
-                  {item.desc}
-                </p>
-              </motion.div>
-            );
-          })}
+            ))}
+          </div>
         </div>
       </div>
     </section>
