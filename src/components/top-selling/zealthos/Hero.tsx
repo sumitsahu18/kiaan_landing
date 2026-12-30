@@ -14,10 +14,12 @@ import {
   Globe,
   HandHeart,
   MessageSquare,
+  Moon,
   Play,
   ShieldCheck,
   Sparkles,
   Stethoscope,
+  Sun,
   Users,
   Video,
   type LucideIcon,
@@ -60,94 +62,139 @@ const SPECIALTY_PILLS = [
   { label: "Multi-Site Teams", icon: Users, color: "text-purple-600" },
 ];
 
-export function Hero() {
+interface HeroProps {
+  theme?: "dark" | "light";
+  mounted?: boolean;
+  onToggleTheme?: () => void;
+}
+
+export function Hero({
+  theme = "dark",
+  mounted = false,
+  onToggleTheme,
+}: HeroProps) {
   return (
     <section
       id="top"
-      className="bg-cosmic-hero relative overflow-x-clip pb-10 pt-5 sm:pb-12 sm:pt-6 lg:pt-6"
+      className="bg-cosmic-hero relative overflow-x-clip pb-10 sm:pb-12"
     >
-      <div
-        aria-hidden="true"
-        className="bg-subtle-grid pointer-events-none absolute inset-0 opacity-75"
-      />
+      {/* UPPER HERO BANNER WITH BACKGROUND IMAGE */}
+      <div className="relative overflow-hidden border-b border-purple-400/15 py-5 sm:py-6 lg:py-7">
+        <img
+          src="/images/top-selling/zealthos/images/hero-clinic.jpg"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
+        />
+        <div
+          aria-hidden="true"
+          className={
+            theme === "light"
+              ? "pointer-events-none absolute inset-0 bg-gradient-to-r from-slate-50/92 via-indigo-50/85 to-slate-50/72"
+              : "pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0f0a26]/92 via-[#150e36]/84 to-[#0f0a26]/74"
+          }
+        />
 
-      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid items-center gap-6 lg:min-h-[320px] lg:grid-cols-12 lg:gap-6">
-          {/* LEFT COLUMN */}
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45 }}
-            className="min-w-0 lg:col-span-6"
-          >
+        <div className="relative z-10 w-full px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-20">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2.5">
             <div className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-amber-300 to-yellow-400 px-3 py-1 text-[11.5px] font-extrabold text-slate-950 shadow-[0_8px_24px_-6px_rgba(250,204,21,0.6)]">
               <Sparkles className="h-3 w-3" />
               <span>Healthcare Practice Cloud • KIAAN Technology</span>
             </div>
 
-            <h1
-              className="mt-2.5 text-[clamp(1.6rem,3vw,2.35rem)] font-extrabold leading-[1.1] tracking-[-0.025em]"
-              style={{ color: "var(--text-main)" }}
-            >
-              Complete Healthcare Practice Software{" "}
-              <span className="gold-text-gradient block sm:inline">
-                with AI Clinical Scribe
-              </span>
-            </h1>
+            {onToggleTheme && (
+              <button
+                type="button"
+                onClick={onToggleTheme}
+                aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-white/25 bg-slate-950/65 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-md transition-all cursor-pointer hover:bg-slate-950/85"
+              >
+                {mounted && theme === "light" ? (
+                  <>
+                    <Moon size={14} className="text-purple-300" />
+                    <span>Dark</span>
+                  </>
+                ) : (
+                  <>
+                    <Sun size={14} className="text-amber-300" />
+                    <span>Light</span>
+                  </>
+                )}
+              </button>
+            )}
+          </div>
 
-            <p
-              className="mt-2 max-w-xl text-[13.5px] leading-[1.5] sm:text-[14.5px]"
-              style={{ color: "var(--text-muted)" }}
+          <div className="grid items-center gap-6 lg:min-h-[300px] lg:grid-cols-12 lg:gap-8">
+            {/* LEFT COLUMN */}
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45 }}
+              className="min-w-0 lg:col-span-6"
             >
-              Appointments, AI-assisted SOAP notes, NDIS &amp; Medicare EPC
-              billing workflows, specialty templates, and legacy data migration
-              — unified in one calm workspace.
-            </p>
+              <h1
+                className="text-[clamp(1.6rem,3vw,2.5rem)] font-extrabold leading-[1.1] tracking-[-0.025em]"
+                style={{ color: "var(--text-main)" }}
+              >
+                Complete Healthcare Practice Software{" "}
+                <span className="gold-text-gradient block sm:inline">
+                  with AI Clinical Scribe
+                </span>
+              </h1>
 
-            <ul className="mt-2.5 grid grid-cols-1 gap-x-3 gap-y-1 sm:grid-cols-2">
-              {HERO_CHECKLIST.map((item) => (
-                <li
-                  key={item}
-                  className="flex items-center gap-1.5 text-[12px] font-medium sm:text-[12.5px]"
-                  style={{ color: "var(--text-main)" }}
+              <p
+                className="mt-2.5 max-w-2xl text-[13.5px] leading-[1.55] sm:text-[15px]"
+                style={{ color: "var(--text-muted)" }}
+              >
+                Appointments, AI-assisted SOAP notes, NDIS &amp; Medicare EPC
+                billing workflows, specialty templates, and legacy data migration
+                — unified in one calm workspace.
+              </p>
+
+              <ul className="mt-3 grid grid-cols-1 gap-x-4 gap-y-1.5 sm:grid-cols-2">
+                {HERO_CHECKLIST.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-start gap-1.5 text-[12.5px] font-medium sm:text-[13px]"
+                    style={{ color: "var(--text-main)" }}
+                  >
+                    <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-400" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="mt-4 flex flex-col gap-2.5 sm:flex-row sm:items-center">
+                <a
+                  href={BRAND.liveDemoHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="gold-button inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-[13.5px] font-extrabold"
                 >
-                  <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-400" />
-                  <span className="truncate">{item}</span>
-                </li>
-              ))}
-            </ul>
+                  <Play className="h-3.5 w-3.5 fill-current" />
+                  <span>Live Demo</span>
+                </a>
 
-            <div className="mt-4 flex flex-col gap-2.5 sm:flex-row sm:items-center">
-              <a
-                href={BRAND.liveDemoHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="gold-button inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-[13.5px] font-extrabold"
-              >
-                <Play className="h-3.5 w-3.5 fill-current" />
-                <span>Live Demo</span>
-              </a>
+                <a
+                  href={BRAND.whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="pink-purple-button inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-[13.5px] font-bold"
+                >
+                  <span>Request Consultation</span>
+                  <ArrowRight className="h-4 w-4" />
+                </a>
+              </div>
+            </motion.div>
 
-              <a
-                href={BRAND.whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="pink-purple-button inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-[13.5px] font-bold"
-              >
-                <span>Request Consultation</span>
-                <ArrowRight className="h-4 w-4" />
-              </a>
-            </div>
-          </motion.div>
-
-          {/* RIGHT COLUMN: Multi-Device Mockup + Platform Pills */}
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.08 }}
-            className="relative min-w-0 lg:col-span-6"
-          >
-            <div className="relative mx-auto max-w-[520px] pb-2 pt-0">
+            {/* RIGHT COLUMN: Multi-Device Mockup + Platform Pills */}
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.08 }}
+              className="relative min-w-0 lg:col-span-6"
+            >
+              <div className="relative mx-auto max-w-[540px] pb-2 pt-0 lg:ml-auto lg:mr-0">
               <div className="ml-auto hidden w-[58%] rounded-xl border border-white/20 bg-white/95 p-2 text-slate-900 shadow-2xl sm:block">
                 <div className="mb-1.5 flex items-center justify-between border-b border-slate-200 pb-1">
                   <div className="flex items-center gap-1">
@@ -304,11 +351,15 @@ export function Hero() {
               })}
             </div>
           </motion.div>
+          </div>
         </div>
+      </div>
 
-        {/* CENTERPIECE SPECIAL OFFER PRICING BANNER */}
-        <div className="relative mx-auto mt-10 max-w-4xl sm:mt-12">
-          <div className="relative flex flex-col items-center justify-between gap-4 overflow-hidden rounded-2xl border border-purple-400/35 bg-gradient-to-r from-[#1d1148] via-[#2b1763] to-[#1d1148] px-4 py-5 text-center shadow-[0_24px_60px_-15px_rgba(124,58,237,0.55)] sm:flex-row sm:px-10 sm:py-6 sm:text-left">
+      {/* LOWER HERO CONTENT (NO BACKGROUND IMAGE) */}
+      <div className="relative z-10 w-full px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-20">
+        {/* CENTERPIECE SPECIAL OFFER PRICING BANNER — FULL WIDTH */}
+        <div className="relative mt-8 w-full sm:mt-10">
+          <div className="relative flex w-full flex-col items-center justify-between gap-4 overflow-hidden rounded-2xl border border-purple-400/35 bg-gradient-to-r from-[#1d1148] via-[#2b1763] to-[#1d1148] px-4 py-5 text-center shadow-[0_24px_60px_-15px_rgba(124,58,237,0.55)] sm:flex-row sm:px-10 sm:py-6 sm:text-left">
             <div className="inline-flex shrink-0 -rotate-2 items-center gap-2 rounded-xl bg-gradient-to-br from-rose-500 to-red-600 px-5 py-3 text-white shadow-lg">
               <Sparkles className="h-4 w-4 text-amber-200" />
               <div className="leading-tight">
