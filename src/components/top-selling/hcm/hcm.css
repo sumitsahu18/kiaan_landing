@@ -1,0 +1,160 @@
+/* Scoped stylesheet for KIAAN Technology HCM Workforce Landing Page (.hcm-lp) */
+
+/* Default: Obsidian Dark + Sapphire Accent */
+.hcm-lp,
+.hcm-lp[data-theme="dark"] {
+  --hcm-bg-page: #070b14;
+  --hcm-bg-surface: #0b1220;
+  --hcm-bg-card: #111c2e;
+  --hcm-bg-card-hover: #152338;
+  --hcm-bg-glass: rgba(15, 23, 42, 0.72);
+  --hcm-bg-input: rgba(255, 255, 255, 0.06);
+  --hcm-bg-pill: rgba(15, 23, 42, 0.9);
+  --hcm-bg-footer: #050811;
+  --hcm-border-subtle: rgba(51, 65, 85, 0.75);
+  --hcm-border-glass: rgba(255, 255, 255, 0.12);
+  --hcm-text-primary: #f8fafc;
+  --hcm-text-secondary: #cbd5e1;
+  --hcm-text-muted: #94a3b8;
+  --hcm-hero-grid: rgba(148, 163, 184, 0.06);
+  --hcm-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35), 0 12px 28px -12px rgba(0, 0, 0, 0.55);
+  --hcm-shadow-card-lg: 0 8px 24px rgba(0, 0, 0, 0.45), 0 28px 56px -20px rgba(0, 0, 0, 0.7);
+  --hcm-price-accent: #fbbf24;
+  --hcm-font-sans: "Plus Jakarta Sans", var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --hcm-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  background-color: var(--hcm-bg-page);
+  color: var(--hcm-text-primary);
+  font-family: var(--hcm-font-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Crisp Light Mode */
+.hcm-lp[data-theme="light"] {
+  --hcm-bg-page: #f8fafc;
+  --hcm-bg-surface: #f1f5f9;
+  --hcm-bg-card: #ffffff;
+  --hcm-bg-card-hover: #f8fafc;
+  --hcm-bg-glass: rgba(255, 255, 255, 0.82);
+  --hcm-bg-input: rgba(241, 245, 249, 0.85);
+  --hcm-bg-pill: rgba(255, 255, 255, 0.92);
+  --hcm-bg-footer: #0f172a;
+  --hcm-border-subtle: rgba(203, 213, 225, 0.9);
+  --hcm-border-glass: rgba(148, 163, 184, 0.35);
+  --hcm-text-primary: #0f172a;
+  --hcm-text-secondary: #334155;
+  --hcm-text-muted: #64748b;
+  --hcm-hero-grid: rgba(15, 23, 42, 0.05);
+  --hcm-shadow-card: 0 1px 3px rgba(15, 23, 42, 0.06), 0 10px 24px -12px rgba(15, 23, 42, 0.12);
+  --hcm-shadow-card-lg: 0 8px 24px rgba(15, 23, 42, 0.08), 0 24px 48px -18px rgba(15, 23, 42, 0.16);
+  --hcm-price-accent: #d97706;
+}
+
+/* Accent Color Presets */
+.hcm-lp,
+.hcm-lp[data-accent="sapphire"] {
+  --hcm-accent-700: #1d4ed8;
+  --hcm-accent-600: #2563eb;
+  --hcm-accent-500: #3b82f6;
+  --hcm-accent-400: #60a5fa;
+  --hcm-accent-soft: rgba(37, 99, 235, 0.14);
+  --hcm-accent-glow: rgba(37, 99, 235, 0.22);
+}
+
+.hcm-lp[data-accent="emerald"] {
+  --hcm-accent-700: #047857;
+  --hcm-accent-600: #059669;
+  --hcm-accent-500: #10b981;
+  --hcm-accent-400: #34d399;
+  --hcm-accent-soft: rgba(5, 150, 105, 0.14);
+  --hcm-accent-glow: rgba(16, 185, 129, 0.22);
+}
+
+.hcm-lp[data-accent="indigo"] {
+  --hcm-accent-700: #4338ca;
+  --hcm-accent-600: #4f46e5;
+  --hcm-accent-500: #6366f1;
+  --hcm-accent-400: #818cf8;
+  --hcm-accent-soft: rgba(79, 70, 229, 0.14);
+  --hcm-accent-glow: rgba(99, 102, 241, 0.22);
+}
+
+.hcm-lp[data-accent="amber"] {
+  --hcm-accent-700: #b45309;
+  --hcm-accent-600: #d97706;
+  --hcm-accent-500: #f59e0b;
+  --hcm-accent-400: #fbbf24;
+  --hcm-accent-soft: rgba(217, 119, 6, 0.14);
+  --hcm-accent-glow: rgba(245, 158, 11, 0.24);
+}
+
+.hcm-lp .font-mono {
+  font-family: var(--hcm-font-mono);
+}
+
+.hcm-lp ::selection {
+  background-color: var(--hcm-accent-soft);
+  color: var(--hcm-accent-500);
+}
+
+/* Dynamic Hero Glow + Subtle Architectural Grid */
+.hcm-lp .hcm-hero-glow {
+  background-color: var(--hcm-bg-page);
+  background-image:
+    radial-gradient(ellipse 55% 65% at 82% 28%, var(--hcm-accent-glow), transparent 65%),
+    radial-gradient(ellipse 45% 55% at 12% 20%, rgba(245, 158, 11, 0.08), transparent 60%),
+    linear-gradient(to right, var(--hcm-hero-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--hcm-hero-grid) 1px, transparent 1px);
+  background-size: auto, auto, 42px 42px, 42px 42px;
+}
+
+.hcm-lp .hcm-portals-glow,
+.hcm-lp .hcm-security-glow,
+.hcm-lp .hcm-pricing-glow {
+  background-color: #070b14;
+  background-image:
+    radial-gradient(ellipse 55% 55% at 80% 20%, var(--hcm-accent-glow), transparent 65%),
+    radial-gradient(ellipse 45% 45% at 15% 80%, rgba(245, 158, 11, 0.06), transparent 60%);
+}
+
+.hcm-lp .hcm-card-shadow {
+  box-shadow: var(--hcm-shadow-card);
+}
+
+.hcm-lp .hcm-card-shadow-lg {
+  box-shadow: var(--hcm-shadow-card-lg);
+}
+
+.hcm-lp .hcm-price-text {
+  color: var(--hcm-price-accent);
+}
+
+/* Smooth Shimmer Animation for Special Offer Ribbon / CTA */
+@keyframes hcmShimmerSlide {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(260%) skewX(-18deg);
+  }
+}
+
+.hcm-lp .hcm-animate-shimmer {
+  animation: hcmShimmerSlide 3.2s ease-in-out infinite;
+}
+
+@keyframes hcmSoftFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.hcm-lp .hcm-animate-soft-float {
+  animation: hcmSoftFloat 5s ease-in-out infinite;
+}

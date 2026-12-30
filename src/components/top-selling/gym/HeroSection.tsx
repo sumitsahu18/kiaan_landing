@@ -1,0 +1,203 @@
+import {
+  ArrowRight,
+  ExternalLink,
+  Dumbbell,
+  QrCode,
+  BellRing,
+  Users,
+  ShieldCheck,
+  Flame,
+  Smartphone,
+  TrendingUp,
+  type LucideIcon,
+} from "lucide-react";
+import { siteConfig } from "./siteConfig";
+
+interface DockCapability {
+  icon: LucideIcon;
+  title: string;
+  subtitle: string;
+}
+
+const dockCapabilities: DockCapability[] = [
+  {
+    icon: Users,
+    title: "Member & Plan Roster",
+    subtitle: "Active, expiring & PT plans",
+  },
+  {
+    icon: QrCode,
+    title: "UPI QR & Cash POS",
+    subtitle: "Instant front-desk invoices",
+  },
+  {
+    icon: BellRing,
+    title: "Auto-Dunning Engine",
+    subtitle: "Smart SMS & Email renewals",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Multi-Branch SaaS",
+    subtitle: "100% source code ownership",
+  },
+];
+
+export default function HeroSection() {
+  return (
+    <section
+      id="top"
+      className="relative overflow-hidden bg-[#090A0D] text-white"
+    >
+      {/* Full-Bleed Cinematic Gym Background Image */}
+      <img
+        src={siteConfig.images.heroBg}
+        alt="Modern luxury gym floor with dumbbells and barbell rack"
+        className="absolute inset-0 w-full h-full object-cover object-center scale-[1.01]"
+      />
+
+      {/* Directional Cinematic Scrim */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-gradient-to-r from-[#090A0D]/95 via-[#090A0D]/82 to-[#090A0D]/45"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-gradient-to-t from-[#090A0D] via-transparent to-[#090A0D]/50"
+      />
+
+      {/* Subtle Warm Ember Glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 -left-20 w-[420px] h-[340px] rounded-full bg-[#FF4D1C]/20 blur-[120px]"
+      />
+
+      <div className="g-section-container relative z-10 py-10 lg:py-14 space-y-8 lg:space-y-10">
+        {/* Main Editorial Split */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          {/* Left: Bold Gym-First Editorial Copy */}
+          <div className="lg:col-span-7 space-y-5 text-center lg:text-left">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15">
+              <Dumbbell className="w-3.5 h-3.5 text-[#FF6E42]" />
+              <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-stone-100">
+                {siteConfig.productName} &bull; Built for Fitness Clubs &amp; Gyms
+              </span>
+            </div>
+
+            <h1 className="g-font-display text-3xl sm:text-5xl lg:text-[3.5rem] font-bold tracking-tight text-white leading-[1.06]">
+              Built to Power{" "}
+              <span className="g-ember-text-grad">
+                Modern Gyms &amp;
+              </span>{" "}
+              Fitness Clubs
+            </h1>
+
+            <p className="text-sm sm:text-base lg:text-lg text-stone-300 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+              Run member onboarding, tiered workout plans, UPI QR &amp; cash billing, automated
+              renewal reminders, and multi-branch revenue tracking from one dedicated gym platform.
+            </p>
+
+            {/* CTAs */}
+            <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-1">
+              <a
+                href="#special-offer"
+                className="g-btn-ember-glow w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-bold text-sm"
+              >
+                <Flame className="w-4 h-4 fill-current" />
+                <span>Claim Launch Offer</span>
+                <ArrowRight className="w-4 h-4" />
+              </a>
+              <a
+                href={siteConfig.liveDemoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl border border-white/25 bg-white/10 hover:bg-white/15 backdrop-blur-md text-white font-bold text-sm transition-all"
+              >
+                <span>Live Demo</span>
+                <ExternalLink className="w-4 h-4" />
+              </a>
+            </div>
+          </div>
+
+          {/* Right: Sleek Frosted Gym Visual Showcase */}
+          <div className="lg:col-span-5 space-y-3">
+            <div
+              className="relative rounded-2xl overflow-hidden border border-white/15 bg-[#111318]/70 backdrop-blur-md"
+              style={{ boxShadow: "0 24px 64px -16px rgba(0, 0, 0, 0.78)" }}
+            >
+              <div className="relative h-48 sm:h-56 w-full">
+                <img
+                  src={siteConfig.images.workflow}
+                  alt="Kiaan GymOS modern gym front desk"
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#090A0D]/90 via-[#090A0D]/25 to-transparent" />
+
+                <div className="absolute top-3 left-3 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#090A0D]/80 backdrop-blur-md border border-white/15 text-[11px] font-bold text-white">
+                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                  <span>Live Gym Operations</span>
+                </div>
+
+                <div className="absolute bottom-3 left-3 right-3 flex items-end justify-between gap-3">
+                  <div>
+                    <p className="text-[10px] font-bold uppercase tracking-wider text-amber-400">
+                      Front-Desk &amp; Member App
+                    </p>
+                    <p className="g-font-display text-sm sm:text-base font-bold text-white">
+                      Instant UPI QR Check-in &amp; Billing
+                    </p>
+                  </div>
+                  <span className="px-2.5 py-1 rounded-lg bg-[#FF4D1C] text-white text-[11px] font-bold shrink-0">
+                    POS Ready
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-3">
+              <div className="p-3.5 rounded-xl bg-white/[0.08] backdrop-blur-md border border-white/15">
+                <div className="flex items-center justify-between text-stone-300 mb-1">
+                  <span className="text-[11px] font-semibold">Renewal Rate</span>
+                  <TrendingUp className="w-3.5 h-3.5 text-amber-400" />
+                </div>
+                <p className="g-font-display text-xl font-bold text-white">98.4%</p>
+                <p className="text-[11px] text-stone-400">Automated dunning alerts</p>
+              </div>
+
+              <div className="p-3.5 rounded-xl bg-white/[0.08] backdrop-blur-md border border-white/15">
+                <div className="flex items-center justify-between text-stone-300 mb-1">
+                  <span className="text-[11px] font-semibold">All Platforms</span>
+                  <Smartphone className="w-3.5 h-3.5 text-[#FF6E42]" />
+                </div>
+                <p className="g-font-display text-xl font-bold text-white">4-in-1</p>
+                <p className="text-[11px] text-stone-400">Web, PWA, Android &amp; iOS</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom Full-Width Frosted Gym Capability Dock */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2">
+          {dockCapabilities.map((item) => {
+            const Icon = item.icon;
+            return (
+              <div
+                key={item.title}
+                className="g-dock-card flex items-center gap-3 p-3.5 rounded-xl"
+              >
+                <div className="w-9 h-9 rounded-lg bg-[#FF4D1C]/20 text-[#FF6E42] flex items-center justify-center shrink-0">
+                  <Icon className="w-4 h-4" />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-xs sm:text-sm font-bold text-white truncate">
+                    {item.title}
+                  </p>
+                  <p className="text-[11px] text-stone-400 truncate">{item.subtitle}</p>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}

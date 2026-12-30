@@ -1,0 +1,139 @@
+/* Strictly scoped styles for Horizex Property Management SaaS landing page */
+.horizex-lp {
+  --hx-font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --hx-font-display: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  background-color: #060d18;
+  color: #ffffff;
+  font-family: var(--hx-font-sans);
+  overflow-x: clip;
+  color-scheme: dark;
+}
+
+.horizex-lp ::selection {
+  background-color: rgba(16, 185, 129, 0.4);
+  color: #ffffff;
+}
+
+.horizex-lp .hx-font-display {
+  font-family: var(--hx-font-display);
+}
+
+/* Deep Obsidian Navy + Emerald-Teal & Electric Cyan Backdrop */
+.horizex-lp.cosmic-bg,
+.horizex-lp .cosmic-bg {
+  background:
+    radial-gradient(ellipse 65% 45% at 74% 22%, rgba(6, 182, 212, 0.22) 0%, transparent 65%),
+    radial-gradient(ellipse 50% 40% at 15% 20%, rgba(16, 185, 129, 0.18) 0%, transparent 65%),
+    radial-gradient(ellipse 60% 35% at 50% 54%, rgba(14, 165, 233, 0.14) 0%, transparent 65%),
+    radial-gradient(ellipse 75% 40% at 50% 92%, rgba(16, 185, 129, 0.14) 0%, transparent 70%),
+    linear-gradient(180deg, #060d18 0%, #091728 36%, #0b2036 68%, #060e1a 100%);
+}
+
+/* Primary Emerald-to-Cyan CTA Button */
+.horizex-lp .btn-offer-pink {
+  background: linear-gradient(90deg, #10b981 0%, #06b6d4 100%);
+  box-shadow: 0 8px 28px rgba(16, 185, 129, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.horizex-lp .btn-offer-pink:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 34px rgba(6, 182, 212, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  filter: brightness(1.06);
+}
+
+.horizex-lp .btn-offer-pink:active {
+  transform: scale(0.98);
+}
+
+/* Top bar Electric Cyan-Teal Pill */
+.horizex-lp .btn-limited-coral {
+  background: linear-gradient(90deg, #0ea5e9 0%, #10b981 100%);
+  box-shadow: 0 4px 18px rgba(14, 165, 233, 0.38);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.horizex-lp .btn-limited-coral:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 24px rgba(16, 185, 129, 0.55);
+}
+
+/* Feature Glass Card */
+.horizex-lp .feature-glass-card {
+  background: linear-gradient(180deg, rgba(14, 34, 58, 0.58) 0%, rgba(9, 21, 38, 0.82) 100%);
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  box-shadow: 0 10px 30px rgba(3, 8, 18, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.horizex-lp .feature-glass-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(16, 185, 129, 0.5);
+  box-shadow: 0 16px 36px rgba(3, 8, 18, 0.65), 0 0 24px rgba(6, 182, 212, 0.2);
+}
+
+/* Highlight Banner Shell */
+.horizex-lp .pricing-card-shell {
+  background: linear-gradient(180deg, rgba(13, 35, 58, 0.9) 0%, rgba(8, 22, 38, 0.95) 100%);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  box-shadow:
+    0 20px 60px rgba(3, 8, 18, 0.7),
+    0 0 45px rgba(6, 182, 212, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+/* Glass surfaces for Portals, Modules, Workflow, FAQ (overrides global .glass-panel via higher specificity) */
+.horizex-lp .glass-panel {
+  background: linear-gradient(145deg, rgba(14, 34, 58, 0.56) 0%, rgba(7, 17, 32, 0.85) 100%);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  box-shadow: 0 12px 40px rgba(3, 8, 18, 0.55);
+}
+
+.horizex-lp .glass-card {
+  background: linear-gradient(160deg, rgba(15, 36, 62, 0.52) 0%, rgba(8, 20, 36, 0.8) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(56, 189, 248, 0.18);
+  box-shadow: 0 8px 26px rgba(3, 8, 18, 0.4);
+}
+
+.horizex-lp .glass-card-hover {
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.horizex-lp .glass-card-hover:hover {
+  transform: translateY(-3px);
+  border-color: rgba(16, 185, 129, 0.45);
+  box-shadow: 0 14px 34px rgba(3, 8, 18, 0.6), 0 0 24px rgba(6, 182, 212, 0.18);
+}
+
+.horizex-lp .text-gold-gradient {
+  background: linear-gradient(135deg, #fde68a 0%, #f59e0b 52%, #fef08a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes horizexFloatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.horizex-lp .animate-float-slow {
+  animation: horizexFloatSlow 5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .horizex-lp .animate-float-slow {
+    animation: none;
+  }
+}

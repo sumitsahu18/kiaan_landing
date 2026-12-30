@@ -1,0 +1,245 @@
+.construction-lp,
+.construction-lp[data-theme="light"] {
+  --c-bg-page: #ffffff;
+  --c-bg-section-alt: #f8fafc;
+  --c-bg-card: #ffffff;
+  --c-bg-card-muted: #f1f5f9;
+  --c-bg-nav-scrolled: rgba(255, 255, 255, 0.96);
+  --c-bg-input: #f8fafc;
+
+  --c-text-primary: #0f172a;
+  --c-text-secondary: #475569;
+  --c-text-muted: #64748b;
+
+  --c-border-subtle: #e2e8f0;
+  --c-border-strong: #cbd5e1;
+
+  --c-accent-blue: #155dff;
+  --c-accent-blue-hover: #1a6fff;
+  --c-accent-blue-soft: #eff4ff;
+  --c-accent-blue-border: #c7d9ff;
+  --c-accent-gold: #c9962b;
+  --c-accent-gold-soft: rgba(201, 150, 43, 0.12);
+
+  --c-shadow-card: 0 4px 20px rgba(15, 23, 42, 0.05);
+  --c-shadow-card-hover: 0 14px 36px rgba(21, 93, 255, 0.12);
+
+  --c-glass-bg: rgba(255, 255, 255, 0.72);
+  --c-glass-border: rgba(255, 255, 255, 0.78);
+  --c-glass-input-bg: rgba(255, 255, 255, 0.62);
+  --c-glass-shadow: 0 24px 60px rgba(15, 23, 42, 0.12);
+
+  --c-font-display: "Bebas Neue", var(--font-anton), "Anton", sans-serif;
+  --c-font-body: "DM Sans", var(--font-manrope), "Manrope", system-ui, -apple-system, sans-serif;
+
+  background-color: var(--c-bg-page);
+  color: var(--c-text-primary);
+  font-family: var(--c-font-body);
+  overflow-x: clip;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.construction-lp[data-theme="dark"] {
+  --c-bg-page: #090e1a;
+  --c-bg-section-alt: #0f172a;
+  --c-bg-card: #131c31;
+  --c-bg-card-muted: #18233c;
+  --c-bg-nav-scrolled: rgba(9, 14, 26, 0.94);
+  --c-bg-input: #0d1424;
+
+  --c-text-primary: #f8fafc;
+  --c-text-secondary: #cbd5e1;
+  --c-text-muted: #94a3b8;
+
+  --c-border-subtle: #1e293b;
+  --c-border-strong: #334155;
+
+  --c-accent-blue: #2563eb;
+  --c-accent-blue-hover: #3b82f6;
+  --c-accent-blue-soft: rgba(37, 99, 235, 0.14);
+  --c-accent-blue-border: rgba(59, 130, 246, 0.3);
+  --c-accent-gold: #e6b84c;
+  --c-accent-gold-soft: rgba(230, 184, 76, 0.14);
+
+  --c-shadow-card: 0 8px 28px rgba(0, 0, 0, 0.32);
+  --c-shadow-card-hover: 0 16px 40px rgba(37, 99, 235, 0.2);
+
+  --c-glass-bg: rgba(19, 28, 49, 0.62);
+  --c-glass-border: rgba(148, 163, 184, 0.2);
+  --c-glass-input-bg: rgba(9, 14, 26, 0.55);
+  --c-glass-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+}
+
+.construction-lp .c-font-display {
+  font-family: var(--c-font-display);
+  letter-spacing: 0.025em;
+}
+
+.construction-lp .c-font-body {
+  font-family: var(--c-font-body);
+}
+
+/* Architectural blueprint grid overlay */
+.construction-lp .blueprint-grid {
+  background-image:
+    linear-gradient(rgba(21, 93, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(21, 93, 255, 0.07) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.construction-lp .blueprint-grid-subtle {
+  background-image:
+    linear-gradient(rgba(21, 93, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(21, 93, 255, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Signature buttons */
+.construction-lp .c-btn-primary {
+  background: var(--c-accent-blue);
+  color: #ffffff;
+  border: 1px solid transparent;
+  padding: 12px 26px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.22s ease;
+}
+
+.construction-lp .c-btn-primary:hover {
+  background: var(--c-accent-blue-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 26px rgba(21, 93, 255, 0.34);
+}
+
+.construction-lp .c-btn-hero-outline {
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  padding: 12px 26px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.22s ease;
+}
+
+.construction-lp .c-btn-hero-outline:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.55);
+  color: #ffffff;
+}
+
+/* Premium module & feature cards */
+.construction-lp .saas-card {
+  background: var(--c-bg-card);
+  border: 1px solid var(--c-border-subtle);
+  border-radius: 18px;
+  box-shadow: var(--c-shadow-card);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.construction-lp .saas-card:hover {
+  border-color: var(--c-accent-blue);
+  box-shadow: var(--c-shadow-card-hover);
+  transform: translateY(-3px);
+}
+
+.construction-lp .module-icon-box {
+  width: 50px;
+  height: 50px;
+  border-radius: 13px;
+  background: var(--c-accent-blue-soft);
+  border: 1px solid var(--c-accent-blue-border);
+  color: var(--c-accent-blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.25s ease;
+}
+
+.construction-lp .saas-card:hover .module-icon-box {
+  background: var(--c-accent-blue);
+  border-color: var(--c-accent-blue);
+  color: #ffffff;
+}
+
+.construction-lp .section-bar {
+  width: 42px;
+  height: 3px;
+  background: var(--c-accent-blue);
+  border-radius: 999px;
+}
+
+.construction-lp .section-kicker {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--c-accent-blue);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.construction-lp .container-main {
+  max-width: 1360px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 20px;
+  padding-right: 20px;
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .construction-lp .container-main {
+    padding-left: 36px;
+    padding-right: 36px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .construction-lp .container-main {
+    padding-left: 48px;
+    padding-right: 48px;
+  }
+}
+
+@keyframes constructionFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.construction-lp .c-animate-fade-up {
+  animation: constructionFadeUp 0.65s ease forwards;
+}
+
+.construction-lp .c-delay-100 {
+  animation-delay: 0.1s;
+  opacity: 0;
+}
+
+.construction-lp .c-delay-200 {
+  animation-delay: 0.2s;
+  opacity: 0;
+}
+
+.construction-lp .c-delay-300 {
+  animation-delay: 0.3s;
+  opacity: 0;
+}

@@ -1,0 +1,157 @@
+/* Scoped stylesheet for Kiaan Technology Employee Monitoring Landing Page (.insightfull-lp) */
+
+.insightfull-lp,
+.insightfull-lp[data-theme="light"] {
+  --if-background: #F2F0E5;
+  --if-foreground: #292D27;
+  --if-olive-dark: #293729;
+  --if-olive-secondary: #354332;
+  --if-cream-bg: #F2F0E5;
+  --if-card-bg: #F8F6ED;
+  --if-card-subtle: #EAE6D7;
+  --if-gold-muted: #B99A5D;
+  --if-gold-soft: #D4C39B;
+  --if-text-primary: #292D27;
+  --if-text-secondary: #77776B;
+  --if-border-warm: #DAD7C9;
+  --if-status-green: #4A7C59;
+  --if-status-red: #A84A44;
+
+  background-color: var(--if-cream-bg);
+  color: var(--if-text-primary);
+  font-family: "Plus Jakarta Sans", var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  overflow-x: clip;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.insightfull-lp[data-theme="dark"] {
+  --if-background: #141A14;
+  --if-foreground: #F2F0E5;
+  --if-olive-dark: #D4C39B;
+  --if-olive-secondary: #B99A5D;
+  --if-cream-bg: #141A14;
+  --if-card-bg: #1C241C;
+  --if-card-subtle: #253025;
+  --if-gold-muted: #B99A5D;
+  --if-gold-soft: #D4C39B;
+  --if-text-primary: #F2F0E5;
+  --if-text-secondary: #B5B5A6;
+  --if-border-warm: #2E3A2E;
+}
+
+.insightfull-lp .font-mono {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+.insightfull-lp ::selection {
+  background-color: rgba(212, 195, 155, 0.4);
+  color: #293729;
+}
+
+/* Theme-aware overrides for hardcoded hex utilities in dark mode (strictly scoped) */
+.insightfull-lp[data-theme="dark"] .bg-\[\#F2F0E5\],
+.insightfull-lp[data-theme="dark"] .bg-\[\#F2F0E5\]\/95 {
+  background-color: var(--if-cream-bg) !important;
+}
+
+.insightfull-lp[data-theme="dark"] .bg-\[\#F8F6ED\] {
+  background-color: var(--if-card-bg) !important;
+}
+
+.insightfull-lp[data-theme="dark"] .bg-\[\#EAE6D7\],
+.insightfull-lp[data-theme="dark"] .bg-\[\#EAE6D7\]\/45,
+.insightfull-lp[data-theme="dark"] .bg-\[\#EAE6D7\]\/40 {
+  background-color: var(--if-card-subtle) !important;
+}
+
+.insightfull-lp[data-theme="dark"] .text-\[\#292D27\],
+.insightfull-lp[data-theme="dark"] .text-\[\#293729\],
+.insightfull-lp[data-theme="dark"] .text-\[\#293729\]\/80,
+.insightfull-lp[data-theme="dark"] .text-\[\#354332\] {
+  color: var(--if-text-primary) !important;
+}
+
+.insightfull-lp[data-theme="dark"] .text-\[\#77776B\] {
+  color: var(--if-text-secondary) !important;
+}
+
+.insightfull-lp[data-theme="dark"] .border-\[\#DAD7C9\],
+.insightfull-lp[data-theme="dark"] .border-\[\#DAD7C9\]\/70,
+.insightfull-lp[data-theme="dark"] .divide-\[\#DAD7C9\] > :not(:last-child),
+.insightfull-lp[data-theme="dark"] .divide-\[\#DAD7C9\]\/70 > :not(:last-child) {
+  border-color: var(--if-border-warm) !important;
+}
+
+.insightfull-lp[data-theme="dark"] .bg-\[\#293729\] {
+  background-color: #253325 !important;
+}
+
+.insightfull-lp[data-theme="dark"] .bg-\[\#B99A5D\] {
+  color: #141A14 !important;
+}
+
+/* Frosted glass card & input helpers for Light & Dark modes */
+.insightfull-lp .if-glass-panel {
+  background: rgba(248, 246, 237, 0.78);
+  border-color: rgba(218, 215, 201, 0.85);
+}
+
+.insightfull-lp[data-theme="dark"] .if-glass-panel {
+  background: rgba(28, 36, 28, 0.78);
+  border-color: rgba(212, 195, 155, 0.16);
+}
+
+.insightfull-lp .if-glass-input {
+  background: rgba(242, 240, 229, 0.72);
+  border-color: rgba(218, 215, 201, 0.9);
+  color: #292D27;
+}
+
+.insightfull-lp .if-glass-input::placeholder {
+  color: rgba(119, 119, 107, 0.68);
+}
+
+.insightfull-lp[data-theme="dark"] .if-glass-input {
+  background: rgba(20, 26, 20, 0.65);
+  border-color: rgba(212, 195, 155, 0.18);
+  color: #F2F0E5;
+}
+
+.insightfull-lp[data-theme="dark"] .if-glass-input::placeholder {
+  color: rgba(181, 181, 166, 0.55);
+}
+
+.insightfull-lp[data-theme="dark"] .if-glass-input option {
+  background-color: #1C241C;
+  color: #F2F0E5;
+}
+
+/* Subtle dot-grid texture for hero & glass backdrops */
+.insightfull-lp .if-bg-dot-grid {
+  background-image: radial-gradient(rgba(185, 154, 93, 0.22) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.insightfull-lp[data-theme="dark"] .if-bg-dot-grid {
+  background-image: radial-gradient(rgba(212, 195, 155, 0.14) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+@keyframes insightfullShimmerSweep {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+
+.insightfull-lp .if-btn-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.24), transparent);
+  animation: insightfullShimmerSweep 3.2s ease-in-out infinite;
+  pointer-events: none;
+}

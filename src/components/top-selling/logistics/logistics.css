@@ -1,0 +1,403 @@
+.logistics-lp,
+.logistics-lp[data-theme="light"] {
+  --l-font-sans: "Inter", var(--font-manrope), "Manrope", system-ui, -apple-system, sans-serif;
+  --l-font-display: "Plus Jakarta Sans", var(--font-manrope), "Manrope", system-ui, -apple-system, sans-serif;
+
+  /* Palette */
+  --l-bg-page: #fafafc;
+  --l-bg-section-alt: rgba(255, 255, 255, 0.7);
+  --l-bg-section-faq: #ffffff;
+  --l-bg-card: #ffffff;
+  --l-bg-card-border: rgba(226, 232, 240, 0.8);
+  --l-bg-card-hover-border: rgba(200, 146, 35, 0.45);
+  --l-border-section: rgba(226, 232, 240, 0.7);
+
+  --l-text-primary: #0f172a;
+  --l-text-secondary: #334155;
+  --l-text-body: #475569;
+  --l-text-muted: #64748b;
+  --l-text-accent: #855815;
+  --l-text-accent-strong: #a87419;
+
+  /* Brand / Obsidian tokens */
+  --l-brand-50: #fdf9ee;
+  --l-brand-100: #f9efd3;
+  --l-brand-200: #f2dba0;
+  --l-brand-300: #e9c366;
+  --l-brand-400: #e0ad3a;
+  --l-brand-500: #c89223;
+  --l-brand-600: #a87419;
+  --l-brand-700: #855815;
+  --l-brand-800: #6b4617;
+  --l-brand-900: #583a16;
+
+  --l-obsidian-950: #07090e;
+  --l-obsidian-900: #0c1018;
+  --l-obsidian-800: #121824;
+  --l-obsidian-700: #1b2333;
+
+  /* Surfaces & Glass */
+  --l-glass-card-bg: rgba(255, 255, 255, 0.75);
+  --l-glass-card-border: rgba(255, 255, 255, 0.65);
+  --l-glass-card-shadow: 0 16px 48px -12px rgba(0, 0, 0, 0.22);
+
+  --l-glass-subtle-bg: rgba(255, 255, 255, 0.65);
+  --l-glass-subtle-border: rgba(226, 232, 240, 0.85);
+  --l-glass-subtle-text: #1e293b;
+
+  --l-glass-pill-bg: rgba(255, 255, 255, 0.72);
+  --l-glass-pill-border: rgba(200, 146, 35, 0.3);
+  --l-glass-pill-text: #6b4617;
+
+  --l-input-bg: rgba(255, 255, 255, 0.75);
+  --l-input-border: rgba(226, 232, 240, 0.9);
+  --l-input-text: #0f172a;
+  --l-input-placeholder: #94a3b8;
+  --l-option-bg: #ffffff;
+
+  --l-shadow-soft: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -4px rgba(15, 23, 42, 0.06);
+  --l-shadow-soft-lg: 0 4px 12px rgba(15, 23, 42, 0.05), 0 20px 40px -12px rgba(15, 23, 42, 0.1);
+  --l-shadow-gold-glow: 0 0 0 1px rgba(224, 173, 58, 0.28), 0 12px 32px -8px rgba(200, 146, 35, 0.25);
+
+  /* Hero overlays */
+  --l-hero-img-opacity: 0.35;
+  --l-hero-grad-x: linear-gradient(90deg, rgba(250, 250, 252, 0.95) 0%, rgba(250, 250, 252, 0.85) 50%, rgba(250, 250, 252, 0.7) 100%);
+  --l-hero-grad-y: linear-gradient(180deg, transparent 0%, transparent 55%, #fafafc 100%);
+  --l-glow-bg: rgba(224, 173, 58, 0.16);
+
+  /* Primary CTA */
+  --l-btn-primary-bg: #0f172a;
+  --l-btn-primary-hover: #1e293b;
+  --l-btn-primary-text: #ffffff;
+
+  /* Badge / Accent chips */
+  --l-gold-grad: linear-gradient(90deg, #855815 0%, #c89223 50%, #d97706 100%);
+  --l-offer-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.85) 0%, rgba(253, 249, 238, 0.8) 50%, rgba(249, 239, 211, 0.6) 100%);
+  --l-offer-border: rgba(200, 146, 35, 0.42);
+  --l-offer-top-line: linear-gradient(90deg, transparent, rgba(233, 195, 102, 0.7), transparent);
+  --l-offer-icon-bg: rgba(253, 249, 238, 0.9);
+  --l-offer-icon-border: rgba(242, 219, 160, 0.85);
+  --l-offer-icon-text: #855815;
+  --l-offer-save-bg: #0f172a;
+  --l-offer-save-text: #e9c366;
+
+  /* Status / Feedback */
+  --l-emerald-text: #047857;
+  --l-emerald-badge-bg: rgba(16, 185, 129, 0.12);
+  --l-emerald-badge-border: rgba(52, 211, 153, 0.35);
+
+  --l-step-badge-bg: #0f172a;
+  --l-step-badge-text: #ffffff;
+  --l-step-bar-bg: rgba(200, 146, 35, 0.5);
+
+  --l-divider-subtle: rgba(226, 232, 240, 0.75);
+  --l-faq-hover-bg: rgba(248, 250, 252, 0.75);
+  --l-faq-border-open: rgba(200, 146, 35, 0.45);
+  --l-faq-inner-border: rgba(241, 245, 249, 1);
+
+  --l-row-inactive-bg: rgba(255, 255, 255, 0.62);
+  --l-row-inactive-border: rgba(226, 232, 240, 0.75);
+  --l-row-badge-bg: rgba(255, 255, 255, 0.85);
+  --l-row-badge-border: #e2e8f0;
+  --l-row-badge-text: #334155;
+
+  --l-enquiry-card-bg: rgba(255, 255, 255, 0.78);
+  --l-enquiry-card-border: rgba(226, 232, 240, 0.85);
+  --l-enquiry-glow-1: rgba(224, 173, 58, 0.2);
+  --l-enquiry-glow-2: rgba(251, 191, 36, 0.15);
+
+  --l-error-bg: #fff1f2;
+  --l-error-border: #fecdd3;
+  --l-error-text: #9f1239;
+
+  --l-sent-bg: #ecfdf5;
+  --l-sent-border: #a7f3d0;
+  --l-sent-text: #065f46;
+
+  --l-warn-bg: #fffbeb;
+  --l-warn-border: #fde68a;
+  --l-warn-text: #78350f;
+  --l-warn-icon: #d97706;
+
+  --l-topbar-bg: #0c1018;
+  --l-topbar-border: rgba(255, 255, 255, 0.1);
+
+  background-color: var(--l-bg-page);
+  color: var(--l-text-primary);
+  font-family: var(--l-font-sans);
+  overflow-x: clip;
+  transition: background-color 0.25s ease, color 0.25s ease;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.logistics-lp[data-theme="dark"] {
+  --l-bg-page: #07090e;
+  --l-bg-section-alt: rgba(12, 16, 24, 0.45);
+  --l-bg-section-faq: rgba(12, 16, 24, 0.4);
+  --l-bg-card: #0c1018;
+  --l-bg-card-border: rgba(255, 255, 255, 0.08);
+  --l-bg-card-hover-border: rgba(224, 173, 58, 0.4);
+  --l-border-section: rgba(255, 255, 255, 0.06);
+
+  --l-text-primary: #ffffff;
+  --l-text-secondary: #e2e8f0;
+  --l-text-body: #cbd5e1;
+  --l-text-muted: #94a3b8;
+  --l-text-accent: #e0ad3a;
+  --l-text-accent-strong: #e9c366;
+
+  --l-glass-card-bg: rgba(12, 16, 24, 0.65);
+  --l-glass-card-border: rgba(255, 255, 255, 0.14);
+  --l-glass-card-shadow: 0 20px 56px -12px rgba(0, 0, 0, 0.65);
+
+  --l-glass-subtle-bg: rgba(255, 255, 255, 0.06);
+  --l-glass-subtle-border: rgba(255, 255, 255, 0.12);
+  --l-glass-subtle-text: #f1f5f9;
+
+  --l-glass-pill-bg: rgba(7, 9, 14, 0.65);
+  --l-glass-pill-border: rgba(224, 173, 58, 0.3);
+  --l-glass-pill-text: #e9c366;
+
+  --l-input-bg: rgba(255, 255, 255, 0.05);
+  --l-input-border: rgba(255, 255, 255, 0.12);
+  --l-input-text: #ffffff;
+  --l-input-placeholder: #64748b;
+  --l-option-bg: #0c1018;
+
+  --l-shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.35);
+  --l-shadow-soft-lg: 0 20px 44px -12px rgba(0, 0, 0, 0.55);
+
+  --l-hero-img-opacity: 0.3;
+  --l-hero-grad-x: linear-gradient(90deg, rgba(7, 9, 14, 0.95) 0%, rgba(7, 9, 14, 0.82) 50%, rgba(7, 9, 14, 0.68) 100%);
+  --l-hero-grad-y: linear-gradient(180deg, transparent 0%, transparent 55%, #07090e 100%);
+  --l-glow-bg: rgba(200, 146, 35, 0.16);
+
+  --l-btn-primary-bg: #c89223;
+  --l-btn-primary-hover: #e0ad3a;
+  --l-btn-primary-text: #07090e;
+
+  --l-gold-grad: linear-gradient(90deg, #f2dba0 0%, #e0ad3a 50%, #fcd34d 100%);
+  --l-offer-bg: linear-gradient(135deg, rgba(12, 16, 24, 0.72) 0%, rgba(18, 24, 36, 0.66) 50%, rgba(88, 58, 22, 0.36) 100%);
+  --l-offer-border: rgba(224, 173, 58, 0.35);
+  --l-offer-top-line: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  --l-offer-icon-bg: rgba(200, 146, 35, 0.16);
+  --l-offer-icon-border: rgba(224, 173, 58, 0.25);
+  --l-offer-icon-text: #e9c366;
+  --l-offer-save-bg: #c89223;
+  --l-offer-save-text: #07090e;
+
+  --l-emerald-text: #6ee7b7;
+  --l-emerald-badge-bg: rgba(16, 185, 129, 0.15);
+  --l-emerald-badge-border: rgba(52, 211, 153, 0.3);
+
+  --l-step-badge-bg: #c89223;
+  --l-step-badge-text: #07090e;
+  --l-step-bar-bg: rgba(224, 173, 58, 0.5);
+
+  --l-divider-subtle: rgba(255, 255, 255, 0.1);
+  --l-faq-hover-bg: rgba(255, 255, 255, 0.03);
+  --l-faq-border-open: rgba(224, 173, 58, 0.38);
+  --l-faq-inner-border: rgba(255, 255, 255, 0.06);
+
+  --l-row-inactive-bg: rgba(255, 255, 255, 0.04);
+  --l-row-inactive-border: rgba(255, 255, 255, 0.08);
+  --l-row-badge-bg: rgba(12, 16, 24, 0.85);
+  --l-row-badge-border: rgba(255, 255, 255, 0.1);
+  --l-row-badge-text: #e2e8f0;
+
+  --l-enquiry-card-bg: rgba(12, 16, 24, 0.72);
+  --l-enquiry-card-border: rgba(255, 255, 255, 0.1);
+  --l-enquiry-glow-1: rgba(200, 146, 35, 0.15);
+  --l-enquiry-glow-2: rgba(168, 116, 25, 0.15);
+
+  --l-error-bg: rgba(244, 63, 94, 0.12);
+  --l-error-border: rgba(244, 63, 94, 0.3);
+  --l-error-text: #fda4af;
+
+  --l-sent-bg: rgba(16, 185, 129, 0.12);
+  --l-sent-border: rgba(16, 185, 129, 0.3);
+  --l-sent-text: #6ee7b7;
+
+  --l-warn-bg: rgba(245, 158, 11, 0.12);
+  --l-warn-border: rgba(245, 158, 11, 0.3);
+  --l-warn-text: #fde68a;
+  --l-warn-icon: #fbbf24;
+}
+
+.logistics-lp .l-font-display {
+  font-family: var(--l-font-display);
+}
+
+.logistics-lp .l-section-container {
+  max-width: 80rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  width: 100%;
+}
+
+@media (min-width: 640px) {
+  .logistics-lp .l-section-container {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .logistics-lp .l-section-container {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+.logistics-lp .l-surface-card {
+  background-color: var(--l-bg-card);
+  border: 1px solid var(--l-bg-card-border);
+  box-shadow: var(--l-shadow-soft);
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.logistics-lp .l-surface-card:hover {
+  border-color: var(--l-bg-card-hover-border);
+}
+
+.logistics-lp .l-glass-card {
+  background-color: var(--l-glass-card-bg);
+  border: 1px solid var(--l-glass-card-border);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: var(--l-glass-card-shadow);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.logistics-lp .l-glass-subtle {
+  background-color: var(--l-glass-subtle-bg);
+  border: 1px solid var(--l-glass-subtle-border);
+  color: var(--l-glass-subtle-text);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.logistics-lp .l-glass-subtle:hover {
+  border-color: rgba(16, 185, 129, 0.55);
+}
+
+.logistics-lp .l-glass-pill {
+  background-color: var(--l-glass-pill-bg);
+  border: 1px solid var(--l-glass-pill-border);
+  color: var(--l-glass-pill-text);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.logistics-lp .l-gold-text-gradient {
+  background: var(--l-gold-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.logistics-lp .l-btn-primary {
+  background-color: var(--l-btn-primary-bg);
+  color: var(--l-btn-primary-text);
+  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.logistics-lp .l-btn-primary:hover {
+  background-color: var(--l-btn-primary-hover);
+}
+
+.logistics-lp .l-glass-input {
+  width: 100%;
+  padding-left: 2.5rem;
+  padding-right: 0.875rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--l-input-border);
+  background-color: var(--l-input-bg);
+  color: var(--l-input-text);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.logistics-lp .l-glass-input::placeholder {
+  color: var(--l-input-placeholder);
+}
+
+.logistics-lp .l-glass-input:focus {
+  outline: none;
+  border-color: #c89223;
+  box-shadow: 0 0 0 2px rgba(200, 146, 35, 0.35);
+}
+
+.logistics-lp[data-theme="dark"] .l-glass-input {
+  color-scheme: dark;
+}
+
+.logistics-lp .l-glass-input option {
+  background-color: var(--l-option-bg);
+  color: var(--l-input-text);
+}
+
+.logistics-lp .l-offer-card {
+  background: var(--l-offer-bg);
+  border: 1px solid var(--l-offer-border);
+  box-shadow: var(--l-shadow-gold-glow);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.logistics-lp .l-offer-icon {
+  background-color: var(--l-offer-icon-bg);
+  border: 1px solid var(--l-offer-icon-border);
+  color: var(--l-offer-icon-text);
+}
+
+.logistics-lp .l-faq-item {
+  background-color: var(--l-bg-card);
+  border: 1px solid var(--l-bg-card-border);
+  box-shadow: var(--l-shadow-soft);
+  transition: border-color 0.2s ease;
+}
+
+.logistics-lp .l-faq-item[data-open="true"] {
+  border-color: var(--l-faq-border-open);
+}
+
+.logistics-lp .l-faq-trigger:hover {
+  background-color: var(--l-faq-hover-bg);
+}
+
+.logistics-lp .l-offer-deliverable:hover {
+  border-color: var(--l-bg-card-hover-border);
+}
+
+.logistics-lp .l-chain-row {
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.logistics-lp .l-chain-row[data-active="false"]:hover {
+  border-color: rgba(224, 173, 58, 0.45);
+}
+
+.logistics-lp .l-select-wrap {
+  position: relative;
+}
+
+.logistics-lp .l-select-wrap select {
+  appearance: none;
+  padding-right: 2.25rem;
+}
+
+.logistics-lp .l-link-accent {
+  color: var(--l-text-accent);
+}
+
+.logistics-lp .l-link-accent:hover {
+  text-decoration: underline;
+}

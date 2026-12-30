@@ -1,0 +1,404 @@
+/* Strictly scoped styles for Kiaan Property Management Platform (Doorloop edition) */
+.doorloop-lp,
+.doorloop-lp[data-theme="light"] {
+  --dl-font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  /* Light theme tokens */
+  --dl-bg-page: #f4f8f7;
+  --dl-bg-white: #ffffff;
+  --dl-bg-alt: #f4f8f7;
+  --dl-bg-card: #ffffff;
+  --dl-bg-card-soft: #f4f8f7;
+  --dl-bg-muted: #f1f5f9;
+  --dl-bg-tablist: rgba(241, 245, 249, 0.85);
+  --dl-bg-cap: rgba(248, 250, 252, 0.8);
+  --dl-bg-input: rgba(248, 250, 252, 0.9);
+  --dl-bg-input-focus: #ffffff;
+
+  --dl-border-section: rgba(226, 232, 240, 0.85);
+  --dl-border-card: rgba(226, 232, 240, 0.95);
+  --dl-border-card-hover: #cbd5e1;
+  --dl-border-input: #e2e8f0;
+  --dl-border-cap: #f1f5f9;
+  --dl-border-img: rgba(226, 232, 240, 0.85);
+
+  --dl-text-primary: #0f172a;
+  --dl-text-secondary: #475569;
+  --dl-text-body: #334155;
+  --dl-text-label: #334155;
+  --dl-text-muted: #64748b;
+  --dl-text-placeholder: #94a3b8;
+  --dl-icon-input: #94a3b8;
+
+  --dl-kicker: #059669;
+  --dl-badge-bg: #ecfdf5;
+  --dl-badge-border: rgba(16, 185, 129, 0.32);
+  --dl-badge-text: #065f46;
+
+  --dl-mod-icon-bg: #ecfdf5;
+  --dl-mod-icon-border: rgba(16, 185, 129, 0.25);
+  --dl-mod-icon-text: #047857;
+
+  --dl-cap-icon-bg: rgba(16, 185, 129, 0.15);
+  --dl-cap-icon-text: #047857;
+
+  --dl-tab-hover-bg: rgba(255, 255, 255, 0.75);
+  --dl-tab-hover-text: #0f172a;
+
+  --dl-faq-open-bg: #f4f8f7;
+  --dl-faq-open-border: rgba(16, 185, 129, 0.5);
+  --dl-faq-closed-bg: #ffffff;
+  --dl-faq-chev-closed-bg: #f8fafc;
+  --dl-faq-chev-closed-border: #e2e8f0;
+  --dl-faq-chev-closed-text: #64748b;
+  --dl-faq-chev-open-bg: rgba(16, 185, 129, 0.15);
+  --dl-faq-chev-open-border: rgba(16, 185, 129, 0.4);
+  --dl-faq-chev-open-text: #047857;
+  --dl-faq-divider: rgba(226, 232, 240, 0.85);
+
+  --dl-shadow-panel: 0 10px 35px -5px rgba(4, 20, 26, 0.09), 0 4px 12px -4px rgba(4, 20, 26, 0.04);
+  --dl-shadow-form: 0 20px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+
+  --dl-grid-line: rgba(16, 185, 129, 0.06);
+  --dl-dots: rgba(13, 148, 136, 0.16);
+
+  --dl-status-sent-bg: #ecfdf5;
+  --dl-status-sent-border: rgba(16, 185, 129, 0.3);
+  --dl-status-sent-text: #065f46;
+
+  --dl-status-fb-bg: #fffbeb;
+  --dl-status-fb-border: rgba(251, 191, 36, 0.45);
+  --dl-status-fb-text: #1e293b;
+  --dl-status-fb-icon: #d97706;
+  --dl-status-fb-btn-bg: #0f172a;
+  --dl-status-fb-btn-text: #ffffff;
+
+  --dl-status-err-bg: #fff1f2;
+  --dl-status-err-border: rgba(244, 63, 94, 0.3);
+  --dl-status-err-text: #be123c;
+
+  background-color: var(--dl-bg-page);
+  color: var(--dl-text-primary);
+  font-family: var(--dl-font-sans);
+  overflow-x: clip;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.doorloop-lp[data-theme="dark"] {
+  --dl-bg-page: #04141a;
+  --dl-bg-white: #04141a;
+  --dl-bg-alt: #061b22;
+  --dl-bg-card: #08222b;
+  --dl-bg-card-soft: #071e26;
+  --dl-bg-muted: #071e26;
+  --dl-bg-tablist: #071e26;
+  --dl-bg-cap: rgba(4, 47, 46, 0.4);
+  --dl-bg-input: #05161d;
+  --dl-bg-input-focus: #061c24;
+
+  --dl-border-section: rgba(19, 78, 74, 0.7);
+  --dl-border-card: rgba(19, 78, 74, 0.72);
+  --dl-border-card-hover: #115e59;
+  --dl-border-input: rgba(17, 94, 89, 0.8);
+  --dl-border-cap: rgba(19, 78, 74, 0.6);
+  --dl-border-img: #1e293b;
+
+  --dl-text-primary: #ffffff;
+  --dl-text-secondary: #cbd5e1;
+  --dl-text-body: #e2e8f0;
+  --dl-text-label: #ccfbf1;
+  --dl-text-muted: #94a3b8;
+  --dl-text-placeholder: #64748b;
+  --dl-icon-input: rgba(45, 212, 191, 0.7);
+
+  --dl-kicker: #34d399;
+  --dl-badge-bg: rgba(16, 185, 129, 0.12);
+  --dl-badge-border: rgba(16, 185, 129, 0.28);
+  --dl-badge-text: #6ee7b7;
+
+  --dl-mod-icon-bg: rgba(16, 185, 129, 0.12);
+  --dl-mod-icon-border: rgba(16, 185, 129, 0.28);
+  --dl-mod-icon-text: #34d399;
+
+  --dl-cap-icon-bg: rgba(16, 185, 129, 0.2);
+  --dl-cap-icon-text: #34d399;
+
+  --dl-tab-hover-bg: rgba(19, 78, 74, 0.6);
+  --dl-tab-hover-text: #ffffff;
+
+  --dl-faq-open-bg: #071e26;
+  --dl-faq-open-border: rgba(16, 185, 129, 0.42);
+  --dl-faq-closed-bg: #061b22;
+  --dl-faq-chev-closed-bg: rgba(4, 47, 46, 0.8);
+  --dl-faq-chev-closed-border: #115e59;
+  --dl-faq-chev-closed-text: #5eead4;
+  --dl-faq-chev-open-bg: rgba(16, 185, 129, 0.15);
+  --dl-faq-chev-open-border: rgba(16, 185, 129, 0.4);
+  --dl-faq-chev-open-text: #34d399;
+  --dl-faq-divider: rgba(19, 78, 74, 0.7);
+
+  --dl-shadow-panel: 0 20px 50px -12px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  --dl-shadow-form: 0 20px 50px -12px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.06);
+
+  --dl-grid-line: rgba(52, 211, 153, 0.05);
+  --dl-dots: rgba(52, 211, 153, 0.14);
+
+  --dl-status-sent-bg: rgba(16, 185, 129, 0.1);
+  --dl-status-sent-border: rgba(16, 185, 129, 0.32);
+  --dl-status-sent-text: #6ee7b7;
+
+  --dl-status-fb-bg: rgba(245, 158, 11, 0.1);
+  --dl-status-fb-border: rgba(251, 191, 36, 0.4);
+  --dl-status-fb-text: #e2e8f0;
+  --dl-status-fb-icon: #fbbf24;
+  --dl-status-fb-btn-bg: linear-gradient(135deg, #f59e0b 0%, #fbbf24 50%, #fcd34d 100%);
+  --dl-status-fb-btn-text: #020617;
+
+  --dl-status-err-bg: rgba(244, 63, 94, 0.1);
+  --dl-status-err-border: rgba(244, 63, 94, 0.32);
+  --dl-status-err-text: #fda4af;
+}
+
+/* Custom Tailwind v3 brand/gradient/shadow utilities re-declared cleanly under .doorloop-lp */
+.doorloop-lp .dl-bg-arch-grid {
+  background-size: 40px 40px;
+  background-image:
+    linear-gradient(to right, var(--dl-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--dl-grid-line) 1px, transparent 1px);
+}
+
+.doorloop-lp .dl-bg-arch-dots {
+  background-size: 24px 24px;
+  background-image: radial-gradient(var(--dl-dots) 1px, transparent 1px);
+}
+
+.doorloop-lp .dl-text-gold-gradient {
+  background: linear-gradient(135deg, #fbbf24 0%, #fde68a 50%, #f59e0b 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.doorloop-lp .dl-bg-emerald-gradient {
+  background: linear-gradient(135deg, #059669 0%, #10b981 50%, #14b8a6 100%);
+}
+
+.doorloop-lp .dl-bg-gold-gradient {
+  background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 50%, #fcd34d 100%);
+}
+
+.doorloop-lp .dl-bg-offer-banner {
+  background: linear-gradient(110deg, #059669 0%, #0d9488 50%, #d97706 100%);
+}
+
+.doorloop-lp .dl-bg-teal-hairline {
+  background: linear-gradient(90deg, transparent 0%, rgba(16, 185, 129, 0.55) 50%, transparent 100%);
+}
+
+.doorloop-lp .dl-shadow-emerald-glow {
+  box-shadow: 0 12px 35px -8px rgba(16, 185, 129, 0.42);
+}
+
+.doorloop-lp .dl-shadow-gold-glow {
+  box-shadow: 0 12px 35px -8px rgba(245, 158, 11, 0.38);
+}
+
+/* Theme-aware semantic classes */
+.doorloop-lp .dl-section-alt {
+  background-color: var(--dl-bg-alt);
+  border-color: var(--dl-border-section);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.doorloop-lp .dl-section-white {
+  background-color: var(--dl-bg-white);
+  transition: background-color 0.25s ease;
+}
+
+.doorloop-lp .dl-heading {
+  color: var(--dl-text-primary);
+}
+
+.doorloop-lp .dl-secondary {
+  color: var(--dl-text-secondary);
+}
+
+.doorloop-lp .dl-muted {
+  color: var(--dl-text-muted);
+}
+
+.doorloop-lp .dl-kicker {
+  color: var(--dl-kicker);
+}
+
+.doorloop-lp .dl-feature-card {
+  background-color: var(--dl-bg-card);
+  border: 1px solid var(--dl-border-card);
+  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.25s ease;
+}
+
+.doorloop-lp .dl-feature-card:hover {
+  border-color: rgba(16, 185, 129, 0.5);
+  transform: translateY(-2px);
+}
+
+.doorloop-lp .dl-mod-icon {
+  background-color: var(--dl-mod-icon-bg);
+  border: 1px solid var(--dl-mod-icon-border);
+  color: var(--dl-mod-icon-text);
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.doorloop-lp .dl-feature-card:hover .dl-mod-icon {
+  background: linear-gradient(135deg, #059669 0%, #10b981 50%, #14b8a6 100%);
+  border-color: transparent;
+  color: #ffffff;
+}
+
+.doorloop-lp .dl-tablist {
+  background-color: var(--dl-bg-tablist);
+  border: 1px solid var(--dl-border-card);
+}
+
+.doorloop-lp .dl-tab-inactive {
+  color: var(--dl-text-secondary);
+}
+
+.doorloop-lp .dl-tab-inactive:hover {
+  background-color: var(--dl-tab-hover-bg);
+  color: var(--dl-tab-hover-text);
+}
+
+.doorloop-lp .dl-portal-panel {
+  background-color: var(--dl-bg-card-soft);
+  border: 1px solid var(--dl-border-card);
+  box-shadow: var(--dl-shadow-panel);
+}
+
+.doorloop-lp .dl-badge {
+  background-color: var(--dl-badge-bg);
+  border: 1px solid var(--dl-badge-border);
+  color: var(--dl-badge-text);
+}
+
+.doorloop-lp .dl-cap-box {
+  background-color: var(--dl-bg-white);
+  border: 1px solid var(--dl-border-card);
+}
+
+.doorloop-lp .dl-cap-item {
+  background-color: var(--dl-bg-cap);
+  border: 1px solid var(--dl-border-cap);
+  color: var(--dl-text-body);
+}
+
+.doorloop-lp .dl-cap-item:hover {
+  border-color: rgba(16, 185, 129, 0.35);
+}
+
+.doorloop-lp .dl-cap-icon {
+  background-color: var(--dl-cap-icon-bg);
+  color: var(--dl-cap-icon-text);
+}
+
+.doorloop-lp .dl-img-frame {
+  border: 1px solid var(--dl-border-img);
+}
+
+.doorloop-lp .dl-faq-open {
+  background-color: var(--dl-faq-open-bg);
+  border: 1px solid var(--dl-faq-open-border);
+}
+
+.doorloop-lp .dl-faq-closed {
+  background-color: var(--dl-faq-closed-bg);
+  border: 1px solid var(--dl-border-card);
+}
+
+.doorloop-lp .dl-faq-closed:hover {
+  border-color: var(--dl-border-card-hover);
+}
+
+.doorloop-lp .dl-faq-chev-open {
+  background-color: var(--dl-faq-chev-open-bg);
+  border: 1px solid var(--dl-faq-chev-open-border);
+  color: var(--dl-faq-chev-open-text);
+}
+
+.doorloop-lp .dl-faq-chev-closed {
+  background-color: var(--dl-faq-chev-closed-bg);
+  border: 1px solid var(--dl-faq-chev-closed-border);
+  color: var(--dl-faq-chev-closed-text);
+}
+
+.doorloop-lp .dl-faq-divider {
+  border-top: 1px solid var(--dl-faq-divider);
+}
+
+.doorloop-lp .dl-enquiry-shell {
+  background-color: var(--dl-bg-card);
+  border: 1px solid var(--dl-border-card);
+  box-shadow: var(--dl-shadow-form);
+}
+
+.doorloop-lp .dl-label {
+  color: var(--dl-text-label);
+}
+
+.doorloop-lp .dl-input-icon {
+  color: var(--dl-icon-input);
+}
+
+.doorloop-lp .dl-input {
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid var(--dl-border-input);
+  background-color: var(--dl-bg-input);
+  color: var(--dl-text-primary);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.doorloop-lp .dl-input::placeholder {
+  color: var(--dl-text-placeholder);
+}
+
+.doorloop-lp .dl-input:focus {
+  outline: none;
+  border-color: #10b981;
+  background-color: var(--dl-bg-input-focus);
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.15);
+}
+
+.doorloop-lp .dl-input option {
+  background-color: var(--dl-bg-card);
+  color: var(--dl-text-primary);
+}
+
+.doorloop-lp .dl-status-sent {
+  background-color: var(--dl-status-sent-bg);
+  border: 1px solid var(--dl-status-sent-border);
+  color: var(--dl-status-sent-text);
+}
+
+.doorloop-lp .dl-status-fallback {
+  background-color: var(--dl-status-fb-bg);
+  border: 1px solid var(--dl-status-fb-border);
+  color: var(--dl-status-fb-text);
+}
+
+.doorloop-lp .dl-status-fb-icon {
+  color: var(--dl-status-fb-icon);
+}
+
+.doorloop-lp .dl-status-fb-btn {
+  background: var(--dl-status-fb-btn-bg);
+  color: var(--dl-status-fb-btn-text);
+}
+
+.doorloop-lp .dl-status-error {
+  background-color: var(--dl-status-err-bg);
+  border: 1px solid var(--dl-status-err-border);
+  color: var(--dl-status-err-text);
+}
