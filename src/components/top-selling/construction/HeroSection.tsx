@@ -15,32 +15,51 @@ export default function HeroSection() {
       id="home"
       className="relative flex items-center overflow-hidden bg-[#0b1222] text-white"
     >
-      {/* Blueprint Grid & Radial Glow */}
-      <div className="absolute inset-0 blueprint-grid pointer-events-none" />
+      {/* Full-Width Background Image */}
+      <img
+        src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=1400&auto=format&fit=crop"
+        alt="Modern construction site managed with digital construction software"
+        className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
+      />
+
+      {/* Directional Left-to-Right Overlay: darker left for readability, clearer right for photo */}
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            "radial-gradient(ellipse 68% 58% at 62% 38%, rgba(21,93,255,0.22) 0%, transparent 72%)",
+            "linear-gradient(90deg, rgba(11,18,34,0.92) 0%, rgba(11,18,34,0.82) 42%, rgba(11,18,34,0.38) 70%, rgba(11,18,34,0.12) 100%)",
         }}
       />
       <div
-        className="absolute -bottom-24 -left-24 w-96 h-96 rounded-full pointer-events-none blur-3xl opacity-20"
-        style={{ background: "#c9962b" }}
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background:
+            "linear-gradient(180deg, rgba(11,18,34,0.35) 0%, transparent 25%, transparent 75%, rgba(11,18,34,0.6) 100%)",
+        }}
       />
 
-      <div className="container-main relative z-10 pt-14 pb-12 lg:pt-16 lg:pb-14">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+      {/* Subtle Blueprint Grid & Radial Glow */}
+      <div className="absolute inset-0 blueprint-grid pointer-events-none opacity-60" />
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background:
+            "radial-gradient(ellipse 55% 65% at 25% 45%, rgba(21,93,255,0.18) 0%, transparent 72%)",
+        }}
+      />
+
+      <div className="container-main relative z-10 pt-5 pb-5 lg:pt-6 lg:pb-5">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-end">
           {/* Left Copy */}
           <div className="lg:col-span-7">
-            <div className="c-animate-fade-up inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/[0.06] border border-white/15 mb-6">
+            <div className="c-animate-fade-up inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0b1222]/60 backdrop-blur-sm border border-white/15 mb-2.5">
               <span className="w-2 h-2 rounded-full bg-[#155dff]" />
               <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-blue-300">
                 {COMPANY.name} • Construction Management SaaS
               </span>
             </div>
 
-            <h1 className="c-animate-fade-up c-delay-100 c-font-display text-[54px] sm:text-[72px] xl:text-[92px] leading-[0.94] tracking-wide text-white mb-6">
+            <h1 className="c-animate-fade-up c-delay-100 c-font-display text-[34px] sm:text-[44px] xl:text-[52px] leading-[0.92] tracking-wide text-white mb-2.5">
               BUILD SMARTER.
               <br />
               <span className="text-[#3b82f6]">CONTROL EVERY</span>
@@ -48,74 +67,63 @@ export default function HeroSection() {
               JOB SITE.
             </h1>
 
-            <p className="c-animate-fade-up c-delay-200 text-base sm:text-lg leading-relaxed text-slate-300 max-w-xl mb-9">
+            <p className="c-animate-fade-up c-delay-200 text-[13px] sm:text-sm leading-snug text-slate-200 max-w-xl mb-3.5">
               {COMPANY.description}
             </p>
 
-            <div className="c-animate-fade-up c-delay-300 flex flex-wrap items-center gap-4">
+            <div className="c-animate-fade-up c-delay-300 flex flex-wrap items-center gap-2.5">
               <a
                 href={COMPANY.liveDemoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="c-btn-primary !px-7 !py-3.5 text-[15px]"
+                className="c-btn-primary !px-5 !py-2 text-[13px]"
               >
-                Live Demo <ArrowRight size={16} />
+                Live Demo <ArrowRight size={14} />
               </a>
-              <a href="#special-offer" className="c-btn-hero-outline !px-7 !py-3.5 text-[15px]">
+              <a href="#special-offer" className="c-btn-hero-outline !px-5 !py-2 text-[13px]">
                 View Special Offer
               </a>
             </div>
 
             {/* Grounded Capability Strip */}
-            <div className="c-animate-fade-up c-delay-300 grid grid-cols-1 sm:grid-cols-3 gap-4 mt-8 pt-6 border-t border-white/10">
+            <div className="c-animate-fade-up c-delay-300 grid grid-cols-1 sm:grid-cols-3 gap-2.5 mt-3.5 pt-3 border-t border-white/15">
               {heroPillars.map(({ icon: Icon, label, sub }) => (
-                <div key={label} className="flex items-start gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-[#155dff]/15 border border-[#155dff]/35 flex items-center justify-center shrink-0 text-blue-400">
-                    <Icon size={18} />
+                <div key={label} className="flex items-start gap-2">
+                  <div className="w-7 h-7 rounded-lg bg-[#155dff]/20 border border-[#155dff]/40 backdrop-blur-sm flex items-center justify-center shrink-0 text-blue-400">
+                    <Icon size={14} />
                   </div>
                   <div>
-                    <div className="text-sm font-bold text-white leading-snug">{label}</div>
-                    <div className="text-xs text-slate-400 mt-0.5">{sub}</div>
+                    <div className="text-[13px] font-bold text-white leading-tight">{label}</div>
+                    <div className="text-[11px] text-slate-300 mt-0.5">{sub}</div>
                   </div>
                 </div>
               ))}
             </div>
           </div>
 
-          {/* Right Architectural Visual + Floating Ops Cards */}
-          <div className="lg:col-span-5 relative c-animate-fade-up c-delay-200">
-            <div className="relative rounded-3xl overflow-hidden border border-white/15 shadow-[0_32px_70px_-16px_rgba(0,0,0,0.65)]">
-              <img
-                src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=1400&auto=format&fit=crop"
-                alt="Modern construction site managed with digital construction software"
-                className="w-full h-[360px] sm:h-[460px] object-cover block"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0b1222]/90 via-[#0b1222]/20 to-transparent" />
-
-              {/* Top Floating Status Pill */}
-              <div className="absolute top-5 left-5 right-5 flex items-center justify-between gap-2">
-                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#0b1222]/80 backdrop-blur-md border border-white/15 text-xs font-semibold text-white">
-                  <MapPin size={13} className="text-blue-400" />
-                  GPS Field Sync Active
-                </div>
-                <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#155dff]/90 backdrop-blur-md text-[11px] font-bold uppercase tracking-wider text-white">
-                  Multi-Tenant Ready
-                </div>
+          {/* Right Floating Ops Highlights over Clear Background Image */}
+          <div className="lg:col-span-5 flex flex-col justify-between gap-2.5 c-animate-fade-up c-delay-200">
+            <div className="flex items-center justify-start lg:justify-end flex-wrap gap-2">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-xl bg-[#0b1222]/80 backdrop-blur-md border border-white/15 text-xs font-semibold text-white">
+                <MapPin size={13} className="text-blue-400" />
+                GPS Field Sync Active
               </div>
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-[#155dff]/90 backdrop-blur-md text-[11px] font-bold uppercase tracking-wider text-white">
+                Multi-Tenant Ready
+              </div>
+            </div>
 
-              {/* Bottom In-Frame Operational Summary */}
-              <div className="absolute bottom-5 left-5 right-5 p-4 rounded-2xl bg-[#0f172a]/85 backdrop-blur-md border border-white/15">
-                <div className="flex items-center justify-between gap-4">
-                  <div>
-                    <div className="text-[10px] font-bold uppercase tracking-[0.14em] text-blue-400">
-                      Field-to-Office Platform
-                    </div>
-                    <div className="c-font-display text-2xl text-white mt-0.5 tracking-wide">
-                      PROJECTS • DRAWINGS • TIMESHEETS • CHAT
-                    </div>
+            <div className="p-3 rounded-2xl bg-[#0f172a]/80 backdrop-blur-md border border-white/15">
+              <div className="flex items-center justify-between gap-4">
+                <div>
+                  <div className="text-[10px] font-bold uppercase tracking-[0.14em] text-blue-400">
+                    Field-to-Office Platform
                   </div>
-                  <CheckCircle2 size={24} className="text-emerald-400 shrink-0" />
+                  <div className="c-font-display text-lg sm:text-xl text-white mt-0.5 tracking-wide">
+                    PROJECTS • DRAWINGS • TIMESHEETS • CHAT
+                  </div>
                 </div>
+                <CheckCircle2 size={20} className="text-emerald-400 shrink-0" />
               </div>
             </div>
           </div>
