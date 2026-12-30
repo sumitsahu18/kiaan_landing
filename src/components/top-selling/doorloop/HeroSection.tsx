@@ -1,25 +1,27 @@
 "use client";
 
-import type { ComponentType } from "react";
+import { useRef, type ComponentType } from "react";
 import {
   ArrowRight,
   Building2,
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
   Clock,
   Code2,
-  FileSignature,
   Gift,
   Globe,
   Headphones,
-  Landmark,
   LayoutDashboard,
   MessageCircle,
+  Moon,
+  Play,
   PlayCircle,
   Rocket,
   Sliders,
   Smartphone,
   Sparkles,
-  Wrench,
+  Sun,
 } from "lucide-react";
 import {
   COMPANY,
@@ -51,301 +53,416 @@ const PLATFORM_ICON_MAP: Record<OfferPlatform["id"], IconComponent> = {
   website: Building2,
 };
 
-export default function HeroSection() {
+const FEATURED_DOORLOOP_CARDS = [
+  {
+    title: "Leasing & Tenant Portal",
+    category: "Property Operations",
+    meta: "5 Portals",
+    statusLabel: "EN / ES Ready",
+    badgeLabel: "Tenant Suite",
+    image: DOORLOOP_IMAGES.heroProperty,
+    description:
+      "Online applications, e-leases, tenant screening, rent autopay & unit occupancy tracking.",
+    tags: [
+      "Leasing & eSign",
+      "Tenant Portal",
+      "Rent Autopay",
+      "Unit Occupancy",
+    ],
+    demoHref: COMPANY.liveDemoUrl,
+  },
+  {
+    title: "Rent Ledger & Accounting",
+    category: "Financial Suite",
+    meta: "Auto-Sync",
+    statusLabel: "Full Ledger",
+    badgeLabel: "PropTech AI",
+    image: DOORLOOP_IMAGES.aiProptech,
+    description:
+      "Full general ledger, rent roll, bank reconciliation, owner distributions & tax-ready P&L.",
+    tags: [
+      "Rent Roll",
+      "General Ledger",
+      "Owner Payouts",
+      "Bank Sync",
+    ],
+    demoHref: "#enquiry",
+  },
+  {
+    title: "Maintenance & Work Orders",
+    category: "Vendor & Repairs",
+    meta: "Live Tickets",
+    statusLabel: "Mobile Ready",
+    badgeLabel: "Work Orders",
+    image: DOORLOOP_IMAGES.heroProperty,
+    description:
+      "Tenant repair requests, vendor assignment, photo proof & automated status updates.",
+    tags: [
+      "Repair Tickets",
+      "Vendor Dispatch",
+      "Photo Proof",
+      "Preventive Care",
+    ],
+    demoHref: "#enquiry",
+  },
+  {
+    title: "Owner & Multi-Site Suite",
+    category: "Portfolio Control",
+    meta: "Unlimited Units",
+    statusLabel: "Cloud SaaS",
+    badgeLabel: "Source Code",
+    image: DOORLOOP_IMAGES.aiProptech,
+    description:
+      "Owner statements, multi-property dashboards, custom domain & branded mobile apps.",
+    tags: [
+      "Owner Statements",
+      "Multi-Property",
+      "Branded Apps",
+      "100% Source Code",
+    ],
+    demoHref: "#enquiry",
+  },
+];
+
+interface HeroSectionProps {
+  theme?: "light" | "dark";
+  mounted?: boolean;
+  onToggleTheme?: () => void;
+}
+
+export default function HeroSection({
+  theme = "light",
+  mounted = false,
+  onToggleTheme,
+}: HeroSectionProps) {
+  const cardsScrollRef = useRef<HTMLDivElement>(null);
+
+  const scrollCards = (direction: "left" | "right") => {
+    const el = cardsScrollRef.current;
+    if (!el) return;
+    const offset = Math.max(el.clientWidth * 0.75, 300);
+    el.scrollBy({
+      left: direction === "left" ? -offset : offset,
+      behavior: "smooth",
+    });
+  };
+
   return (
     <section
       id="top"
-      className="relative overflow-hidden bg-gradient-to-b from-[#04141a] via-[#06242d] to-[#04161d] text-white pt-6 pb-10 sm:pt-8 sm:pb-12"
+      className="relative overflow-x-clip bg-gradient-to-b from-[#04141a] via-[#06242d] to-[#04161d] text-white pb-10 sm:pb-12"
     >
-      {/* Ambient Emerald & Gold Glows + Architectural Grid */}
-      <div className="pointer-events-none absolute inset-0 dl-bg-arch-grid opacity-50" />
-      <div className="pointer-events-none absolute -top-24 -left-24 h-[380px] w-[380px] rounded-full bg-emerald-500/20 blur-[120px]" />
-      <div className="pointer-events-none absolute top-20 right-0 h-[420px] w-[420px] rounded-full bg-teal-400/15 blur-[130px]" />
+      {/* UPPER HERO BANNER WITH BACKGROUND IMAGE */}
+      <div className="relative overflow-hidden border-b border-teal-400/20 py-3 sm:py-3.5 lg:py-4">
+        <img
+          src={DOORLOOP_IMAGES.heroProperty}
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-30"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#04141a]/95 via-[#06242d]/88 to-[#04141a]/78"
+        />
 
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* ================= TOP HERO SPLIT ================= */}
-        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-8">
-          {/* Left Column */}
-          <div className="lg:col-span-6">
-            <div className="inline-flex items-center gap-2 rounded-full dl-bg-gold-gradient px-4 py-1.5 text-xs font-extrabold text-slate-950 dl-shadow-gold-glow">
-              <Sparkles className="h-3.5 w-3.5" />
-              Mega Property Software Offer
+        <div className="relative z-10 w-full px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-20">
+          {/* Top Badge + Theme Toggle Row */}
+          <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2">
+            <div className="inline-flex items-center gap-1.5 rounded-full dl-bg-gold-gradient px-3 py-0.5 text-[11px] font-extrabold text-slate-950 dl-shadow-gold-glow">
+              <Sparkles className="h-3 w-3" />
+              <span>Mega Property Software Offer</span>
             </div>
 
-            <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-[2.75rem] lg:leading-[1.1]">
-              Get a Complete Property Management Software{" "}
-              <span className="dl-text-gold-gradient">with Source Code</span>
-            </h1>
-
-            <p className="mt-2.5 text-sm sm:text-base leading-relaxed text-teal-100/85">
-              Launch your own branded {COMPANY.productName} for your business or
-              clients — with leasing, rent collection, full accounting,
-              maintenance &amp; 5 portals at an Unbeatable Price!
-            </p>
-
-            {/* 5 Offer Checklist Points */}
-            <ul className="mt-3.5 space-y-1.5">
-              {OFFER_HERO_POINTS.map((item) => (
-                <li
-                  key={item}
-                  className="flex items-start gap-2.5 text-sm font-medium text-teal-50/95"
-                >
-                  <span className="mt-0.5 flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full bg-emerald-500 text-slate-950">
-                    <CheckCircle2 className="h-3.5 w-3.5 stroke-[2.5]" />
-                  </span>
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-
-            {/* Dual CTA Buttons */}
-            <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <a
-                href="#enquiry"
-                className="group inline-flex items-center justify-center gap-2 rounded-xl dl-bg-emerald-gradient px-6 py-3 text-sm font-extrabold text-white dl-shadow-emerald-glow transition-all duration-200 hover:-translate-y-0.5 hover:brightness-110"
+            {onToggleTheme && (
+              <button
+                type="button"
+                onClick={onToggleTheme}
+                aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-teal-400/25 bg-teal-950/80 px-2.5 py-1 text-[11.5px] font-semibold text-teal-100 backdrop-blur-md transition-colors hover:border-emerald-400/50 hover:bg-teal-900/80 cursor-pointer"
               >
-                Get This Offer Now
-                <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
-              </a>
-
-              <a
-                href={COMPANY.liveDemoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-amber-400/50 bg-white/10 px-6 py-3 text-sm font-bold text-white backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-amber-400 hover:bg-white/15"
-              >
-                <PlayCircle className="h-4 w-4 text-amber-400" />
-                Live Demo
-              </a>
-            </div>
+                {mounted && theme === "dark" ? (
+                  <>
+                    <Sun size={13} className="text-amber-400" />
+                    <span>Light</span>
+                  </>
+                ) : (
+                  <>
+                    <Moon size={13} className="text-emerald-300" />
+                    <span>Dark</span>
+                  </>
+                )}
+              </button>
+            )}
           </div>
 
-          {/* Right Column: Multi-Device Mockup Showcase */}
-          <div className="lg:col-span-6">
-            <div className="relative mx-auto max-w-xl lg:max-w-none">
-              <div className="relative pt-2 pb-2">
-                {/* Back Right: Business Website Browser Screen */}
-                <div className="ml-auto hidden sm:block w-[74%] overflow-hidden rounded-2xl border border-teal-300/25 bg-[#09232c] shadow-2xl">
-                  <div className="flex items-center gap-1.5 border-b border-teal-400/15 bg-[#05181f] px-3 py-1.5">
-                    <span className="h-2 w-2 rounded-full bg-rose-400/80" />
-                    <span className="h-2 w-2 rounded-full bg-amber-400/80" />
-                    <span className="h-2 w-2 rounded-full bg-emerald-400/80" />
-                    <span className="ml-2 text-[10px] text-teal-200/70">
-                      your-property-brand.com
-                    </span>
-                  </div>
-                  <div className="relative h-32 w-full overflow-hidden">
-                    <img
-                      src={DOORLOOP_IMAGES.heroProperty}
-                      alt="Your Property Business Website"
-                      className="h-full w-full object-cover"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-r from-[#04141a]/90 via-[#04141a]/55 to-transparent p-4 flex flex-col justify-center">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-amber-300">
-                        Included Website
-                      </span>
-                      <p className="mt-0.5 text-sm font-extrabold text-white">
-                        Your Business Website
-                      </p>
-                      <p className="text-[11px] text-teal-100/85">
-                        Grow Your Property Portfolio Online
-                      </p>
-                    </div>
-                  </div>
-                </div>
+          <div className="grid items-center gap-4 lg:grid-cols-12 lg:gap-6">
+            {/* Left Copy Column */}
+            <div className="min-w-0 lg:col-span-7">
+              <h1 className="text-[clamp(1.35rem,2.35vw,1.95rem)] font-extrabold leading-[1.08] tracking-tight text-white">
+                Get a Complete Property Management Software{" "}
+                <span className="dl-text-gold-gradient">with Source Code</span>
+              </h1>
 
-                {/* Front Left/Center: Laptop Dashboard Screen */}
-                <div className="relative z-10 sm:-mt-16 sm:w-[78%] overflow-hidden rounded-2xl border-2 border-teal-300/30 bg-[#071c24] shadow-[0_24px_60px_-15px_rgba(0,0,0,0.75)]">
-                  <div className="flex items-center justify-between border-b border-teal-400/15 bg-[#041319] px-4 py-2">
-                    <div className="flex items-center gap-2">
-                      <img
-                        src={COMPANY.logoPath}
-                        alt={COMPANY.name}
-                        className="h-5 w-5 rounded-full border border-amber-400/70 object-cover"
-                      />
-                      <span className="text-xs font-bold text-white">
-                        Property Dashboard
-                      </span>
-                    </div>
-                    <span className="rounded-full bg-emerald-500/20 px-2 py-0.5 text-[10px] font-semibold text-emerald-300">
-                      EN / ES Ready
-                    </span>
-                  </div>
+              <p className="mt-1.5 max-w-2xl text-[12.5px] leading-[1.45] text-teal-100/85 sm:text-[13.5px]">
+                Launch your own branded {COMPANY.productName} for your business
+                or clients — with leasing, rent collection, full accounting,
+                maintenance &amp; 5 portals at an Unbeatable Price!
+              </p>
 
-                  <div className="p-3.5">
-                    <div className="grid grid-cols-3 gap-2">
-                      <div className="rounded-xl border border-teal-400/15 bg-teal-950/70 p-2">
-                        <p className="text-[10px] text-teal-200/75">
-                          Active Units
-                        </p>
-                        <p className="mt-0.5 text-sm font-extrabold text-white">
-                          1,240
-                        </p>
-                      </div>
-                      <div className="rounded-xl border border-teal-400/15 bg-teal-950/70 p-2">
-                        <p className="text-[10px] text-teal-200/75">
-                          Occupancy
-                        </p>
-                        <p className="mt-0.5 text-sm font-extrabold text-emerald-300">
-                          96.4%
-                        </p>
-                      </div>
-                      <div className="rounded-xl border border-amber-400/25 bg-amber-500/10 p-2">
-                        <p className="text-[10px] text-amber-200/85">
-                          Rent Ledger
-                        </p>
-                        <p className="mt-0.5 text-sm font-extrabold text-amber-300">
-                          Auto-Sync
-                        </p>
-                      </div>
-                    </div>
+              <ul className="mt-2 grid grid-cols-1 gap-x-3 gap-y-0.5 sm:grid-cols-2 xl:grid-cols-3">
+                {OFFER_HERO_POINTS.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-start gap-1.5 text-[11.5px] font-medium text-teal-50/95"
+                  >
+                    <CheckCircle2 className="mt-0.5 h-3 w-3 shrink-0 text-emerald-400" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
 
-                    <div className="mt-2.5 rounded-xl border border-teal-400/15 bg-[#04151c] p-2.5">
-                      <div className="flex items-center justify-between text-[10px] text-teal-200/75">
-                        <span>Portfolio Rent Collection &amp; Accounting</span>
-                        <span className="font-semibold text-emerald-400">
-                          Live Sync
-                        </span>
-                      </div>
-                      <svg
-                        viewBox="0 0 280 60"
-                        className="mt-1.5 h-14 w-full"
-                        aria-hidden="true"
-                      >
-                        <defs>
-                          <linearGradient
-                            id="doorloopEmeraldArea"
-                            x1="0"
-                            y1="0"
-                            x2="0"
-                            y2="1"
-                          >
-                            <stop
-                              offset="0%"
-                              stopColor="#10b981"
-                              stopOpacity="0.45"
-                            />
-                            <stop
-                              offset="100%"
-                              stopColor="#10b981"
-                              stopOpacity="0.02"
-                            />
-                          </linearGradient>
-                        </defs>
-                        <path
-                          d="M0 48 C 35 40, 55 26, 88 30 C 120 34, 145 16, 180 20 C 215 24, 245 8, 280 10 L 280 60 L 0 60 Z"
-                          fill="url(#doorloopEmeraldArea)"
-                        />
-                        <path
-                          d="M0 48 C 35 40, 55 26, 88 30 C 120 34, 145 16, 180 20 C 215 24, 245 8, 280 10"
-                          fill="none"
-                          stroke="#34d399"
-                          strokeWidth="2.5"
-                          strokeLinecap="round"
-                        />
-                        <circle cx="180" cy="20" r="3" fill="#fbbf24" />
-                        <circle cx="280" cy="10" r="3" fill="#34d399" />
-                      </svg>
-                    </div>
-                  </div>
-                </div>
+              <div className="mt-2.5 flex flex-wrap items-center gap-2">
+                <a
+                  href={COMPANY.liveDemoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-lg dl-bg-emerald-gradient px-4 py-1.5 text-[12.5px] font-extrabold text-white dl-shadow-emerald-glow transition hover:brightness-110"
+                >
+                  <PlayCircle className="h-3.5 w-3.5" />
+                  <span>Live Demo</span>
+                </a>
 
-                {/* Front Right: Mobile App Mockup */}
-                <div className="mt-4 sm:mt-0 sm:absolute sm:right-0 sm:bottom-0 sm:z-20 sm:w-[34%] overflow-hidden rounded-[20px] border-2 border-teal-200/35 bg-[#08222b] p-2.5 shadow-2xl">
-                  <div className="mx-auto mb-1.5 h-1 w-9 rounded-full bg-teal-300/30" />
-                  <div className="rounded-xl dl-bg-emerald-gradient p-2 text-white">
-                    <p className="text-[9px] opacity-90">
-                      Tenant &amp; Owner App
-                    </p>
-                    <p className="text-xs font-extrabold">Hello, Welcome</p>
-                  </div>
-                  <div className="mt-2 grid grid-cols-2 gap-1.5 text-center">
-                    <div className="rounded-lg bg-teal-950/90 p-1.5 border border-teal-400/15">
-                      <Landmark className="mx-auto h-3.5 w-3.5 text-amber-400" />
-                      <p className="mt-0.5 text-[9px] font-semibold text-teal-100">
-                        Rent Pay
-                      </p>
-                    </div>
-                    <div className="rounded-lg bg-teal-950/90 p-1.5 border border-teal-400/15">
-                      <Wrench className="mx-auto h-3.5 w-3.5 text-emerald-400" />
-                      <p className="mt-0.5 text-[9px] font-semibold text-teal-100">
-                        Tickets
-                      </p>
-                    </div>
-                    <div className="rounded-lg bg-teal-950/90 p-1.5 border border-teal-400/15">
-                      <FileSignature className="mx-auto h-3.5 w-3.5 text-teal-300" />
-                      <p className="mt-0.5 text-[9px] font-semibold text-teal-100">
-                        Leases
-                      </p>
-                    </div>
-                    <div className="rounded-lg bg-teal-950/90 p-1.5 border border-teal-400/15">
-                      <Sparkles className="mx-auto h-3.5 w-3.5 text-amber-300" />
-                      <p className="mt-0.5 text-[9px] font-semibold text-teal-100">
-                        AI Help
-                      </p>
-                    </div>
-                  </div>
-                </div>
+                <a
+                  href="#enquiry"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-amber-400/50 bg-white/10 px-4 py-1.5 text-[12.5px] font-bold text-white backdrop-blur-md transition hover:border-amber-400 hover:bg-white/15"
+                >
+                  <span>Get This Offer Now</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </a>
               </div>
+            </div>
 
-              {/* Compact Platform Pill Strip */}
-              <div className="mt-4 flex flex-wrap items-center justify-center gap-2 sm:justify-start">
-                {OFFER_PLATFORMS.map((plat) => {
-                  const Icon = PLATFORM_ICON_MAP[plat.id] || Globe;
-                  return (
-                    <span
-                      key={plat.id}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-teal-300/25 bg-teal-950/75 px-3 py-1.5 text-xs font-semibold text-teal-100"
-                    >
-                      <Icon className="h-3.5 w-3.5 text-amber-400" />
-                      {plat.label}
+            {/* Right Compact Property Dashboard Preview */}
+            <div className="relative min-w-0 lg:col-span-5">
+              <div className="mx-auto max-w-[460px] overflow-hidden rounded-xl border border-teal-300/30 bg-[#071c24] p-2 shadow-2xl lg:ml-auto lg:mr-0">
+                <div className="mb-1.5 flex items-center justify-between border-b border-teal-400/15 pb-1.5 px-1">
+                  <div className="flex items-center gap-2">
+                    <img
+                      src={COMPANY.logoPath}
+                      alt={COMPANY.name}
+                      className="h-4 w-4 rounded-full border border-amber-400/70 object-cover"
+                    />
+                    <span className="text-[11px] font-bold text-white">
+                      Property Dashboard
                     </span>
-                  );
-                })}
+                  </div>
+                  <span className="rounded-full bg-emerald-500/20 px-2 py-0.5 text-[9.5px] font-semibold text-emerald-300">
+                    EN / ES Ready
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-3 gap-1.5">
+                  <div className="rounded-lg border border-teal-400/15 bg-teal-950/70 p-1.5">
+                    <p className="text-[9px] text-teal-200/75">Active Units</p>
+                    <p className="text-[13px] font-extrabold text-white">
+                      1,240
+                    </p>
+                  </div>
+                  <div className="rounded-lg border border-teal-400/15 bg-teal-950/70 p-1.5">
+                    <p className="text-[9px] text-teal-200/75">Occupancy</p>
+                    <p className="text-[13px] font-extrabold text-emerald-300">
+                      96.4%
+                    </p>
+                  </div>
+                  <div className="rounded-lg border border-amber-400/25 bg-amber-500/10 p-1.5">
+                    <p className="text-[9px] text-amber-200/85">Rent Ledger</p>
+                    <p className="text-[13px] font-extrabold text-amber-300">
+                      Auto-Sync
+                    </p>
+                  </div>
+                </div>
+
+                <div className="mt-1.5 flex flex-wrap items-center justify-between gap-1">
+                  {OFFER_PLATFORMS.map((plat) => {
+                    const Icon = PLATFORM_ICON_MAP[plat.id] || Globe;
+                    return (
+                      <span
+                        key={plat.id}
+                        className="inline-flex flex-1 min-w-[76px] items-center justify-center gap-1 rounded-md border border-teal-300/20 bg-teal-950/75 px-1.5 py-1 text-[9.5px] font-semibold text-teal-100 whitespace-nowrap"
+                      >
+                        <Icon className="h-2.5 w-2.5 text-amber-400 shrink-0" />
+                        {plat.label}
+                      </span>
+                    );
+                  })}
+                </div>
               </div>
             </div>
           </div>
         </div>
+      </div>
 
-        {/* ================= SPECIAL OFFER PRICE BANNER ================= */}
-        <div
-          id="special-offer"
-          className="relative mx-auto mt-8 max-w-4xl scroll-mt-24"
-        >
-          <div className="pointer-events-none absolute -inset-1 rounded-3xl bg-gradient-to-r from-emerald-500/35 via-amber-400/40 to-teal-400/35 blur-md opacity-70" />
-
-          <div className="relative flex flex-col items-center justify-center rounded-2xl border border-amber-400/45 bg-[#04171e]/95 px-6 py-6 text-center shadow-2xl sm:px-10">
-            {/* Angled Special Offer Ribbon */}
-            <div className="mb-3 sm:mb-0 sm:absolute sm:-left-4 sm:top-1/2 sm:-translate-y-1/2 sm:-rotate-6">
-              <div className="inline-flex flex-col items-center rounded-xl bg-gradient-to-br from-amber-500 via-orange-500 to-rose-600 px-4 py-2 text-white shadow-lg ring-2 ring-amber-300/60">
-                <span className="text-[11px] font-black uppercase tracking-wider leading-tight">
+      {/* LOWER HERO CONTENT (NO BACKGROUND IMAGE) */}
+      <div className="relative z-10 w-full px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-20">
+        {/* ================= FULL-WIDTH SPECIAL OFFER PRICE BANNER ================= */}
+        <div id="special-offer" className="relative mt-4 w-full sm:mt-5 scroll-mt-24">
+          <div className="relative flex w-full flex-col items-center justify-between gap-3 overflow-hidden rounded-2xl border border-amber-400/45 bg-[#04171e]/95 px-4 py-4 text-center shadow-2xl sm:flex-row sm:px-8 sm:py-5 sm:text-left">
+            <div className="inline-flex shrink-0 -rotate-1 items-center gap-2 rounded-xl bg-gradient-to-br from-amber-500 via-orange-500 to-rose-600 px-4 py-2 text-white shadow-lg ring-1 ring-amber-300/50">
+              <Sparkles className="h-4 w-4 text-amber-100" />
+              <div className="flex items-baseline gap-1.5 leading-tight sm:block">
+                <span className="text-[10.5px] font-black uppercase tracking-wider sm:block">
                   Special
                 </span>
-                <span className="text-base font-black uppercase tracking-tight leading-none">
+                <span className="text-[14.5px] font-black sm:block">
                   Offer
                 </span>
               </div>
             </div>
 
-            <p className="text-xs font-bold uppercase tracking-wider text-teal-200 sm:text-sm">
-              Complete Software Package at Just
-            </p>
+            <div className="flex flex-1 flex-col items-center justify-center gap-1 lg:flex-row lg:gap-5">
+              <p className="text-[13px] font-bold uppercase tracking-wider text-teal-200 sm:text-[14px]">
+                Complete Software Package at Just
+              </p>
+              <div className="text-[clamp(1.4rem,3.4vw,2rem)] font-black leading-none tracking-tight dl-text-gold-gradient">
+                ₹15,000 – ₹25,000
+              </div>
+            </div>
 
-            <p className="mt-1 text-3xl font-black tracking-tight dl-text-gold-gradient sm:text-5xl">
-              ₹15,000 – ₹25,000
-            </p>
-
-            <div className="mt-2.5 flex flex-wrap items-center justify-center gap-3">
-              <span className="text-sm font-semibold text-teal-200/80">
+            <div className="flex shrink-0 flex-wrap items-center justify-center gap-3 text-[12.5px]">
+              <span className="font-semibold text-teal-200/80">
                 Actual Value:{" "}
                 <span className="line-through decoration-rose-400 decoration-2 text-teal-100/70">
                   ₹50,000+
                 </span>
               </span>
-              <span className="rounded-full dl-bg-emerald-gradient px-3.5 py-0.5 text-xs font-extrabold text-white dl-shadow-emerald-glow">
+              <a
+                href="#enquiry"
+                className="rounded-full dl-bg-emerald-gradient px-3.5 py-1.5 text-[12px] font-extrabold text-white dl-shadow-emerald-glow transition hover:brightness-110"
+              >
                 Save Up to 70%
-              </span>
+              </a>
             </div>
+          </div>
+        </div>
+
+        {/* ================= FEATURED PROPERTY SOFTWARE CARDS — SIDE-SCROLL CAROUSEL ================= */}
+        <div className="relative mt-5 w-full">
+          <button
+            type="button"
+            onClick={() => scrollCards("left")}
+            aria-label="Scroll property cards left"
+            className="absolute -left-2 top-1/2 z-20 hidden -translate-y-1/2 items-center justify-center rounded-full border border-teal-400/35 bg-[#04141a]/90 p-2 text-white shadow-xl backdrop-blur-md transition hover:border-amber-400 hover:text-amber-300 sm:inline-flex cursor-pointer"
+          >
+            <ChevronLeft className="h-4 w-4" />
+          </button>
+
+          <button
+            type="button"
+            onClick={() => scrollCards("right")}
+            aria-label="Scroll property cards right"
+            className="absolute -right-2 top-1/2 z-20 hidden -translate-y-1/2 items-center justify-center rounded-full border border-teal-400/35 bg-[#04141a]/90 p-2 text-white shadow-xl backdrop-blur-md transition hover:border-amber-400 hover:text-amber-300 sm:inline-flex cursor-pointer"
+          >
+            <ChevronRight className="h-4 w-4" />
+          </button>
+
+          <div
+            ref={cardsScrollRef}
+            className="flex w-full snap-x snap-mandatory gap-4 overflow-x-auto pb-2 pt-1 scroll-smooth [scrollbar-width:thin]"
+          >
+            {FEATURED_DOORLOOP_CARDS.map((card) => (
+              <div
+                key={card.title}
+                className="group relative flex w-[84vw] shrink-0 snap-start flex-col justify-between overflow-hidden rounded-2xl border border-teal-400/25 bg-[#071c24]/95 p-3 shadow-xl backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-amber-400/60 sm:w-[calc(50%-8px)] lg:w-[calc(25%-12px)]"
+              >
+                {/* Top Emerald-Gold Accent */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-emerald-400 via-amber-400 to-teal-400"
+                />
+
+                <div>
+                  {/* Mini Browser-Framed Preview */}
+                  <div className="overflow-hidden rounded-xl border border-teal-300/25 bg-[#04141a] shadow-md">
+                    <div className="flex items-center justify-between border-b border-teal-400/15 bg-[#06242d] px-2.5 py-1">
+                      <div className="flex items-center gap-1">
+                        <span className="h-1.5 w-1.5 rounded-full bg-rose-400" />
+                        <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
+                        <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                      </div>
+                      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/20 px-1.5 py-0.5 text-[9px] font-bold text-emerald-300">
+                        <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                        {card.statusLabel}
+                      </span>
+                    </div>
+                    <div className="relative overflow-hidden">
+                      <img
+                        src={card.image}
+                        alt={card.title}
+                        className="h-28 w-full object-cover object-center transition-transform duration-500 group-hover:scale-105 sm:h-32"
+                      />
+                      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-[#04141a]/85 to-transparent" />
+                      <span className="absolute bottom-1.5 left-2 rounded bg-amber-400 px-1.5 py-0.5 text-[9px] font-extrabold text-slate-950 shadow">
+                        {card.badgeLabel}
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Title & Value Prop */}
+                  <div className="mt-2">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[9.5px] font-extrabold uppercase tracking-[0.12em] text-amber-300">
+                        {card.category}
+                      </span>
+                      <span className="text-[9.5px] font-semibold text-teal-200/75">
+                        {card.meta}
+                      </span>
+                    </div>
+                    <h3 className="mt-0.5 text-[15px] font-extrabold leading-snug tracking-tight text-white">
+                      {card.title}
+                    </h3>
+                    <p className="mt-0.5 line-clamp-2 text-[11px] leading-[1.4] text-teal-100/80">
+                      {card.description}
+                    </p>
+                  </div>
+
+                  {/* Compact Searchable Keyword Pills */}
+                  <div className="mt-2 flex flex-wrap gap-1">
+                    {card.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded border border-teal-400/20 bg-teal-950/80 px-1.5 py-0.5 text-[10px] font-semibold text-teal-100"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Action Footer */}
+                <div className="mt-2.5 flex items-center gap-2 border-t border-teal-400/20 pt-2.5">
+                  <a
+                    href={card.demoHref}
+                    target={card.demoHref.startsWith("http") ? "_blank" : undefined}
+                    rel={
+                      card.demoHref.startsWith("http")
+                        ? "noopener noreferrer"
+                        : undefined
+                    }
+                    className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg dl-bg-emerald-gradient px-3 py-1.5 text-[12px] font-extrabold text-white shadow transition hover:brightness-110"
+                  >
+                    <Play className="h-3 w-3 fill-current" />
+                    <span>Live Demo</span>
+                  </a>
+                  <a
+                    href="#enquiry"
+                    className="inline-flex items-center justify-center gap-1 rounded-lg border border-teal-400/30 bg-teal-950/80 px-2.5 py-1.5 text-[11.5px] font-bold text-teal-100 transition hover:border-amber-400"
+                  >
+                    <span>Enquire</span>
+                    <ArrowRight className="h-3 w-3" />
+                  </a>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
 

@@ -234,10 +234,8 @@ export const navLinks = [
                 hasDropdown: true,
                 subItems: [
                     { name: 'Construction Management Software', href: '/top-selling/construction-management' },
-                    { name: 'Property Management Software (Doorloop)', href: '/top-selling/property-management-doorloop' },
+                    { name: 'Property Management Software', href: '/top-selling/property-management-doorloop' },
                     { name: 'Gym & Fitness Management Software', href: '/top-selling/gym-management' },
-                    { name: 'AI Workforce & HCM Platform', href: '/top-selling/hcm-workforce' },
-                    { name: 'Real Estate & Property SaaS (Horizex)', href: '/top-selling/horizex-property' },
                     { name: 'Employee Monitoring Software', href: '/top-selling/employee-monitoring' },
                     { name: 'Warehouse Management', href: '/top-selling/logistics-wms' },
                     { name: 'Medical Billing & Clinical Platform', href: '/top-selling/zealthos-allied-health' },

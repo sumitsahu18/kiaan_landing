@@ -5,12 +5,10 @@ import {
     ArrowRight,
     Activity,
     Building,
-    Building2,
     Dumbbell,
     HardHat,
     Monitor,
-    Truck,
-    Users
+    Truck
 } from 'lucide-react';
 import Link from 'next/link';
 import { Reveal } from '@/components/Reveal';
@@ -27,7 +25,7 @@ const topSellingProducts = [
         link: "/top-selling/construction-management"
     },
     {
-        title: "Property Management Software (Doorloop)",
+        title: "Property Management Software",
         icon: Building,
         color: "text-emerald-500",
         borderColor: "border-emerald-600/30",
@@ -43,24 +41,6 @@ const topSellingProducts = [
         hoverBg: "hover:bg-orange-600/10",
         solutions: ["Member Plans & Renewals", "QR Check-In & Attendance", "Trainer & Class Scheduling", "Automated Billing & POS"],
         link: "/top-selling/gym-management"
-    },
-    {
-        title: "AI Workforce & HCM Platform",
-        icon: Users,
-        color: "text-cyan-500",
-        borderColor: "border-cyan-600/30",
-        hoverBg: "hover:bg-cyan-600/10",
-        solutions: ["AI-Powered HR Portals", "Automated Payroll Engine", "Smart Attendance & Leave", "People & KPI Analytics"],
-        link: "/top-selling/hcm-workforce"
-    },
-    {
-        title: "Real Estate & Property SaaS (Horizex)",
-        icon: Building2,
-        color: "text-yellow-500",
-        borderColor: "border-yellow-600/30",
-        hoverBg: "hover:bg-yellow-600/10",
-        solutions: ["Admin, Owner & Tenant Portals", "Rent Roll & Lease Lifecycle", "QuickBooks Accounting Sync", "Inspections & Comms Hub"],
-        link: "/top-selling/horizex-property"
     },
     {
         title: "Employee Monitoring Software",
