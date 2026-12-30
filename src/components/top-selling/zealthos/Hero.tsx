@@ -334,39 +334,169 @@ export function Hero({
       {/* LOWER HERO CONTENT (NO BACKGROUND IMAGE) */}
       <div className="relative z-10 w-full px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-20">
         {/* CENTERPIECE SPECIAL OFFER PRICING BANNER — FULL WIDTH */}
-        <div className="relative mt-5 w-full sm:mt-6">
-          <div className="relative flex w-full flex-col items-center justify-between gap-4 overflow-hidden rounded-2xl border border-purple-400/35 bg-gradient-to-r from-[#1d1148] via-[#2b1763] to-[#1d1148] px-4 py-5 text-center shadow-[0_24px_60px_-15px_rgba(124,58,237,0.55)] sm:flex-row sm:px-10 sm:py-6 sm:text-left">
-            <div className="inline-flex shrink-0 -rotate-2 items-center gap-2 rounded-xl bg-gradient-to-br from-rose-500 to-red-600 px-5 py-3 text-white shadow-lg">
+        <div className="relative mt-4 w-full sm:mt-5">
+          <div className="relative flex w-full flex-col items-center justify-between gap-3 overflow-hidden rounded-2xl border border-purple-400/35 bg-gradient-to-r from-[#1d1148] via-[#2b1763] to-[#1d1148] px-4 py-4 text-center shadow-[0_18px_45px_-12px_rgba(124,58,237,0.5)] sm:flex-row sm:px-8 sm:py-5 sm:text-left">
+            <div className="inline-flex shrink-0 -rotate-1 items-center gap-2 rounded-xl bg-gradient-to-br from-rose-500 to-red-600 px-4 py-2 text-white shadow-md">
               <Sparkles className="h-4 w-4 text-amber-200" />
-              <div className="leading-tight">
-                <div className="text-[11px] font-bold uppercase tracking-wider opacity-90">
+              <div className="flex items-baseline gap-1.5 leading-tight sm:block">
+                <span className="text-[10.5px] font-bold uppercase tracking-wider opacity-90 sm:block">
                   Special
-                </div>
-                <div className="text-[16px] font-extrabold">Offer</div>
+                </span>
+                <span className="text-[14.5px] font-extrabold sm:block">Offer</span>
               </div>
             </div>
 
-            <div className="flex-1 text-center">
-              <p className="text-[13px] font-semibold text-slate-200 sm:text-[13.5px]">
+            <div className="flex flex-1 flex-col items-center justify-center gap-1 lg:flex-row lg:gap-5">
+              <p className="text-[13px] font-semibold text-slate-200 sm:text-[14px]">
                 Complete Healthcare Software Package at Just
               </p>
-              <div className="z-banner-gold mt-0.5 text-[clamp(1.55rem,6vw,2.65rem)] font-extrabold tracking-tight">
+              <div className="z-banner-gold text-[clamp(1.4rem,3.4vw,2rem)] font-extrabold leading-none tracking-tight">
                 ₹15,000 – ₹25,000
               </div>
-              <div className="mt-2 flex flex-wrap items-center justify-center gap-3 text-[12.5px] text-slate-200">
-                <span>
-                  Actual Value:{" "}
-                  <span className="font-semibold text-slate-300 line-through">
-                    ₹50,000+
-                  </span>
+            </div>
+
+            <div className="flex shrink-0 flex-wrap items-center justify-center gap-3 text-[12.5px] text-slate-200">
+              <span>
+                Actual Value:{" "}
+                <span className="font-semibold text-slate-300 line-through">
+                  ₹50,000+
                 </span>
-                <a
-                  href="#contact"
-                  className="rounded-full bg-gradient-to-r from-pink-500 to-rose-500 px-3.5 py-1 text-[12px] font-bold text-white shadow transition hover:brightness-110"
-                >
-                  Save Up to 70%
-                </a>
+              </span>
+              <a
+                href="#contact"
+                className="rounded-full bg-gradient-to-r from-pink-500 to-rose-500 px-3.5 py-1.5 text-[12px] font-bold text-white shadow transition hover:brightness-110"
+              >
+                Save Up to 70%
+              </a>
+            </div>
+          </div>
+        </div>
+
+        {/* FEATURED SOFTWARE CARDS — 4-COLUMN UNIQUE VERTICAL GRID */}
+        <div className="mt-6 grid w-full grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div
+            className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border p-3.5 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1.5 hover:border-amber-300/50"
+            style={{
+              backgroundColor: "var(--surface-elevated)",
+              borderColor: "var(--border-strong)",
+              boxShadow: "var(--shadow-card)",
+            }}
+          >
+            {/* Subtle top-edge gradient glow */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-amber-400 via-pink-500 to-purple-500"
+            />
+
+            <div>
+              {/* Mini Browser-Framed Software Preview */}
+              <div className="overflow-hidden rounded-xl border border-purple-300/25 bg-[#120b2e] shadow-lg">
+                <div className="flex items-center justify-between border-b border-white/10 bg-[#1b1342] px-2.5 py-1.5">
+                  <div className="flex items-center gap-1">
+                    <span className="h-1.5 w-1.5 rounded-full bg-rose-400" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                  </div>
+                  <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-2 py-0.5 text-[9.5px] font-bold text-emerald-300">
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                    HIPAA Ready
+                  </span>
+                </div>
+                <div className="relative overflow-hidden">
+                  <img
+                    src="/images/top-selling/zealthos/images/kt-health-wellness-preview.jpg"
+                    alt="KT Health & Wellness — Billing & Clinical Platform"
+                    className="h-36 w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#120b2e]/85 to-transparent" />
+                  <span className="absolute bottom-2 left-2.5 rounded-md bg-amber-400 px-2 py-0.5 text-[9.5px] font-extrabold text-slate-950 shadow">
+                    Super Admin Suite
+                  </span>
+                </div>
               </div>
+
+              {/* Left-aligned Title & Value Prop */}
+              <div className="mt-3">
+                <div className="flex items-center justify-between gap-2">
+                  <span
+                    className="text-[10px] font-extrabold uppercase tracking-[0.12em]"
+                    style={{ color: "var(--gold)" }}
+                  >
+                    Billing &amp; Clinical OS
+                  </span>
+                  <span
+                    className="text-[10px] font-semibold"
+                    style={{ color: "var(--text-soft)" }}
+                  >
+                    22+ Modules
+                  </span>
+                </div>
+                <h3
+                  className="mt-0.5 text-[16.5px] font-extrabold leading-snug tracking-tight"
+                  style={{ color: "var(--text-main)" }}
+                >
+                  KT Health &amp; Wellness
+                </h3>
+                <p
+                  className="mt-1 text-[11.5px] leading-relaxed"
+                  style={{ color: "var(--text-muted)" }}
+                >
+                  All-in-one clinic dashboard with AI Note Assistant, CMS-1500
+                  claims, A/R aging &amp; legal packets.
+                </p>
+              </div>
+
+              {/* Compact Searchable Keyword Pills */}
+              <div className="mt-2.5 flex flex-wrap gap-1.5">
+                {[
+                  "AI Note & Doctor Note",
+                  "CMS-1500 Claims",
+                  "Patients & Cases",
+                  "A/R Aging & Liens",
+                  "Packet Builder",
+                  "CPT & Audit Logs",
+                ].map((tag) => (
+                  <span
+                    key={tag}
+                    className="rounded-md border px-2 py-0.5 text-[10.5px] font-semibold"
+                    style={{
+                      backgroundColor: "var(--violet-soft)",
+                      borderColor: "var(--border)",
+                      color: "var(--text-main)",
+                    }}
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            {/* Action Footer */}
+            <div
+              className="mt-3.5 flex items-center gap-2 border-t pt-3"
+              style={{ borderColor: "var(--border)" }}
+            >
+              <a
+                href="https://kiaansoftwaredemo.shop/clinicmanagement/login"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="gold-button inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-[12.5px] font-extrabold"
+              >
+                <Play className="h-3.5 w-3.5 fill-current" />
+                <span>Live Demo</span>
+              </a>
+              <a
+                href="#contact"
+                className="inline-flex items-center justify-center gap-1 rounded-xl border px-3 py-2 text-[12px] font-bold transition-colors hover:border-purple-400"
+                style={{
+                  backgroundColor: "var(--surface-muted)",
+                  borderColor: "var(--border-strong)",
+                  color: "var(--text-main)",
+                }}
+              >
+                <span>Enquire</span>
+                <ArrowRight className="h-3 w-3" />
+              </a>
             </div>
           </div>
         </div>
