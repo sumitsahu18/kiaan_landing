@@ -62,6 +62,44 @@ const SPECIALTY_PILLS = [
   { label: "Multi-Site Teams", icon: Users, color: "text-purple-600" },
 ];
 
+const FEATURED_SOFTWARE_CARDS = [
+  {
+    title: "KT Health & Wellness",
+    category: "Billing & Clinical OS",
+    meta: "22+ Modules",
+    statusLabel: "HIPAA Ready",
+    badgeLabel: "Super Admin Suite",
+    image: "/images/top-selling/zealthos/images/kt-health-wellness-preview.jpg",
+    description:
+      "Clinic dashboard with AI Note Assistant, CMS-1500 claims, A/R aging & legal packets.",
+    tags: [
+      "AI Note & Doctor Note",
+      "CMS-1500 Claims",
+      "Patients & Cases",
+      "A/R & Packet Builder",
+    ],
+    demoHref: "https://kiaansoftwaredemo.shop/clinicmanagement/login",
+  },
+  {
+    title: "Kiaan Dental HealthGrid",
+    category: "Multi-Clinic SaaS OS",
+    meta: "9 Role Profiles",
+    statusLabel: "Cloud Sync Live",
+    badgeLabel: "Global HQ Panel",
+    image:
+      "/images/top-selling/zealthos/images/kiaan-dental-healthgrid-preview.png",
+    description:
+      "Multi-clinic dental & healthcare network with AI diagnostics, subscriptions, billing & lab tracking.",
+    tags: [
+      "Multi-Clinic HQ",
+      "AI Diagnostics",
+      "Dentist & Lab Coord",
+      "Billing & Revenue",
+    ],
+    demoHref: "https://clinic-pro.softwaredemolive.live/",
+  },
+];
+
 interface HeroProps {
   theme?: "dark" | "light";
   mounted?: boolean;
@@ -374,129 +412,126 @@ export function Hero({
 
         {/* FEATURED SOFTWARE CARDS — 4-COLUMN UNIQUE VERTICAL GRID */}
         <div className="mt-5 grid w-full grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <div
-            className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border p-3 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-amber-300/50"
-            style={{
-              backgroundColor: "var(--surface-elevated)",
-              borderColor: "var(--border-strong)",
-              boxShadow: "var(--shadow-card)",
-            }}
-          >
-            {/* Subtle top-edge gradient glow */}
+          {FEATURED_SOFTWARE_CARDS.map((card) => (
             <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-amber-400 via-pink-500 to-purple-500"
-            />
-
-            <div>
-              {/* Mini Browser-Framed Software Preview */}
-              <div className="overflow-hidden rounded-xl border border-purple-300/25 bg-[#120b2e] shadow-md">
-                <div className="flex items-center justify-between border-b border-white/10 bg-[#1b1342] px-2.5 py-1">
-                  <div className="flex items-center gap-1">
-                    <span className="h-1.5 w-1.5 rounded-full bg-rose-400" />
-                    <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                  </div>
-                  <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-1.5 py-0.5 text-[9px] font-bold text-emerald-300">
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                    HIPAA Ready
-                  </span>
-                </div>
-                <div className="relative overflow-hidden">
-                  <img
-                    src="/images/top-selling/zealthos/images/kt-health-wellness-preview.jpg"
-                    alt="KT Health & Wellness — Billing & Clinical Platform"
-                    className="h-28 w-full object-cover object-top transition-transform duration-500 group-hover:scale-105 sm:h-32"
-                  />
-                  <div className="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-[#120b2e]/85 to-transparent" />
-                  <span className="absolute bottom-1.5 left-2 rounded bg-amber-400 px-1.5 py-0.5 text-[9px] font-extrabold text-slate-950 shadow">
-                    Super Admin Suite
-                  </span>
-                </div>
-              </div>
-
-              {/* Left-aligned Title & Value Prop */}
-              <div className="mt-2">
-                <div className="flex items-center justify-between gap-2">
-                  <span
-                    className="text-[9.5px] font-extrabold uppercase tracking-[0.12em]"
-                    style={{ color: "var(--gold)" }}
-                  >
-                    Billing &amp; Clinical OS
-                  </span>
-                  <span
-                    className="text-[9.5px] font-semibold"
-                    style={{ color: "var(--text-soft)" }}
-                  >
-                    22+ Modules
-                  </span>
-                </div>
-                <h3
-                  className="mt-0.5 text-[15px] font-extrabold leading-snug tracking-tight"
-                  style={{ color: "var(--text-main)" }}
-                >
-                  KT Health &amp; Wellness
-                </h3>
-                <p
-                  className="mt-0.5 line-clamp-2 text-[11px] leading-[1.4]"
-                  style={{ color: "var(--text-muted)" }}
-                >
-                  Clinic dashboard with AI Note Assistant, CMS-1500 claims, A/R
-                  aging &amp; legal packets.
-                </p>
-              </div>
-
-              {/* Compact Searchable Keyword Pills */}
-              <div className="mt-2 flex flex-wrap gap-1">
-                {[
-                  "AI Note & Doctor Note",
-                  "CMS-1500 Claims",
-                  "Patients & Cases",
-                  "A/R & Packet Builder",
-                ].map((tag) => (
-                  <span
-                    key={tag}
-                    className="rounded border px-1.5 py-0.5 text-[10px] font-semibold"
-                    style={{
-                      backgroundColor: "var(--violet-soft)",
-                      borderColor: "var(--border)",
-                      color: "var(--text-main)",
-                    }}
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            {/* Action Footer */}
-            <div
-              className="mt-2.5 flex items-center gap-2 border-t pt-2.5"
-              style={{ borderColor: "var(--border)" }}
+              key={card.title}
+              className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border p-3 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-amber-300/50"
+              style={{
+                backgroundColor: "var(--surface-elevated)",
+                borderColor: "var(--border-strong)",
+                boxShadow: "var(--shadow-card)",
+              }}
             >
-              <a
-                href="https://kiaansoftwaredemo.shop/clinicmanagement/login"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="gold-button inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-[12px] font-extrabold"
+              {/* Subtle top-edge gradient glow */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-amber-400 via-pink-500 to-purple-500"
+              />
+
+              <div>
+                {/* Mini Browser-Framed Software Preview */}
+                <div className="overflow-hidden rounded-xl border border-purple-300/25 bg-[#120b2e] shadow-md">
+                  <div className="flex items-center justify-between border-b border-white/10 bg-[#1b1342] px-2.5 py-1">
+                    <div className="flex items-center gap-1">
+                      <span className="h-1.5 w-1.5 rounded-full bg-rose-400" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                    </div>
+                    <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-1.5 py-0.5 text-[9px] font-bold text-emerald-300">
+                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                      {card.statusLabel}
+                    </span>
+                  </div>
+                  <div className="relative overflow-hidden">
+                    <img
+                      src={card.image}
+                      alt={card.title}
+                      className="h-28 w-full object-cover object-top transition-transform duration-500 group-hover:scale-105 sm:h-32"
+                    />
+                    <div className="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-[#120b2e]/85 to-transparent" />
+                    <span className="absolute bottom-1.5 left-2 rounded bg-amber-400 px-1.5 py-0.5 text-[9px] font-extrabold text-slate-950 shadow">
+                      {card.badgeLabel}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Left-aligned Title & Value Prop */}
+                <div className="mt-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <span
+                      className="text-[9.5px] font-extrabold uppercase tracking-[0.12em]"
+                      style={{ color: "var(--gold)" }}
+                    >
+                      {card.category}
+                    </span>
+                    <span
+                      className="text-[9.5px] font-semibold"
+                      style={{ color: "var(--text-soft)" }}
+                    >
+                      {card.meta}
+                    </span>
+                  </div>
+                  <h3
+                    className="mt-0.5 text-[15px] font-extrabold leading-snug tracking-tight"
+                    style={{ color: "var(--text-main)" }}
+                  >
+                    {card.title}
+                  </h3>
+                  <p
+                    className="mt-0.5 line-clamp-2 text-[11px] leading-[1.4]"
+                    style={{ color: "var(--text-muted)" }}
+                  >
+                    {card.description}
+                  </p>
+                </div>
+
+                {/* Compact Searchable Keyword Pills */}
+                <div className="mt-2 flex flex-wrap gap-1">
+                  {card.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="rounded border px-1.5 py-0.5 text-[10px] font-semibold"
+                      style={{
+                        backgroundColor: "var(--violet-soft)",
+                        borderColor: "var(--border)",
+                        color: "var(--text-main)",
+                      }}
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              {/* Action Footer */}
+              <div
+                className="mt-2.5 flex items-center gap-2 border-t pt-2.5"
+                style={{ borderColor: "var(--border)" }}
               >
-                <Play className="h-3 w-3 fill-current" />
-                <span>Live Demo</span>
-              </a>
-              <a
-                href="#contact"
-                className="inline-flex items-center justify-center gap-1 rounded-lg border px-2.5 py-1.5 text-[11.5px] font-bold transition-colors hover:border-purple-400"
-                style={{
-                  backgroundColor: "var(--surface-muted)",
-                  borderColor: "var(--border-strong)",
-                  color: "var(--text-main)",
-                }}
-              >
-                <span>Enquire</span>
-                <ArrowRight className="h-3 w-3" />
-              </a>
+                <a
+                  href={card.demoHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="gold-button inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-[12px] font-extrabold"
+                >
+                  <Play className="h-3 w-3 fill-current" />
+                  <span>Live Demo</span>
+                </a>
+                <a
+                  href="#contact"
+                  className="inline-flex items-center justify-center gap-1 rounded-lg border px-2.5 py-1.5 text-[11.5px] font-bold transition-colors hover:border-purple-400"
+                  style={{
+                    backgroundColor: "var(--surface-muted)",
+                    borderColor: "var(--border-strong)",
+                    color: "var(--text-main)",
+                  }}
+                >
+                  <span>Enquire</span>
+                  <ArrowRight className="h-3 w-3" />
+                </a>
+              </div>
             </div>
-          </div>
+          ))}
         </div>
 
         {/* "WHAT YOU WILL GET?" — 6-CARD FEATURE GRID */}
