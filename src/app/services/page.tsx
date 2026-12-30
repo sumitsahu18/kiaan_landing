@@ -9,7 +9,6 @@ import {
     Dumbbell,
     HardHat,
     Monitor,
-    Stethoscope,
     Truck,
     Users
 } from 'lucide-react';
@@ -64,7 +63,7 @@ const topSellingProducts = [
         link: "/top-selling/horizex-property"
     },
     {
-        title: "Workforce Monitoring & Analytics",
+        title: "Employee Monitoring Software",
         icon: Monitor,
         color: "text-purple-500",
         borderColor: "border-purple-600/30",
@@ -73,7 +72,7 @@ const topSellingProducts = [
         link: "/top-selling/employee-monitoring"
     },
     {
-        title: "Logistics OS & WMS Software",
+        title: "Warehouse Management",
         icon: Truck,
         color: "text-sky-500",
         borderColor: "border-sky-600/30",
@@ -82,16 +81,7 @@ const topSellingProducts = [
         link: "/top-selling/logistics-wms"
     },
     {
-        title: "MedCare Clinical & Billing Platform",
-        icon: Stethoscope,
-        color: "text-rose-500",
-        borderColor: "border-rose-600/30",
-        hoverBg: "hover:bg-rose-600/10",
-        solutions: ["Multi-Modality Clinical EMR", "AI-Assisted Doctor Notes", "CMS-1500 Medical Billing", "Patient Packet Builder"],
-        link: "/top-selling/medcare-billing"
-    },
-    {
-        title: "Allied Health Practice Management",
+        title: "Medical Billing & Clinical Platform",
         icon: Activity,
         color: "text-teal-500",
         borderColor: "border-teal-600/30",

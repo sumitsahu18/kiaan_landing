@@ -152,72 +152,7 @@ export function SpecialOfferSection() {
       className="border-y border-[#DAD7C9] bg-[#F8F6ED] py-10 lg:py-12 scroll-mt-16"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <FadeInUp>
-          <div className="relative mx-auto max-w-4xl">
-            <div className="mb-3 flex justify-center sm:mb-0 sm:block">
-              <motion.div
-                animate={{ rotate: [-6, -4, -6] }}
-                transition={{
-                  duration: 3.6,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                }}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-[#E8D7A7]/60 bg-gradient-to-r from-[#B99A5D] via-[#D4C39B] to-[#B99A5D] px-4 py-1.5 text-xs font-extrabold uppercase tracking-[0.14em] text-[#1D271D] shadow-md sm:absolute sm:-left-4 sm:-top-4 sm:z-20 sm:px-5 sm:py-2"
-              >
-                <Sparkles className="h-3.5 w-3.5 shrink-0" />
-                <span>Special Offer</span>
-              </motion.div>
-            </div>
-
-            <div className="relative overflow-hidden rounded-2xl border border-[#B99A5D]/50 bg-gradient-to-br from-[#233023] via-[#293729] to-[#1C261C] px-6 py-7 text-center shadow-[0_18px_40px_-15px_rgba(41,55,41,0.35)] sm:px-10 sm:py-8">
-              <motion.div
-                aria-hidden="true"
-                animate={{ scale: [1, 1.15, 1], opacity: [0.15, 0.28, 0.15] }}
-                transition={{
-                  duration: 5.5,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                }}
-                className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-[#B99A5D]/25 blur-3xl"
-              />
-              <motion.div
-                aria-hidden="true"
-                animate={{ scale: [1, 1.12, 1], opacity: [0.16, 0.26, 0.16] }}
-                transition={{
-                  duration: 6.5,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                  delay: 0.8,
-                }}
-                className="pointer-events-none absolute -bottom-16 -left-16 h-48 w-48 rounded-full bg-[#4A7C59]/25 blur-3xl"
-              />
-
-              <div className="relative z-10">
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#D4C39B] sm:text-sm">
-                  Complete Software Package at Just
-                </p>
-
-                <div className="mt-2 font-mono text-3xl font-extrabold tracking-tight text-[#F2E6C4] sm:text-5xl">
-                  ₹15,000 – ₹25,000
-                </div>
-
-                <div className="mt-3.5 flex flex-wrap items-center justify-center gap-3">
-                  <span className="text-sm font-medium text-[#E5E3D6]/75 sm:text-base">
-                    Actual Value:{" "}
-                    <span className="font-mono line-through decoration-[#D4C39B]/80 decoration-2">
-                      ₹50,000+
-                    </span>
-                  </span>
-                  <span className="inline-flex items-center rounded-full border border-[#E8D7A7]/40 bg-[#B99A5D] px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#1C261C] shadow-xs">
-                    Save Up to 70%
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </FadeInUp>
-
-        <div className="mt-8">
+        <div>
           <div className="mb-5 flex items-center justify-center gap-3">
             <span className="h-px w-10 bg-[#B99A5D]/50 sm:w-16" />
             <h2 className="text-center text-lg font-bold tracking-tight text-[#292D27] sm:text-xl">

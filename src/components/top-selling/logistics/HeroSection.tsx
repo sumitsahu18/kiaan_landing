@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type KeyboardEvent, type MouseEvent } from "react";
+import { useRef, useState, type KeyboardEvent, type MouseEvent } from "react";
 import {
   ArrowRight,
   MessageCircle,
@@ -8,12 +8,12 @@ import {
   Truck,
   Warehouse,
   Users,
-  ShieldCheck,
   Sparkles,
   ChevronLeft,
   ChevronRight,
-  RefreshCw,
-  ExternalLink,
+  Play,
+  Sun,
+  Moon,
   type LucideIcon,
 } from "lucide-react";
 import { siteConfig, buildWhatsAppUrl } from "./siteConfig";
@@ -63,353 +63,536 @@ const warehouseSlides: WarehouseSlide[] = [
   },
 ];
 
-export default function HeroSection() {
+const FEATURED_WAREHOUSE_CARDS = [
+  {
+    title: "Warehouse & Yard WMS",
+    category: "Inventory & Bin OS",
+    meta: "Multi-Branch",
+    statusLabel: "Live Sync",
+    badgeLabel: "Smart Racking",
+    image: siteConfig.images.warehouseTeam,
+    description:
+      "Complete bin-level stock control, putaway, yard staging & warehouse floor team coordination.",
+    tags: [
+      "Bin & Stock Control",
+      "Yard & Dock Staging",
+      "Putaway & Picking",
+      "Multi-Warehouse",
+    ],
+    demoHref: siteConfig.liveDemoUrl,
+  },
+  {
+    title: "Transport & Dispatch OS",
+    category: "Fleet & Load Control",
+    meta: "Multi-Stop",
+    statusLabel: "Dispatch Active",
+    badgeLabel: "Route Planner",
+    image: siteConfig.images.warehouseDispatch,
+    description:
+      "AI-assisted load intake, multi-stop route dispatch, carrier assignment & live trip tracking.",
+    tags: [
+      "Load Intake & AI",
+      "Multi-Stop Dispatch",
+      "Fleet & Carrier Sync",
+      "Customer Tracking",
+    ],
+    demoHref: "#enquiry",
+  },
+  {
+    title: "Barcode & Inventory Sync",
+    category: "Scanning & Audit",
+    meta: "Real-Time",
+    statusLabel: "VIN / Barcode",
+    badgeLabel: "Floor Scanner",
+    image: siteConfig.images.warehouseScanning,
+    description:
+      "High-speed barcode & VIN scanning, aisle movement logs, cycle counts & stock alerts.",
+    tags: [
+      "Barcode & VIN Scan",
+      "Aisle Movement",
+      "Pick & Pack Queue",
+      "Stock Audits",
+    ],
+    demoHref: "#enquiry",
+  },
+  {
+    title: "Fleet Finance & Driver POD",
+    category: "Billing & Payroll",
+    meta: "Automated P&L",
+    statusLabel: "POD Verified",
+    badgeLabel: "Accounts Suite",
+    image: siteConfig.images.warehouseBg,
+    description:
+      "Mobile driver proof-of-delivery, automated freight invoicing, driver payroll & trip P&L.",
+    tags: [
+      "Mobile Driver POD",
+      "Freight Invoicing",
+      "Driver Payroll",
+      "Real-Time P&L",
+    ],
+    demoHref: "#enquiry",
+  },
+];
+
+interface HeroSectionProps {
+  theme?: "light" | "dark";
+  mounted?: boolean;
+  onToggleTheme?: () => void;
+}
+
+export default function HeroSection({
+  theme = "light",
+  mounted = false,
+  onToggleTheme,
+}: HeroSectionProps) {
   const [activeIndex, setActiveIndex] = useState(0);
+  const cardsScrollRef = useRef<HTMLDivElement>(null);
 
   const currentSlide = warehouseSlides[activeIndex];
 
-  const handleNext = (e?: MouseEvent<HTMLElement> | KeyboardEvent<HTMLElement>) => {
+  const handleNext = (
+    e?: MouseEvent<HTMLElement> | KeyboardEvent<HTMLElement>
+  ) => {
     if (e) e.stopPropagation();
     setActiveIndex((prev) => (prev + 1) % warehouseSlides.length);
   };
 
   const handlePrev = (e?: MouseEvent<HTMLElement>) => {
     if (e) e.stopPropagation();
-    setActiveIndex((prev) => (prev - 1 + warehouseSlides.length) % warehouseSlides.length);
+    setActiveIndex(
+      (prev) => (prev - 1 + warehouseSlides.length) % warehouseSlides.length
+    );
+  };
+
+  const scrollCards = (direction: "left" | "right") => {
+    const el = cardsScrollRef.current;
+    if (!el) return;
+    const offset = Math.max(el.clientWidth * 0.75, 300);
+    el.scrollBy({
+      left: direction === "left" ? -offset : offset,
+      behavior: "smooth",
+    });
   };
 
   return (
-    <section id="top" className="relative overflow-hidden py-10 lg:py-14">
-      {/* Full-Bleed Warehouse Background Image */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <img
-          src={siteConfig.images.warehouseBg}
-          alt=""
-          className="h-full w-full object-cover object-center scale-[1.02]"
-          style={{ opacity: "var(--l-hero-img-opacity)" }}
-        />
-        <div
-          className="absolute inset-0"
-          style={{ background: "var(--l-hero-grad-x)" }}
-        />
-        <div
-          className="absolute inset-0"
-          style={{ background: "var(--l-hero-grad-y)" }}
-        />
-      </div>
-
-      {/* Subtle ambient gold glow */}
+    <section id="top" className="relative overflow-x-clip pb-10 sm:pb-12">
+      {/* UPPER HERO BANNER WITH WAREHOUSE BACKGROUND IMAGE */}
       <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 -top-24 mx-auto h-72 max-w-4xl rounded-full blur-3xl"
-        style={{ backgroundColor: "var(--l-glow-bg)" }}
-      />
+        className="relative overflow-hidden border-b py-3 sm:py-3.5 lg:py-4"
+        style={{ borderColor: "var(--l-border-section)" }}
+      >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+        >
+          <img
+            src={siteConfig.images.warehouseBg}
+            alt=""
+            className="h-full w-full object-cover object-center scale-[1.02]"
+            style={{ opacity: "var(--l-hero-img-opacity)" }}
+          />
+          <div
+            className="absolute inset-0"
+            style={{ background: "var(--l-hero-grad-x)" }}
+          />
+          <div
+            className="absolute inset-0"
+            style={{ background: "var(--l-hero-grad-y)" }}
+          />
+        </div>
 
-      <div className="l-section-container relative">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 items-center">
-          {/* Left Copy Column */}
-          <div className="lg:col-span-6 space-y-6">
-            <div className="l-glass-pill inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold shadow-sm">
-              <Sparkles className="h-3.5 w-3.5 shrink-0" />
+        <div className="relative z-10 w-full px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-20">
+          {/* Top Pill + Theme Toggle Row */}
+          <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2">
+            <div className="l-glass-pill inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-semibold shadow-sm">
+              <Sparkles className="h-3 w-3 shrink-0" />
               <span>Engineered by {siteConfig.companyName}</span>
             </div>
 
-            <h1
-              className="l-font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.12]"
-              style={{ color: "var(--l-text-primary)" }}
-            >
-              One Unified Operating System for{" "}
-              <span className="l-gold-text-gradient">
-                Transport, Dispatch, Yard &amp; Finance
-              </span>
-            </h1>
-
-            <p
-              className="text-base sm:text-lg leading-relaxed max-w-xl"
-              style={{ color: "var(--l-text-secondary)" }}
-            >
-              Connect every step of your logistics chain—from AI-assisted load intake and
-              multi-stop dispatch to warehouse scanning, mobile driver POD, customer
-              tracking, invoicing, payroll, and real-time P&amp;L.
-            </p>
-
-            {/* CTA Buttons */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
-              <a
-                href={siteConfig.liveDemoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="l-btn-primary inline-flex items-center justify-center gap-2.5 h-12 px-6 rounded-xl font-semibold text-sm sm:text-base shadow-lg hover:scale-[1.02]"
+            {onToggleTheme && (
+              <button
+                type="button"
+                onClick={onToggleTheme}
+                aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-white/25 bg-slate-950/75 px-2.5 py-1 text-[11.5px] font-semibold text-white backdrop-blur-md transition-all cursor-pointer hover:bg-slate-950/90"
               >
-                <span>Live Demo</span>
-                <ExternalLink className="h-4 w-4" />
-              </a>
-
-              <a
-                href={buildWhatsAppUrl()}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="l-glass-subtle inline-flex items-center justify-center gap-2.5 h-12 px-6 rounded-xl font-semibold text-sm sm:text-base"
-              >
-                <MessageCircle className="h-4 w-4 text-emerald-500" />
-                <span>Chat on WhatsApp</span>
-              </a>
-            </div>
-
-            {/* Grounded Product Highlights */}
-            <div className="pt-3 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              {heroHighlights.map((item) => (
-                <div
-                  key={item}
-                  className="flex items-center gap-2 text-sm"
-                  style={{ color: "var(--l-text-secondary)" }}
-                >
-                  <CheckCircle2
-                    className="h-4 w-4 shrink-0"
-                    style={{ color: "var(--l-text-accent-strong)" }}
-                  />
-                  <span>{item}</span>
-                </div>
-              ))}
-            </div>
+                {mounted && theme === "dark" ? (
+                  <>
+                    <Sun size={13} className="text-[#E9C366]" />
+                    <span>Light</span>
+                  </>
+                ) : (
+                  <>
+                    <Moon size={13} className="text-[#E0AD3A]" />
+                    <span>Dark</span>
+                  </>
+                )}
+              </button>
+            )}
           </div>
 
-          {/* Right Product Preview Column — Glassy Interactive Warehouse Showcase Card */}
-          <div className="lg:col-span-6">
-            <div className="l-glass-card rounded-2xl p-4 sm:p-5 relative overflow-hidden">
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-white/60 to-transparent"
-              />
-
-              {/* Top Window Bar */}
-              <div
-                className="flex items-center justify-between pb-3.5 mb-3.5 border-b"
-                style={{ borderColor: "var(--l-divider-subtle)" }}
+          <div className="grid items-center gap-4 lg:grid-cols-12 lg:gap-6">
+            {/* Left Copy Column */}
+            <div className="min-w-0 lg:col-span-7">
+              <h1
+                className="l-font-display text-[clamp(1.35rem,2.35vw,1.95rem)] font-extrabold leading-[1.08] tracking-tight"
+                style={{ color: "var(--l-text-primary)" }}
               >
-                <div className="flex items-center gap-2.5">
-                  <div className="h-7 w-7 rounded-full overflow-hidden ring-1 ring-[#C89223]/50 bg-black shrink-0">
-                    <img
-                      src={siteConfig.logoPath}
-                      alt={siteConfig.companyName}
-                      className="h-full w-full object-cover"
+                One Unified Operating System for{" "}
+                <span className="l-gold-text-gradient">
+                  Warehouse, Dispatch, Yard &amp; Finance
+                </span>
+              </h1>
+
+              <p
+                className="mt-1.5 max-w-2xl text-[12.5px] leading-[1.45] sm:text-[13.5px]"
+                style={{ color: "var(--l-text-secondary)" }}
+              >
+                Connect every step of your warehouse &amp; logistics chain—from
+                load intake and multi-stop dispatch to barcode scanning, mobile
+                driver POD, customer tracking, invoicing, and real-time P&amp;L.
+              </p>
+
+              <ul className="mt-2 grid grid-cols-1 gap-x-3 gap-y-0.5 sm:grid-cols-2 xl:grid-cols-3">
+                {heroHighlights.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-start gap-1.5 text-[11.5px] font-medium"
+                    style={{ color: "var(--l-text-secondary)" }}
+                  >
+                    <CheckCircle2
+                      className="mt-0.5 h-3 w-3 shrink-0"
+                      style={{ color: "var(--l-text-accent-strong)" }}
                     />
-                  </div>
-                  <div>
-                    <p
-                      className="text-xs font-bold leading-tight"
-                      style={{ color: "var(--l-text-primary)" }}
-                    >
-                      Live Logistics Command Centre
-                    </p>
-                    <p
-                      className="text-[11px]"
-                      style={{ color: "var(--l-text-muted)" }}
-                    >
-                      Multi-Branch · Warehouse Team · Dispatch · Accounts
-                    </p>
-                  </div>
-                </div>
-                <span
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold border backdrop-blur-md shrink-0"
-                  style={{
-                    backgroundColor: "var(--l-emerald-badge-bg)",
-                    borderColor: "var(--l-emerald-badge-border)",
-                    color: "var(--l-emerald-text)",
-                  }}
-                >
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                  Operational Chain Active
-                </span>
-              </div>
-
-              {/* Interactive Warehouse Image Viewer */}
-              <div
-                role="button"
-                tabIndex={0}
-                onClick={handleNext}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    handleNext(e);
-                  }
-                }}
-                aria-label="Click to change warehouse image"
-                className="group relative aspect-[16/10] w-full rounded-xl overflow-hidden cursor-pointer select-none border border-white/25 shadow-lg mb-3.5 bg-[#07090E]"
-              >
-                {warehouseSlides.map((slide, idx) => (
-                  <img
-                    key={slide.src}
-                    src={slide.src}
-                    alt={slide.title}
-                    className={`absolute inset-0 h-full w-full object-cover transition-all duration-500 ease-out group-hover:scale-[1.03] ${
-                      idx === activeIndex
-                        ? "opacity-100 scale-100"
-                        : "opacity-0 scale-105 pointer-events-none"
-                    }`}
-                  />
+                    <span>{item}</span>
+                  </li>
                 ))}
+              </ul>
 
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#07090E]/90 via-[#07090E]/25 to-[#07090E]/20" />
-
-                <div className="absolute top-3 inset-x-3 flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#07090E]/65 text-[#E9C366] border border-[#E0AD3A]/35 backdrop-blur-md">
-                    <Sparkles className="h-3 w-3" />
-                    {currentSlide.tag}
-                  </span>
-
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white/15 hover:bg-white/25 text-white border border-white/25 backdrop-blur-md transition-colors">
-                    <RefreshCw className="h-3 w-3 transition-transform duration-300 group-hover:rotate-180" />
-                    <span>
-                      Click Image to Change ({activeIndex + 1}/{warehouseSlides.length})
-                    </span>
-                  </span>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={handlePrev}
-                  aria-label="Previous warehouse image"
-                  className="absolute left-2.5 top-1/2 -translate-y-1/2 h-8 w-8 rounded-full bg-[#07090E]/55 hover:bg-[#07090E]/80 text-white border border-white/25 backdrop-blur-md flex items-center justify-center transition-all opacity-85 group-hover:opacity-100 cursor-pointer"
-                >
-                  <ChevronLeft className="h-4 w-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={handleNext}
-                  aria-label="Next warehouse image"
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 h-8 w-8 rounded-full bg-[#07090E]/55 hover:bg-[#07090E]/80 text-white border border-white/25 backdrop-blur-md flex items-center justify-center transition-all opacity-85 group-hover:opacity-100 cursor-pointer"
-                >
-                  <ChevronRight className="h-4 w-4" />
-                </button>
-
-                <div className="absolute bottom-3 inset-x-3 flex items-end justify-between gap-3">
-                  <div className="min-w-0">
-                    <p className="text-sm sm:text-base font-bold text-white leading-snug truncate">
-                      {currentSlide.title}
-                    </p>
-                    <p className="text-[11px] sm:text-xs text-slate-200/90 truncate">
-                      {currentSlide.subtitle}
-                    </p>
-                  </div>
-
-                  <div className="flex items-center gap-1.5 shrink-0 pb-1">
-                    {warehouseSlides.map((slide, idx) => (
-                      <button
-                        key={slide.tag}
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setActiveIndex(idx);
-                        }}
-                        aria-label={`Show ${slide.tag}`}
-                        className={`h-2 rounded-full transition-all cursor-pointer ${
-                          idx === activeIndex
-                            ? "w-6 bg-[#E0AD3A]"
-                            : "w-2 bg-white/45 hover:bg-white/75"
-                        }`}
-                      />
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              {/* Interactive Live Chain Rows */}
-              <div className="space-y-2">
-                {warehouseSlides.slice(0, 3).map((slide, idx) => {
-                  const Icon = slide.icon;
-                  const isActive = activeIndex === idx;
-                  return (
-                    <button
-                      key={slide.tag}
-                      type="button"
-                      data-active={isActive ? "true" : "false"}
-                      onClick={() => setActiveIndex(idx)}
-                      className="l-chain-row w-full text-left flex items-center justify-between gap-3 p-2.5 sm:p-3 rounded-xl border backdrop-blur-md cursor-pointer"
-                      style={{
-                        backgroundColor: isActive
-                          ? "rgba(200, 146, 35, 0.15)"
-                          : "var(--l-row-inactive-bg)",
-                        borderColor: isActive
-                          ? "rgba(200, 146, 35, 0.5)"
-                          : "var(--l-row-inactive-border)",
-                      }}
-                    >
-                      <div className="flex items-center gap-3 min-w-0">
-                        <div
-                          className="h-9 w-9 rounded-lg flex items-center justify-center shrink-0 transition-colors"
-                          style={{
-                            backgroundColor: isActive
-                              ? "#C89223"
-                              : "rgba(200, 146, 35, 0.15)",
-                            color: isActive ? "#07090E" : "var(--l-text-accent)",
-                          }}
-                        >
-                          <Icon className="h-4 w-4" />
-                        </div>
-                        <div className="min-w-0">
-                          <p
-                            className="text-xs sm:text-sm font-semibold truncate"
-                            style={{ color: "var(--l-text-primary)" }}
-                          >
-                            {slide.title}
-                          </p>
-                          <p
-                            className="text-[11px] truncate"
-                            style={{ color: "var(--l-text-muted)" }}
-                          >
-                            {slide.subtitle}
-                          </p>
-                        </div>
-                      </div>
-                      <span
-                        className="shrink-0 text-[11px] font-semibold px-2.5 py-1 rounded-md border"
-                        style={{
-                          backgroundColor: isActive
-                            ? "#C89223"
-                            : "var(--l-row-badge-bg)",
-                          borderColor: isActive
-                            ? "#E0AD3A"
-                            : "var(--l-row-badge-border)",
-                          color: isActive ? "#07090E" : "var(--l-row-badge-text)",
-                        }}
-                      >
-                        {slide.badge}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-
-              {/* Bottom Permission Strip */}
-              <div
-                className="mt-3.5 pt-3 border-t flex flex-wrap items-center justify-between gap-2 text-[11px]"
-                style={{
-                  borderColor: "var(--l-divider-subtle)",
-                  color: "var(--l-text-muted)",
-                }}
-              >
-                <span
-                  className="inline-flex items-center gap-1.5 font-medium"
-                  style={{ color: "var(--l-text-secondary)" }}
-                >
-                  <ShieldCheck
-                    className="h-3.5 w-3.5"
-                    style={{ color: "var(--l-text-accent-strong)" }}
-                  />
-                  Permission-gated actions across every role
-                </span>
+              <div className="mt-2.5 flex flex-wrap items-center gap-2">
                 <a
                   href={siteConfig.liveDemoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="l-link-accent inline-flex items-center gap-1 font-semibold"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-gradient-to-r from-[#C89223] to-[#E0AD3A] px-4 py-1.5 text-[12.5px] font-extrabold text-[#07090E] shadow transition hover:brightness-105"
                 >
-                  <span>Open Live WMS</span>
-                  <ArrowRight className="h-3 w-3" />
+                  <Play className="h-3 w-3 fill-current" />
+                  <span>Live Demo</span>
+                </a>
+
+                <a
+                  href={buildWhatsAppUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="l-glass-subtle inline-flex items-center justify-center gap-1.5 rounded-lg px-4 py-1.5 text-[12.5px] font-bold"
+                >
+                  <MessageCircle className="h-3.5 w-3.5 text-emerald-500" />
+                  <span>Chat on WhatsApp</span>
                 </a>
               </div>
             </div>
+
+            {/* Right Compact Interactive Warehouse Preview */}
+            <div className="relative min-w-0 lg:col-span-5">
+              <div className="l-glass-card relative mx-auto max-w-[460px] overflow-hidden rounded-xl p-2 lg:ml-auto lg:mr-0">
+                <div className="mb-1.5 flex items-center justify-between gap-2 px-1">
+                  <span
+                    className="text-[11px] font-bold truncate"
+                    style={{ color: "var(--l-text-primary)" }}
+                  >
+                    {currentSlide.title}
+                  </span>
+                  <span
+                    className="inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[9.5px] font-semibold shrink-0"
+                    style={{
+                      backgroundColor: "var(--l-emerald-badge-bg)",
+                      borderColor: "var(--l-emerald-badge-border)",
+                      color: "var(--l-emerald-text)",
+                    }}
+                  >
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                    {currentSlide.badge}
+                  </span>
+                </div>
+
+                <div
+                  role="button"
+                  tabIndex={0}
+                  onClick={handleNext}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      handleNext(e);
+                    }
+                  }}
+                  aria-label="Click to change warehouse preview"
+                  className="group relative h-32 w-full cursor-pointer select-none overflow-hidden rounded-lg border border-white/20 bg-[#07090E] sm:h-36"
+                >
+                  {warehouseSlides.map((slide, idx) => (
+                    <img
+                      key={slide.src}
+                      src={slide.src}
+                      alt={slide.title}
+                      className={`absolute inset-0 h-full w-full object-cover transition-all duration-500 ${
+                        idx === activeIndex
+                          ? "opacity-100 scale-100"
+                          : "opacity-0 scale-105 pointer-events-none"
+                      }`}
+                    />
+                  ))}
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-black/80 to-transparent" />
+                  <p className="pointer-events-none absolute bottom-1.5 left-2.5 right-16 truncate text-[10.5px] font-semibold text-white">
+                    {currentSlide.subtitle}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={handlePrev}
+                    aria-label="Previous slide"
+                    className="absolute right-8 bottom-1.5 rounded-full bg-black/60 p-1 text-white hover:bg-black/85 cursor-pointer"
+                  >
+                    <ChevronLeft className="h-3 w-3" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleNext}
+                    aria-label="Next slide"
+                    className="absolute right-1.5 bottom-1.5 rounded-full bg-black/60 p-1 text-white hover:bg-black/85 cursor-pointer"
+                  >
+                    <ChevronRight className="h-3 w-3" />
+                  </button>
+                </div>
+
+                <div className="mt-1.5 grid grid-cols-4 gap-1">
+                  {warehouseSlides.map((slide, idx) => {
+                    const Icon = slide.icon;
+                    const isActive = idx === activeIndex;
+                    return (
+                      <button
+                        key={slide.tag}
+                        type="button"
+                        onClick={() => setActiveIndex(idx)}
+                        className="flex items-center justify-center gap-1 rounded-md border px-1.5 py-1 text-[9.5px] font-bold transition cursor-pointer"
+                        style={{
+                          backgroundColor: isActive
+                            ? "#C89223"
+                            : "var(--l-row-inactive-bg)",
+                          borderColor: isActive
+                            ? "#E0AD3A"
+                            : "var(--l-row-inactive-border)",
+                          color: isActive
+                            ? "#07090E"
+                            : "var(--l-text-secondary)",
+                        }}
+                      >
+                        <Icon className="h-2.5 w-2.5 shrink-0" />
+                        <span className="truncate">{slide.tag}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* LOWER HERO CONTENT (NO BACKGROUND IMAGE) */}
+      <div className="relative z-10 w-full px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-20">
+        {/* FULL-WIDTH SPECIAL OFFER PRICING BANNER */}
+        <div className="relative mt-4 w-full sm:mt-5">
+          <div className="l-offer-card relative flex w-full flex-col items-center justify-between gap-3 overflow-hidden rounded-2xl px-4 py-4 text-center sm:flex-row sm:px-8 sm:py-5 sm:text-left">
+            <div className="inline-flex shrink-0 -rotate-1 items-center gap-2 rounded-xl bg-gradient-to-br from-[#A87419] via-[#C89223] to-amber-500 px-4 py-2 text-white shadow-md">
+              <Sparkles className="h-4 w-4 text-amber-100" />
+              <div className="flex items-baseline gap-1.5 leading-tight sm:block">
+                <span className="text-[10.5px] font-bold uppercase tracking-wider opacity-90 sm:block">
+                  Special
+                </span>
+                <span className="text-[14.5px] font-extrabold sm:block">
+                  Offer
+                </span>
+              </div>
+            </div>
+
+            <div className="flex flex-1 flex-col items-center justify-center gap-1 lg:flex-row lg:gap-5">
+              <p
+                className="text-[13px] font-semibold sm:text-[14px]"
+                style={{ color: "var(--l-text-secondary)" }}
+              >
+                Complete Warehouse &amp; Logistics Software at Just
+              </p>
+              <div className="l-gold-text-gradient text-[clamp(1.4rem,3.4vw,2rem)] font-extrabold leading-none tracking-tight">
+                ₹15,000 – ₹25,000
+              </div>
+            </div>
+
+            <div
+              className="flex shrink-0 flex-wrap items-center justify-center gap-3 text-[12.5px]"
+              style={{ color: "var(--l-text-secondary)" }}
+            >
+              <span>
+                Actual Value:{" "}
+                <span className="font-semibold opacity-70 line-through">
+                  ₹50,000+
+                </span>
+              </span>
+              <a
+                href="#enquiry"
+                className="rounded-full bg-gradient-to-r from-[#A87419] to-[#C89223] px-3.5 py-1.5 text-[12px] font-bold text-white shadow transition hover:brightness-110"
+              >
+                Save Up to 70%
+              </a>
+            </div>
+          </div>
+        </div>
+
+        {/* FEATURED WAREHOUSE SOFTWARE CARDS — HORIZONTAL SIDE-SCROLL CAROUSEL */}
+        <div className="relative mt-5 w-full">
+          <button
+            type="button"
+            onClick={() => scrollCards("left")}
+            aria-label="Scroll warehouse cards left"
+            className="absolute -left-2 top-1/2 z-20 hidden -translate-y-1/2 items-center justify-center rounded-full border border-[#C89223]/40 bg-[#0c1018]/90 p-2 text-white shadow-xl backdrop-blur-md transition hover:border-[#E0AD3A] hover:text-[#E9C366] sm:inline-flex cursor-pointer"
+          >
+            <ChevronLeft className="h-4 w-4" />
+          </button>
+
+          <button
+            type="button"
+            onClick={() => scrollCards("right")}
+            aria-label="Scroll warehouse cards right"
+            className="absolute -right-2 top-1/2 z-20 hidden -translate-y-1/2 items-center justify-center rounded-full border border-[#C89223]/40 bg-[#0c1018]/90 p-2 text-white shadow-xl backdrop-blur-md transition hover:border-[#E0AD3A] hover:text-[#E9C366] sm:inline-flex cursor-pointer"
+          >
+            <ChevronRight className="h-4 w-4" />
+          </button>
+
+          <div
+            ref={cardsScrollRef}
+            className="flex w-full snap-x snap-mandatory gap-4 overflow-x-auto pb-2 pt-1 scroll-smooth [scrollbar-width:thin]"
+          >
+            {FEATURED_WAREHOUSE_CARDS.map((card) => (
+              <div
+                key={card.title}
+                className="group relative flex w-[84vw] shrink-0 snap-start flex-col justify-between overflow-hidden rounded-2xl border p-3 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-[#E0AD3A]/60 sm:w-[calc(50%-8px)] lg:w-[calc(25%-12px)]"
+                style={{
+                  backgroundColor: "var(--l-bg-card)",
+                  borderColor: "var(--l-bg-card-border)",
+                  boxShadow: "var(--l-shadow-soft-lg)",
+                }}
+              >
+                {/* Top Gold Gradient Accent */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#A87419] via-[#E0AD3A] to-[#f59e0b]"
+                />
+
+                <div>
+                  {/* Mini Browser-Framed Software Preview */}
+                  <div className="overflow-hidden rounded-xl border border-[#C89223]/30 bg-[#07090e] shadow-md">
+                    <div className="flex items-center justify-between border-b border-white/10 bg-[#121824] px-2.5 py-1">
+                      <div className="flex items-center gap-1">
+                        <span className="h-1.5 w-1.5 rounded-full bg-rose-400" />
+                        <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
+                        <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                      </div>
+                      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-1.5 py-0.5 text-[9px] font-bold text-emerald-300">
+                        <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                        {card.statusLabel}
+                      </span>
+                    </div>
+                    <div className="relative overflow-hidden">
+                      <img
+                        src={card.image}
+                        alt={card.title}
+                        className="h-28 w-full object-cover object-center transition-transform duration-500 group-hover:scale-105 sm:h-32"
+                      />
+                      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-[#07090e]/85 to-transparent" />
+                      <span className="absolute bottom-1.5 left-2 rounded bg-[#E0AD3A] px-1.5 py-0.5 text-[9px] font-extrabold text-[#07090E] shadow">
+                        {card.badgeLabel}
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Title & Value Prop */}
+                  <div className="mt-2">
+                    <div className="flex items-center justify-between gap-2">
+                      <span
+                        className="text-[9.5px] font-extrabold uppercase tracking-[0.12em]"
+                        style={{ color: "var(--l-text-accent-strong)" }}
+                      >
+                        {card.category}
+                      </span>
+                      <span
+                        className="text-[9.5px] font-semibold"
+                        style={{ color: "var(--l-text-muted)" }}
+                      >
+                        {card.meta}
+                      </span>
+                    </div>
+                    <h3
+                      className="mt-0.5 text-[15px] font-extrabold leading-snug tracking-tight"
+                      style={{ color: "var(--l-text-primary)" }}
+                    >
+                      {card.title}
+                    </h3>
+                    <p
+                      className="mt-0.5 line-clamp-2 text-[11px] leading-[1.4]"
+                      style={{ color: "var(--l-text-body)" }}
+                    >
+                      {card.description}
+                    </p>
+                  </div>
+
+                  {/* Compact Searchable Keyword Pills */}
+                  <div className="mt-2 flex flex-wrap gap-1">
+                    {card.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded border px-1.5 py-0.5 text-[10px] font-semibold"
+                        style={{
+                          backgroundColor: "var(--l-glass-pill-bg)",
+                          borderColor: "var(--l-glass-pill-border)",
+                          color: "var(--l-text-primary)",
+                        }}
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Action Footer */}
+                <div
+                  className="mt-2.5 flex items-center gap-2 border-t pt-2.5"
+                  style={{ borderColor: "var(--l-divider-subtle)" }}
+                >
+                  <a
+                    href={card.demoHref}
+                    target={card.demoHref.startsWith("http") ? "_blank" : undefined}
+                    rel={
+                      card.demoHref.startsWith("http")
+                        ? "noopener noreferrer"
+                        : undefined
+                    }
+                    className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-gradient-to-r from-[#C89223] to-[#E0AD3A] px-3 py-1.5 text-[12px] font-extrabold text-[#07090E] shadow transition hover:brightness-105"
+                  >
+                    <Play className="h-3 w-3 fill-current" />
+                    <span>Live Demo</span>
+                  </a>
+                  <a
+                    href="#enquiry"
+                    className="inline-flex items-center justify-center gap-1 rounded-lg border px-2.5 py-1.5 text-[11.5px] font-bold transition-colors hover:border-[#C89223]"
+                    style={{
+                      backgroundColor: "var(--l-glass-subtle-bg)",
+                      borderColor: "var(--l-glass-subtle-border)",
+                      color: "var(--l-text-primary)",
+                    }}
+                  >
+                    <span>Enquire</span>
+                    <ArrowRight className="h-3 w-3" />
+                  </a>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </div>
