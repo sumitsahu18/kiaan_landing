@@ -1,5 +1,6 @@
 "use client";
 
+import { useRef } from "react";
 import {
   Code2,
   Rocket,
@@ -17,6 +18,8 @@ import {
   ExternalLink,
   FileText,
   Building2,
+  ChevronLeft,
+  ChevronRight,
 } from "lucide-react";
 import { getWhatsAppUrl } from "./company";
 
@@ -54,6 +57,18 @@ const WHAT_YOU_GET = [
 ];
 
 export default function OfferSection() {
+  const sliderRef = useRef<HTMLDivElement>(null);
+
+  const scrollSlider = (direction: "left" | "right") => {
+    const el = sliderRef.current;
+    if (!el) return;
+    const cardWidth = el.clientWidth / (window.innerWidth >= 1024 ? 4 : window.innerWidth >= 640 ? 2 : 1);
+    el.scrollBy({
+      left: direction === "right" ? cardWidth : -cardWidth,
+      behavior: "smooth",
+    });
+  };
+
   return (
     <section
       id="special-offer"
@@ -117,9 +132,33 @@ export default function OfferSection() {
           </div>
         </div>
 
-        {/* PROJECT DEMO CARD: Kiaan Facility & Property Maintenance Management Software */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="saas-card group relative flex flex-col overflow-hidden">
+        {/* PROJECT DEMO CARDS: 4-Column Horizontal Carousel with Arrows */}
+        <div className="relative">
+          {/* Left Arrow */}
+          <button
+            type="button"
+            onClick={() => scrollSlider("left")}
+            aria-label="Previous software card"
+            className="hidden sm:flex items-center justify-center w-10 h-10 rounded-full border shadow-lg backdrop-blur-md transition-all cursor-pointer absolute -left-3 lg:-left-5 top-1/2 -translate-y-1/2 z-20 bg-[#0b1222]/85 hover:bg-[#155dff] text-white border-white/20"
+          >
+            <ChevronLeft size={18} />
+          </button>
+
+          {/* Right Arrow */}
+          <button
+            type="button"
+            onClick={() => scrollSlider("right")}
+            aria-label="Next software card"
+            className="hidden sm:flex items-center justify-center w-10 h-10 rounded-full border shadow-lg backdrop-blur-md transition-all cursor-pointer absolute -right-3 lg:-right-5 top-1/2 -translate-y-1/2 z-20 bg-[#0b1222]/85 hover:bg-[#155dff] text-white border-white/20"
+          >
+            <ChevronRight size={18} />
+          </button>
+
+          <div
+            ref={sliderRef}
+            className="flex gap-4 overflow-x-auto scroll-smooth snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden pb-1"
+          >
+          <div className="saas-card group relative flex flex-col overflow-hidden shrink-0 snap-start w-full sm:w-[calc(50%-8px)] lg:w-[calc(25%-12px)]">
             {/* Actual Software Dashboard Preview */}
             <div
               className="relative w-full h-32 overflow-hidden border-b bg-[#0b1222]"
@@ -259,7 +298,7 @@ export default function OfferSection() {
           </div>
 
           {/* Software 1: Property Management Platform */}
-          <div className="saas-card group relative flex flex-col overflow-hidden">
+          <div className="saas-card group relative flex flex-col overflow-hidden shrink-0 snap-start w-full sm:w-[calc(50%-8px)] lg:w-[calc(25%-12px)]">
             {/* Actual Software Dashboard Preview */}
             <div
               className="relative w-full h-32 overflow-hidden border-b bg-[#0b1222]"
@@ -377,7 +416,7 @@ export default function OfferSection() {
           </div>
 
           {/* Software 2: Real Estate Acquisition & Property Tracker */}
-          <div className="saas-card group relative flex flex-col overflow-hidden">
+          <div className="saas-card group relative flex flex-col overflow-hidden shrink-0 snap-start w-full sm:w-[calc(50%-8px)] lg:w-[calc(25%-12px)]">
             {/* Actual Software Dashboard Preview */}
             <div
               className="relative w-full h-32 overflow-hidden border-b bg-[#0b1222]"
@@ -495,7 +534,7 @@ export default function OfferSection() {
           </div>
 
           {/* Software 3: Rental & Tenant Management Software */}
-          <div className="saas-card group relative flex flex-col overflow-hidden">
+          <div className="saas-card group relative flex flex-col overflow-hidden shrink-0 snap-start w-full sm:w-[calc(50%-8px)] lg:w-[calc(25%-12px)]">
             {/* Actual Software Dashboard Preview */}
             <div
               className="relative w-full h-32 overflow-hidden border-b bg-[#0b1222]"
@@ -613,7 +652,7 @@ export default function OfferSection() {
           </div>
 
           {/* Software 4: Real Estate Business Management Software */}
-          <div className="saas-card group relative flex flex-col overflow-hidden">
+          <div className="saas-card group relative flex flex-col overflow-hidden shrink-0 snap-start w-full sm:w-[calc(50%-8px)] lg:w-[calc(25%-12px)]">
             {/* Actual Software Dashboard Preview */}
             <div
               className="relative w-full h-32 overflow-hidden border-b bg-[#0b1222]"
@@ -728,6 +767,7 @@ export default function OfferSection() {
                 </a>
               </div>
             </div>
+          </div>
           </div>
         </div>
 
