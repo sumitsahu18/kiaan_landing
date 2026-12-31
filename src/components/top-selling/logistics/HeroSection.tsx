@@ -64,77 +64,6 @@ const warehouseSlides: WarehouseSlide[] = [
   },
 ];
 
-const FEATURED_WAREHOUSE_CARDS = [
-  {
-    title: "Warehouse & Yard WMS",
-    category: "Inventory & Bin OS",
-    meta: "Multi-Branch",
-    statusLabel: "Live Sync",
-    badgeLabel: "Smart Racking",
-    image: siteConfig.images.warehouseTeam,
-    description:
-      "Complete bin-level stock control, putaway, yard staging & warehouse floor team coordination.",
-    tags: [
-      "Bin & Stock Control",
-      "Yard & Dock Staging",
-      "Putaway & Picking",
-      "Multi-Warehouse",
-    ],
-    demoHref: siteConfig.liveDemoUrl,
-  },
-  {
-    title: "Transport & Dispatch OS",
-    category: "Fleet & Load Control",
-    meta: "Multi-Stop",
-    statusLabel: "Dispatch Active",
-    badgeLabel: "Route Planner",
-    image: siteConfig.images.warehouseDispatch,
-    description:
-      "AI-assisted load intake, multi-stop route dispatch, carrier assignment & live trip tracking.",
-    tags: [
-      "Load Intake & AI",
-      "Multi-Stop Dispatch",
-      "Fleet & Carrier Sync",
-      "Customer Tracking",
-    ],
-    demoHref: "#enquiry",
-  },
-  {
-    title: "Barcode & Inventory Sync",
-    category: "Scanning & Audit",
-    meta: "Real-Time",
-    statusLabel: "VIN / Barcode",
-    badgeLabel: "Floor Scanner",
-    image: siteConfig.images.warehouseScanning,
-    description:
-      "High-speed barcode & VIN scanning, aisle movement logs, cycle counts & stock alerts.",
-    tags: [
-      "Barcode & VIN Scan",
-      "Aisle Movement",
-      "Pick & Pack Queue",
-      "Stock Audits",
-    ],
-    demoHref: "#enquiry",
-  },
-  {
-    title: "Fleet Finance & Driver POD",
-    category: "Billing & Payroll",
-    meta: "Automated P&L",
-    statusLabel: "POD Verified",
-    badgeLabel: "Accounts Suite",
-    image: siteConfig.images.warehouseBg,
-    description:
-      "Mobile driver proof-of-delivery, automated freight invoicing, driver payroll & trip P&L.",
-    tags: [
-      "Mobile Driver POD",
-      "Freight Invoicing",
-      "Driver Payroll",
-      "Real-Time P&L",
-    ],
-    demoHref: "#enquiry",
-  },
-];
-
 interface HeroSectionProps {
   theme?: "light" | "dark";
   mounted?: boolean;
@@ -454,164 +383,134 @@ export default function HeroSection({
           </div>
         </div>
 
-        {/* FEATURED WAREHOUSE SOFTWARE CARDS — HORIZONTAL SIDE-SCROLL CAROUSEL */}
-        <div className="relative mt-5 w-full">
-          <button
-            type="button"
-            onClick={() => scrollCards("left")}
-            aria-label="Scroll warehouse cards left"
-            className="absolute -left-2 top-1/2 z-20 hidden -translate-y-1/2 items-center justify-center rounded-full border border-[#C89223]/40 bg-[#0c1018]/90 p-2 text-white shadow-xl backdrop-blur-md transition hover:border-[#E0AD3A] hover:text-[#E9C366] sm:inline-flex cursor-pointer"
-          >
-            <ChevronLeft className="h-4 w-4" />
-          </button>
-
-          <button
-            type="button"
-            onClick={() => scrollCards("right")}
-            aria-label="Scroll warehouse cards right"
-            className="absolute -right-2 top-1/2 z-20 hidden -translate-y-1/2 items-center justify-center rounded-full border border-[#C89223]/40 bg-[#0c1018]/90 p-2 text-white shadow-xl backdrop-blur-md transition hover:border-[#E0AD3A] hover:text-[#E9C366] sm:inline-flex cursor-pointer"
-          >
-            <ChevronRight className="h-4 w-4" />
-          </button>
-
+        {/* CAR RENTAL MANAGEMENT SOFTWARE CARD */}
+        <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <div
-            ref={cardsScrollRef}
-            className="flex w-full snap-x snap-mandatory gap-4 overflow-x-auto pb-2 pt-1 scroll-smooth [scrollbar-width:thin]"
+            className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border p-3 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-[#E0AD3A]/60"
+            style={{
+              backgroundColor: "var(--l-bg-card)",
+              borderColor: "var(--l-bg-card-border)",
+              boxShadow: "var(--l-shadow-soft-lg)",
+            }}
           >
-            {FEATURED_WAREHOUSE_CARDS.map((card) => (
-              <div
-                key={card.title}
-                className="group relative flex w-[84vw] shrink-0 snap-start flex-col justify-between overflow-hidden rounded-2xl border p-3 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-[#E0AD3A]/60 sm:w-[calc(50%-8px)] lg:w-[calc(25%-12px)]"
-                style={{
-                  backgroundColor: "var(--l-bg-card)",
-                  borderColor: "var(--l-bg-card-border)",
-                  boxShadow: "var(--l-shadow-soft-lg)",
-                }}
-              >
-                {/* Top Gold Gradient Accent */}
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#A87419] via-[#E0AD3A] to-[#f59e0b]"
-                />
+            {/* Top Gold Gradient Accent */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#A87419] via-[#E0AD3A] to-[#f59e0b]"
+            />
 
-                <div>
-                  {/* Mini Browser-Framed Software Preview */}
-                  <div className="overflow-hidden rounded-xl border border-[#C89223]/30 bg-[#07090e] shadow-md">
-                    <div className="flex items-center justify-between border-b border-white/10 bg-[#121824] px-2.5 py-1">
-                      <div className="flex items-center gap-1">
-                        <span className="h-1.5 w-1.5 rounded-full bg-rose-400" />
-                        <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
-                        <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                      </div>
-                      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-1.5 py-0.5 text-[9px] font-bold text-emerald-300">
-                        <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                        {card.statusLabel}
-                      </span>
-                    </div>
-                    <div className="relative overflow-hidden">
-                      <img
-                        src={card.image}
-                        alt={card.title}
-                        className="h-28 w-full object-cover object-center transition-transform duration-500 group-hover:scale-105 sm:h-32"
-                      />
-                      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-[#07090e]/85 to-transparent" />
-                      <span className="absolute bottom-1.5 left-2 rounded bg-[#E0AD3A] px-1.5 py-0.5 text-[9px] font-extrabold text-[#07090E] shadow">
-                        {card.badgeLabel}
-                      </span>
-                    </div>
+            <div>
+              {/* Mini Browser-Framed Software Preview */}
+              <div className="overflow-hidden rounded-xl border border-[#C89223]/30 bg-[#07090e] shadow-md">
+                <div className="flex items-center justify-between border-b border-white/10 bg-[#121824] px-2.5 py-1">
+                  <div className="flex items-center gap-1">
+                    <span className="h-1.5 w-1.5 rounded-full bg-rose-400" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
                   </div>
-
-                  {/* Title & Value Prop */}
-                  <div className="mt-2">
-                    <div className="flex items-center justify-between gap-2">
-                      <span
-                        className="text-[9.5px] font-extrabold uppercase tracking-[0.12em]"
-                        style={{ color: "var(--l-text-accent-strong)" }}
-                      >
-                        {card.category}
-                      </span>
-                      <span
-                        className="text-[9.5px] font-semibold"
-                        style={{ color: "var(--l-text-muted)" }}
-                      >
-                        {card.meta}
-                      </span>
-                    </div>
-                    <h3
-                      className="mt-0.5 text-[15px] font-extrabold leading-snug tracking-tight"
-                      style={{ color: "var(--l-text-primary)" }}
-                    >
-                      {card.title}
-                    </h3>
-                    <p
-                      className="mt-0.5 line-clamp-2 text-[11px] leading-[1.4]"
-                      style={{ color: "var(--l-text-body)" }}
-                    >
-                      {card.description}
-                    </p>
-                  </div>
-
-                  {/* Compact Searchable Keyword Pills */}
-                  <div className="mt-2 flex flex-wrap gap-1">
-                    {card.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="rounded border px-1.5 py-0.5 text-[10px] font-semibold"
-                        style={{
-                          backgroundColor: "var(--l-glass-pill-bg)",
-                          borderColor: "var(--l-glass-pill-border)",
-                          color: "var(--l-text-primary)",
-                        }}
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
+                  <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-1.5 py-0.5 text-[9px] font-bold text-emerald-300">
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                    Live Demo
+                  </span>
                 </div>
-
-                {/* Action Footer */}
-                <div
-                  className="mt-2.5 flex items-center gap-2 border-t pt-2.5"
-                  style={{ borderColor: "var(--l-divider-subtle)" }}
-                >
-                  {card.demoHref.startsWith("http") ? (
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setDemoModal({
-                          url: card.demoHref,
-                          name: card.title,
-                        })
-                      }
-                      className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-gradient-to-r from-[#C89223] to-[#E0AD3A] px-3 py-1.5 text-[12px] font-extrabold text-[#07090E] shadow transition hover:brightness-105 cursor-pointer"
-                    >
-                      <Play className="h-3 w-3 fill-current" />
-                      <span>Live Demo</span>
-                    </button>
-                  ) : (
-                    <a
-                      href={card.demoHref}
-                      className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-gradient-to-r from-[#C89223] to-[#E0AD3A] px-3 py-1.5 text-[12px] font-extrabold text-[#07090E] shadow transition hover:brightness-105"
-                    >
-                      <Play className="h-3 w-3 fill-current" />
-                      <span>Live Demo</span>
-                    </a>
-                  )}
-                  <a
-                    href="#enquiry"
-                    className="inline-flex items-center justify-center gap-1 rounded-lg border px-2.5 py-1.5 text-[11.5px] font-bold transition-colors hover:border-[#C89223]"
-                    style={{
-                      backgroundColor: "var(--l-glass-subtle-bg)",
-                      borderColor: "var(--l-glass-subtle-border)",
-                      color: "var(--l-text-primary)",
-                    }}
-                  >
-                    <span>Enquire</span>
-                    <ArrowRight className="h-3 w-3" />
-                  </a>
+                <div className="relative overflow-hidden">
+                  <img
+                    src="/images/top-selling/car-rental-dashboard.png"
+                    alt="Car Rental Management Software dashboard overview showing available cars, fleet status, schedule, and payments"
+                    loading="lazy"
+                    className="h-28 w-full object-cover object-top transition-transform duration-500 group-hover:scale-105 sm:h-32"
+                  />
                 </div>
               </div>
-            ))}
+
+              {/* Category + Title + Description */}
+              <div className="mt-2.5">
+                <span
+                  className="inline-block rounded-md border px-2 py-0.5 text-[9.5px] font-extrabold uppercase tracking-[0.1em]"
+                  style={{
+                    backgroundColor: "var(--l-glass-pill-bg)",
+                    borderColor: "var(--l-glass-pill-border)",
+                    color: "var(--l-text-accent-strong)",
+                  }}
+                >
+                  Logistics &amp; Fleet
+                </span>
+                <h3
+                  className="mt-1.5 text-[15px] font-extrabold leading-snug tracking-tight"
+                  style={{ color: "var(--l-text-primary)" }}
+                >
+                  Car Rental Management Software
+                </h3>
+                <p
+                  className="mt-1 line-clamp-2 text-[11px] leading-[1.45]"
+                  style={{ color: "var(--l-text-body)" }}
+                >
+                  Self-drive and chauffeur-driven car rental platform with fleet availability
+                  calendar, dynamic pricing, and digital rental agreements.
+                </p>
+              </div>
+
+              {/* Key Features */}
+              <div className="mt-2 flex flex-col gap-1">
+                <div
+                  className="flex items-center gap-1.5 text-[11px] font-medium"
+                  style={{ color: "var(--l-text-primary)" }}
+                >
+                  <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#E0AD3A]" />
+                  <span className="truncate">Real-Time Fleet Availability</span>
+                </div>
+                <div
+                  className="flex items-center gap-1.5 text-[11px] font-medium"
+                  style={{ color: "var(--l-text-primary)" }}
+                >
+                  <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#E0AD3A]" />
+                  <span className="truncate">Dynamic Pricing Engine</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Action Footer */}
+            <div
+              className="mt-3 border-t pt-2.5"
+              style={{ borderColor: "var(--l-divider-subtle)" }}
+            >
+              <button
+                type="button"
+                onClick={() =>
+                  setDemoModal({
+                    url: "http://car-drive.kiaansoftwaredemo.shop",
+                    name: "Car Rental Management Software",
+                  })
+                }
+                className="inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-lg bg-gradient-to-r from-[#C89223] to-[#E0AD3A] px-3 py-2 text-[11px] font-extrabold uppercase tracking-wider text-[#07090E] shadow transition hover:brightness-105"
+              >
+                <Play className="h-3 w-3 fill-current" />
+                <span>VIEW LIVE DEMO</span>
+              </button>
+
+              <div className="mt-2 flex items-center justify-center gap-3">
+                <a
+                  href="/documents/demo-docs/car-rental-management-software.docx"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider transition hover:opacity-80"
+                  style={{ color: "var(--l-text-accent-strong)" }}
+                >
+                  Overview <ArrowRight className="h-2.5 w-2.5" />
+                </a>
+                <span
+                  className="h-3 w-px"
+                  style={{ backgroundColor: "var(--l-divider-subtle)" }}
+                />
+                <a
+                  href="/demo/"
+                  className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider transition hover:opacity-80"
+                  style={{ color: "var(--l-text-muted)" }}
+                >
+                  How It Works <ArrowRight className="h-2.5 w-2.5" />
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </div>
