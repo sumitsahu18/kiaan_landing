@@ -1,6 +1,7 @@
 "use client";
 
-import { useRef, type ComponentType } from "react";
+import { useRef, useState, type ComponentType } from "react";
+import { LiveDemoLeadModal } from "@/components/shared/LiveDemoLeadModal";
 import {
   ArrowRight,
   Building2,
@@ -136,6 +137,10 @@ export default function HeroSection({
   onToggleTheme,
 }: HeroSectionProps) {
   const cardsScrollRef = useRef<HTMLDivElement>(null);
+  const [demoModal, setDemoModal] = useState<{
+    url: string;
+    name: string;
+  } | null>(null);
 
   const scrollCards = (direction: "left" | "right") => {
     const el = cardsScrollRef.current;
@@ -222,15 +227,19 @@ export default function HeroSection({
               </ul>
 
               <div className="mt-2.5 flex flex-wrap items-center gap-2">
-                <a
-                  href={COMPANY.liveDemoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-1.5 rounded-lg dl-bg-emerald-gradient px-4 py-1.5 text-[12.5px] font-extrabold text-white dl-shadow-emerald-glow transition hover:brightness-110"
+                <button
+                  type="button"
+                  onClick={() =>
+                    setDemoModal({
+                      url: COMPANY.liveDemoUrl,
+                      name: COMPANY.productName,
+                    })
+                  }
+                  className="inline-flex items-center justify-center gap-1.5 rounded-lg dl-bg-emerald-gradient px-4 py-1.5 text-[12.5px] font-extrabold text-white dl-shadow-emerald-glow transition hover:brightness-110 cursor-pointer"
                 >
                   <PlayCircle className="h-3.5 w-3.5" />
                   <span>Live Demo</span>
-                </a>
+                </button>
 
                 <a
                   href="#enquiry"
@@ -440,19 +449,29 @@ export default function HeroSection({
 
                 {/* Action Footer */}
                 <div className="mt-2.5 flex items-center gap-2 border-t border-teal-400/20 pt-2.5">
-                  <a
-                    href={card.demoHref}
-                    target={card.demoHref.startsWith("http") ? "_blank" : undefined}
-                    rel={
-                      card.demoHref.startsWith("http")
-                        ? "noopener noreferrer"
-                        : undefined
-                    }
-                    className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg dl-bg-emerald-gradient px-3 py-1.5 text-[12px] font-extrabold text-white shadow transition hover:brightness-110"
-                  >
-                    <Play className="h-3 w-3 fill-current" />
-                    <span>Live Demo</span>
-                  </a>
+                  {card.demoHref.startsWith("http") ? (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setDemoModal({
+                          url: card.demoHref,
+                          name: card.title,
+                        })
+                      }
+                      className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg dl-bg-emerald-gradient px-3 py-1.5 text-[12px] font-extrabold text-white shadow transition hover:brightness-110 cursor-pointer"
+                    >
+                      <Play className="h-3 w-3 fill-current" />
+                      <span>Live Demo</span>
+                    </button>
+                  ) : (
+                    <a
+                      href={card.demoHref}
+                      className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg dl-bg-emerald-gradient px-3 py-1.5 text-[12px] font-extrabold text-white shadow transition hover:brightness-110"
+                    >
+                      <Play className="h-3 w-3 fill-current" />
+                      <span>Live Demo</span>
+                    </a>
+                  )}
                   <a
                     href="#enquiry"
                     className="inline-flex items-center justify-center gap-1 rounded-lg border border-teal-400/30 bg-teal-950/80 px-2.5 py-1.5 text-[11.5px] font-bold text-teal-100 transition hover:border-amber-400"
@@ -542,6 +561,13 @@ export default function HeroSection({
           </div>
         </div>
       </div>
+
+      <LiveDemoLeadModal
+        open={Boolean(demoModal)}
+        demoUrl={demoModal?.url ?? null}
+        softwareName={demoModal?.name ?? COMPANY.productName}
+        onClose={() => setDemoModal(null)}
+      />
     </section>
   );
 }
