@@ -11,11 +11,16 @@ const BookConsultationCTA = dynamic(() => import('./BookConsultationCTA').then(m
     ssr: false
 });
 
+const LiveDemoLeadProvider = dynamic(() => import('./shared/LiveDemoLeadProvider').then(mod => mod.LiveDemoLeadProvider), {
+    ssr: false
+});
+
 export function GlobalClientComponents() {
     return (
         <>
             <WhatsAppButton />
             <BookConsultationCTA />
+            <LiveDemoLeadProvider />
         </>
     );
 }

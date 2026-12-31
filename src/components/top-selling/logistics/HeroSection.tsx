@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, type KeyboardEvent, type MouseEvent } from "react";
+import { LiveDemoLeadModal } from "@/components/shared/LiveDemoLeadModal";
 import {
   ArrowRight,
   MessageCircle,
@@ -147,6 +148,10 @@ export default function HeroSection({
 }: HeroSectionProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const cardsScrollRef = useRef<HTMLDivElement>(null);
+  const [demoModal, setDemoModal] = useState<{
+    url: string;
+    name: string;
+  } | null>(null);
 
   const currentSlide = warehouseSlides[activeIndex];
 
@@ -270,15 +275,19 @@ export default function HeroSection({
               </ul>
 
               <div className="mt-2.5 flex flex-wrap items-center gap-2">
-                <a
-                  href={siteConfig.liveDemoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-gradient-to-r from-[#C89223] to-[#E0AD3A] px-4 py-1.5 text-[12.5px] font-extrabold text-[#07090E] shadow transition hover:brightness-105"
+                <button
+                  type="button"
+                  onClick={() =>
+                    setDemoModal({
+                      url: siteConfig.liveDemoUrl,
+                      name: siteConfig.productName,
+                    })
+                  }
+                  className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-gradient-to-r from-[#C89223] to-[#E0AD3A] px-4 py-1.5 text-[12.5px] font-extrabold text-[#07090E] shadow transition hover:brightness-105 cursor-pointer"
                 >
                   <Play className="h-3 w-3 fill-current" />
                   <span>Live Demo</span>
-                </a>
+                </button>
 
                 <a
                   href={buildWhatsAppUrl()}
@@ -565,19 +574,29 @@ export default function HeroSection({
                   className="mt-2.5 flex items-center gap-2 border-t pt-2.5"
                   style={{ borderColor: "var(--l-divider-subtle)" }}
                 >
-                  <a
-                    href={card.demoHref}
-                    target={card.demoHref.startsWith("http") ? "_blank" : undefined}
-                    rel={
-                      card.demoHref.startsWith("http")
-                        ? "noopener noreferrer"
-                        : undefined
-                    }
-                    className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-gradient-to-r from-[#C89223] to-[#E0AD3A] px-3 py-1.5 text-[12px] font-extrabold text-[#07090E] shadow transition hover:brightness-105"
-                  >
-                    <Play className="h-3 w-3 fill-current" />
-                    <span>Live Demo</span>
-                  </a>
+                  {card.demoHref.startsWith("http") ? (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setDemoModal({
+                          url: card.demoHref,
+                          name: card.title,
+                        })
+                      }
+                      className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-gradient-to-r from-[#C89223] to-[#E0AD3A] px-3 py-1.5 text-[12px] font-extrabold text-[#07090E] shadow transition hover:brightness-105 cursor-pointer"
+                    >
+                      <Play className="h-3 w-3 fill-current" />
+                      <span>Live Demo</span>
+                    </button>
+                  ) : (
+                    <a
+                      href={card.demoHref}
+                      className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-gradient-to-r from-[#C89223] to-[#E0AD3A] px-3 py-1.5 text-[12px] font-extrabold text-[#07090E] shadow transition hover:brightness-105"
+                    >
+                      <Play className="h-3 w-3 fill-current" />
+                      <span>Live Demo</span>
+                    </a>
+                  )}
                   <a
                     href="#enquiry"
                     className="inline-flex items-center justify-center gap-1 rounded-lg border px-2.5 py-1.5 text-[11.5px] font-bold transition-colors hover:border-[#C89223]"
@@ -596,6 +615,13 @@ export default function HeroSection({
           </div>
         </div>
       </div>
+
+      <LiveDemoLeadModal
+        open={Boolean(demoModal)}
+        demoUrl={demoModal?.url ?? null}
+        softwareName={demoModal?.name ?? siteConfig.productName}
+        onClose={() => setDemoModal(null)}
+      />
     </section>
   );
 }
