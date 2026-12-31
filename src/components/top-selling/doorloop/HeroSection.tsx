@@ -1,6 +1,7 @@
 "use client";
 
-import { useRef, type ComponentType } from "react";
+import { useRef, useState, type ComponentType } from "react";
+import { LiveDemoLeadModal } from "@/components/shared/LiveDemoLeadModal";
 import {
   ArrowRight,
   Building2,
@@ -55,6 +56,7 @@ const PLATFORM_ICON_MAP: Record<OfferPlatform["id"], IconComponent> = {
 
 const FEATURED_DOORLOOP_CARDS = [
   {
+<<<<<<< HEAD
     title: "Leasing & Tenant Portal",
     category: "Property Operations",
     meta: "5 Portals",
@@ -63,17 +65,26 @@ const FEATURED_DOORLOOP_CARDS = [
     image: DOORLOOP_IMAGES.heroProperty,
     imageAlt:
       "Property management software tenant portal with online applications, e-leases, tenant screening, and rent collection",
+=======
+    title: "Kiaan Facility & Property Maintenance Management Software",
+    category: "Facility & Property Maintenance",
+    meta: "Centralized OS",
+    statusLabel: "Live Demo",
+    badgeLabel: "Maintenance Suite",
+    image: "/images/top-selling/facility-dashboard.png",
+>>>>>>> 55e495e126a35a01516cc1a48f7a672ce2308c68
     description:
-      "Online applications, e-leases, tenant screening, rent autopay & unit occupancy tracking.",
+      "Manage maintenance requests, work orders, resident bookings, technicians, quotations, inventory, financial performance, and service schedules.",
     tags: [
-      "Leasing & eSign",
-      "Tenant Portal",
-      "Rent Autopay",
-      "Unit Occupancy",
+      "Work Orders & Pipeline",
+      "Online Booking Links",
+      "Quote Photos & Staff",
+      "Inventory & P&L KPIs",
     ],
-    demoHref: COMPANY.liveDemoUrl,
+    demoHref: "https://society-maintenance-service.kiaansoftwaredemo.shop/login",
   },
   {
+<<<<<<< HEAD
     title: "Rent Ledger & Accounting",
     category: "Financial Suite",
     meta: "Auto-Sync",
@@ -82,17 +93,26 @@ const FEATURED_DOORLOOP_CARDS = [
     image: DOORLOOP_IMAGES.aiProptech,
     imageAlt:
       "Property accounting software dashboard showing rent roll, general ledger, bank reconciliation, and owner statements",
+=======
+    title: "Property Management Platform",
+    category: "Property Management",
+    meta: "Multi-Company",
+    statusLabel: "Live Demo",
+    badgeLabel: "Cloud Platform",
+    image: "/images/top-selling/property-platform-dashboard.jpg",
+>>>>>>> 55e495e126a35a01516cc1a48f7a672ce2308c68
     description:
-      "Full general ledger, rent roll, bank reconciliation, owner distributions & tax-ready P&L.",
+      "Cloud-based residential, commercial, and rental property management software with overview, vacancy, and revenue dashboards.",
     tags: [
-      "Rent Roll",
-      "General Ledger",
-      "Owner Payouts",
-      "Bank Sync",
+      "Overview & Vacancy",
+      "Revenue Dashboards",
+      "Buildings & Tenants",
+      "Owners & Rent Collection",
     ],
-    demoHref: "#enquiry",
+    demoHref: "https://propety5.kiaansoftwaredemo.shop/",
   },
   {
+<<<<<<< HEAD
     title: "Maintenance & Work Orders",
     category: "Vendor & Repairs",
     meta: "Live Tickets",
@@ -101,14 +121,23 @@ const FEATURED_DOORLOOP_CARDS = [
     image: DOORLOOP_IMAGES.heroProperty,
     imageAlt:
       "Property maintenance management software with repair requests, work orders, and vendor dispatch",
+=======
+    title: "Rental & Tenant Management Software",
+    category: "Leasing & Accounting",
+    meta: "Portfolio Analytics",
+    statusLabel: "Live Demo",
+    badgeLabel: "Rental Suite",
+    image: "/images/top-selling/rental-tenant-dashboard.png",
+>>>>>>> 55e495e126a35a01516cc1a48f7a672ce2308c68
     description:
-      "Tenant repair requests, vendor assignment, photo proof & automated status updates.",
+      "Multi-property rental and tenant management software covering leasing, rent & payments, accounting, owners, and maintenance.",
     tags: [
-      "Repair Tickets",
-      "Vendor Dispatch",
-      "Photo Proof",
-      "Preventive Care",
+      "Properties & Leasing",
+      "Tenants & Owners",
+      "Rent & Accounting",
+      "Maintenance & Reports",
     ],
+<<<<<<< HEAD
     demoHref: "#enquiry",
   },
   {
@@ -129,6 +158,9 @@ const FEATURED_DOORLOOP_CARDS = [
       "100% Source Code",
     ],
     demoHref: "#enquiry",
+=======
+    demoHref: "https://kiaansoftwaredemo.shop/doorloop/login",
+>>>>>>> 55e495e126a35a01516cc1a48f7a672ce2308c68
   },
 ];
 
@@ -144,6 +176,10 @@ export default function HeroSection({
   onToggleTheme,
 }: HeroSectionProps) {
   const cardsScrollRef = useRef<HTMLDivElement>(null);
+  const [demoModal, setDemoModal] = useState<{
+    url: string;
+    name: string;
+  } | null>(null);
 
   const scrollCards = (direction: "left" | "right") => {
     const el = cardsScrollRef.current;
@@ -247,15 +283,24 @@ export default function HeroSection({
               </ul>
 
               <div className="mt-2.5 flex flex-wrap items-center gap-2">
-                <a
-                  href={COMPANY.liveDemoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-1.5 rounded-lg dl-bg-emerald-gradient px-4 py-1.5 text-[12.5px] font-extrabold text-white dl-shadow-emerald-glow transition hover:brightness-110"
+                <button
+                  type="button"
+                  onClick={() =>
+                    setDemoModal({
+                      url: COMPANY.liveDemoUrl,
+                      name: COMPANY.productName,
+                    })
+                  }
+                  className="inline-flex items-center justify-center gap-1.5 rounded-lg dl-bg-emerald-gradient px-4 py-1.5 text-[12.5px] font-extrabold text-white dl-shadow-emerald-glow transition hover:brightness-110 cursor-pointer"
                 >
                   <PlayCircle className="h-3.5 w-3.5" />
+<<<<<<< HEAD
                   <span>Free Live Demo</span>
                 </a>
+=======
+                  <span>Live Demo</span>
+                </button>
+>>>>>>> 55e495e126a35a01516cc1a48f7a672ce2308c68
 
                 <a
                   href="#enquiry"
@@ -465,19 +510,29 @@ export default function HeroSection({
 
                 {/* Action Footer */}
                 <div className="mt-2.5 flex items-center gap-2 border-t border-teal-400/20 pt-2.5">
-                  <a
-                    href={card.demoHref}
-                    target={card.demoHref.startsWith("http") ? "_blank" : undefined}
-                    rel={
-                      card.demoHref.startsWith("http")
-                        ? "noopener noreferrer"
-                        : undefined
-                    }
-                    className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg dl-bg-emerald-gradient px-3 py-1.5 text-[12px] font-extrabold text-white shadow transition hover:brightness-110"
-                  >
-                    <Play className="h-3 w-3 fill-current" />
-                    <span>Live Demo</span>
-                  </a>
+                  {card.demoHref.startsWith("http") ? (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setDemoModal({
+                          url: card.demoHref,
+                          name: card.title,
+                        })
+                      }
+                      className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg dl-bg-emerald-gradient px-3 py-1.5 text-[12px] font-extrabold text-white shadow transition hover:brightness-110 cursor-pointer"
+                    >
+                      <Play className="h-3 w-3 fill-current" />
+                      <span>Live Demo</span>
+                    </button>
+                  ) : (
+                    <a
+                      href={card.demoHref}
+                      className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg dl-bg-emerald-gradient px-3 py-1.5 text-[12px] font-extrabold text-white shadow transition hover:brightness-110"
+                    >
+                      <Play className="h-3 w-3 fill-current" />
+                      <span>Live Demo</span>
+                    </a>
+                  )}
                   <a
                     href="#enquiry"
                     className="inline-flex items-center justify-center gap-1 rounded-lg border border-teal-400/30 bg-teal-950/80 px-2.5 py-1.5 text-[11.5px] font-bold text-teal-100 transition hover:border-amber-400"
@@ -567,6 +622,13 @@ export default function HeroSection({
           </div>
         </div>
       </div>
+
+      <LiveDemoLeadModal
+        open={Boolean(demoModal)}
+        demoUrl={demoModal?.url ?? null}
+        softwareName={demoModal?.name ?? COMPANY.productName}
+        onClose={() => setDemoModal(null)}
+      />
     </section>
   );
 }

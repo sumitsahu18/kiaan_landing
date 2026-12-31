@@ -90,6 +90,65 @@ export default function HeroSection() {
 
           {/* Right Floating Summary */}
           <div className="lg:col-span-5 flex flex-col justify-between gap-2.5">
+            {/* Compact Project Workflow Preview Card */}
+            <div className="p-3.5 rounded-2xl bg-[#1a1611]/88 backdrop-blur-md border border-amber-400/20 shadow-[0_18px_40px_rgba(0,0,0,0.4)]">
+              <div className="flex items-center justify-between gap-2 mb-2.5 pb-2 border-b border-white/10">
+                <div className="flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-amber-400" />
+                  <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-amber-300">
+                    Project Workspace Snapshot
+                  </span>
+                </div>
+                <span className="px-2 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-400/30 text-[10px] font-semibold text-emerald-300">
+                  Live Workflow
+                </span>
+              </div>
+
+              <div className="grid grid-cols-3 gap-2 mb-2.5">
+                <div className="p-2 rounded-xl bg-white/[0.05] border border-white/10">
+                  <div className="text-[10px] uppercase tracking-wider text-amber-100/60">
+                    Admin
+                  </div>
+                  <div className="text-xs font-bold text-white mt-0.5">
+                    Projects &amp; POs
+                  </div>
+                </div>
+                <div className="p-2 rounded-xl bg-white/[0.05] border border-white/10">
+                  <div className="text-[10px] uppercase tracking-wider text-amber-100/60">
+                    Design
+                  </div>
+                  <div className="text-xs font-bold text-white mt-0.5">
+                    Jobs &amp; Logs
+                  </div>
+                </div>
+                <div className="p-2 rounded-xl bg-white/[0.05] border border-white/10">
+                  <div className="text-[10px] uppercase tracking-wider text-amber-100/60">
+                    Production
+                  </div>
+                  <div className="text-xs font-bold text-white mt-0.5">
+                    Stage Queues
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex items-center justify-between gap-2 flex-wrap">
+                <div className="flex items-center gap-1.5 flex-wrap">
+                  <span className="px-2 py-0.5 rounded-md bg-amber-500/20 border border-amber-400/30 text-[10px] font-semibold text-amber-300">
+                    Assigned
+                  </span>
+                  <span className="px-2 py-0.5 rounded-md bg-sky-500/20 border border-sky-400/30 text-[10px] font-semibold text-sky-300">
+                    In Progress
+                  </span>
+                  <span className="px-2 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-400/30 text-[10px] font-semibold text-emerald-300">
+                    Completed
+                  </span>
+                </div>
+                <span className="text-[10px] font-medium text-amber-100/65">
+                  CE • PO • Invoice PDF
+                </span>
+              </div>
+            </div>
+
             <div className="flex items-center justify-start lg:justify-end flex-wrap gap-2">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-xl bg-[#12100d]/80 backdrop-blur-md border border-white/15 text-xs font-semibold text-white">
                 <FolderKanban size={13} className="text-amber-400" />

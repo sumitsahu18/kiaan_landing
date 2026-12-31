@@ -238,7 +238,7 @@ export const navLinks = [
                     { name: 'Gym Management Software', href: '/top-selling/gym-management' },
                     { name: 'Employee Monitoring Software', href: '/top-selling/employee-monitoring' },
                     { name: 'Warehouse Management Software', href: '/top-selling/logistics-wms' },
-                    { name: 'Medical Billing & Clinical Platform', href: '/top-selling/zealthos-allied-health' },
+                    { name: 'Hospital and Clinical Management', href: '/top-selling/zealthos-allied-health' },
                     { name: 'Loan and Finance Software', href: '/top-selling/loan-and-finance' },
                     { name: 'Human Resources Management', href: '/top-selling/human-resource-management' },
                     { name: 'Business CRM Software', href: '/top-selling/business-crm' },

@@ -17,9 +17,8 @@ import {
   FileText,
   Receipt,
   Users,
-  ExternalLink,
 } from "lucide-react";
-import { CORE_FEATURES, DEMO_CARDS } from "./platformData";
+import { CORE_FEATURES } from "./platformData";
 import { getWhatsAppUrl } from "./company";
 
 const WHAT_YOU_GET = [
@@ -70,113 +69,6 @@ export default function OfferSection() {
               </div>
             </div>
           </div>
-        </div>
-
-        {/* 1B. 4 Compact Project Management Cards (Dummy images + plain Live Demo buttons) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {DEMO_CARDS.map((card) => (
-            <div key={card.title} className="pm-card group relative flex flex-col overflow-hidden">
-              <div
-                className="relative w-full h-32 overflow-hidden border-b bg-[#12100d]"
-                style={{ borderColor: "var(--pm-border-subtle)" }}
-              >
-                <img
-                  src={card.img}
-                  alt={card.alt}
-                  loading="lazy"
-                  className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
-                />
-              </div>
-              <div className="flex flex-col flex-1 p-3.5 sm:p-4">
-                <div className="flex items-center justify-between gap-2 mb-2.5">
-                  <span
-                    className="inline-flex items-center gap-1.5 text-[9px] sm:text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md border truncate"
-                    style={{
-                      backgroundColor: "var(--pm-accent-soft)",
-                      borderColor: "var(--pm-accent-border)",
-                      color: "var(--pm-accent)",
-                    }}
-                  >
-                    {card.badge}
-                  </span>
-                </div>
-
-                <div className="flex items-start gap-2.5 mb-2">
-                  <div className="pm-icon-box !w-7 !h-7 !rounded-lg shrink-0 mt-0.5">
-                    <FolderKanban size={14} />
-                  </div>
-                  <h3
-                    className="font-sans font-bold text-[13.5px] sm:text-[14px] leading-snug tracking-tight line-clamp-2"
-                    style={{ color: "var(--pm-text-primary)" }}
-                  >
-                    {card.title}
-                  </h3>
-                </div>
-
-                <p
-                  className="text-[11.5px] leading-snug line-clamp-2 mb-2.5"
-                  style={{ color: "var(--pm-text-secondary)" }}
-                >
-                  {card.desc}
-                </p>
-
-                <div className="flex flex-col gap-1 mb-3">
-                  {card.bullets.map((b) => (
-                    <div
-                      key={b}
-                      className="flex items-center gap-1.5 text-[10.5px] font-medium"
-                      style={{ color: "var(--pm-text-secondary)" }}
-                    >
-                      <span
-                        className="w-1.5 h-1.5 rounded-full shrink-0"
-                        style={{ backgroundColor: "var(--pm-accent)" }}
-                      />
-                      <span className="truncate">{b}</span>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="mt-auto" />
-
-                <button
-                  type="button"
-                  className="pm-btn-primary w-full !py-2 !px-3 text-[10.5px] uppercase tracking-wider"
-                >
-                  <ExternalLink size={12} />
-                  VIEW LIVE DEMO
-                </button>
-
-                <div
-                  className="flex items-center justify-center gap-2.5 sm:gap-3 mt-2.5 pt-2.5 border-t"
-                  style={{ borderColor: "var(--pm-border-subtle)" }}
-                >
-                  <a
-                    href="#workflow"
-                    className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider hover:opacity-80 transition-opacity"
-                    style={{ color: "var(--pm-accent)" }}
-                  >
-                    <FileText size={11} />
-                    Overview
-                    <ArrowRight size={10} />
-                  </a>
-
-                  <div
-                    className="w-px h-3"
-                    style={{ backgroundColor: "var(--pm-border-strong)" }}
-                  />
-
-                  <a
-                    href="#enquiry"
-                    className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider hover:opacity-80 transition-opacity"
-                    style={{ color: "var(--pm-text-muted)" }}
-                  >
-                    Enquire Now
-                    <ArrowRight size={10} />
-                  </a>
-                </div>
-              </div>
-            </div>
-          ))}
         </div>
 
         {/* 2. Verified Core Capabilities */}

@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { useRef, useState } from "react";
 import { motion } from "framer-motion";
+import { LiveDemoLeadModal } from "@/components/shared/LiveDemoLeadModal";
 import {
   ArrowRight,
   Sparkles,
@@ -52,6 +53,7 @@ const LIVE_AGENTS = [
   },
 ];
 
+<<<<<<< HEAD
 const FEATURED_MONITORING_CARDS = [
   {
     title: "Live Presence & Activity",
@@ -131,6 +133,8 @@ const FEATURED_MONITORING_CARDS = [
   },
 ];
 
+=======
+>>>>>>> 55e495e126a35a01516cc1a48f7a672ce2308c68
 interface HeroSectionProps {
   theme?: "light" | "dark";
   mounted?: boolean;
@@ -143,6 +147,10 @@ export function HeroSection({
   onToggleTheme,
 }: HeroSectionProps) {
   const cardsScrollRef = useRef<HTMLDivElement>(null);
+  const [demoModal, setDemoModal] = useState<{
+    url: string;
+    name: string;
+  } | null>(null);
 
   const scrollCards = (direction: "left" | "right") => {
     const el = cardsScrollRef.current;
@@ -244,15 +252,24 @@ export function HeroSection({
               </ul>
 
               <div className="mt-2.5 flex flex-wrap items-center gap-2">
-                <a
-                  href={LIVE_DEMO_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#293729] px-4 py-1.5 text-[12.5px] font-bold text-[#F2F0E5] shadow transition hover:bg-[#354332]"
+                <button
+                  type="button"
+                  onClick={() =>
+                    setDemoModal({
+                      url: LIVE_DEMO_URL,
+                      name: "Employee Monitoring Software",
+                    })
+                  }
+                  className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#293729] px-4 py-1.5 text-[12.5px] font-bold text-[#F2F0E5] shadow transition hover:bg-[#354332] cursor-pointer"
                 >
                   <Play className="h-3 w-3 fill-current text-[#D4C39B]" />
+<<<<<<< HEAD
                   <span>Free Live Demo</span>
                 </a>
+=======
+                  <span>Live Demo</span>
+                </button>
+>>>>>>> 55e495e126a35a01516cc1a48f7a672ce2308c68
 
                 <a
                   href="#contact"
@@ -378,6 +395,7 @@ export function HeroSection({
             </div>
           </div>
         </div>
+<<<<<<< HEAD
 
         {/* FEATURED MONITORING SOFTWARE CARDS — HORIZONTAL SIDE-SCROLL CAROUSEL */}
         <div className="relative mt-5 w-full">
@@ -499,7 +517,16 @@ export function HeroSection({
             ))}
           </div>
         </div>
+=======
+>>>>>>> 55e495e126a35a01516cc1a48f7a672ce2308c68
       </div>
+
+      <LiveDemoLeadModal
+        open={Boolean(demoModal)}
+        demoUrl={demoModal?.url ?? null}
+        softwareName={demoModal?.name ?? "Employee Monitoring Software"}
+        onClose={() => setDemoModal(null)}
+      />
     </section>
   );
 }

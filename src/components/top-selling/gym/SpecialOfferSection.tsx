@@ -10,6 +10,7 @@ import {
   MessageCircle,
   Clock,
   Sparkles,
+<<<<<<< HEAD
   Dumbbell,
   ExternalLink,
   FileText,
@@ -17,6 +18,8 @@ import {
   Repeat,
   BarChart2,
   Building2,
+=======
+>>>>>>> 55e495e126a35a01516cc1a48f7a672ce2308c68
   type LucideIcon,
 } from "lucide-react";
 import { siteConfig, getWhatsAppUrl } from "./siteConfig";
@@ -169,6 +172,7 @@ export default function SpecialOfferSection() {
       </div>
 
       <div className="g-section-container relative z-10 space-y-6">
+<<<<<<< HEAD
         {/* PROJECT DEMO CARD: Gym & Fitness Management Software */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div className="g-deliverable-card group relative flex flex-col rounded-2xl overflow-hidden">
@@ -406,6 +410,8 @@ export default function SpecialOfferSection() {
           })}
         </div>
 
+=======
+>>>>>>> 55e495e126a35a01516cc1a48f7a672ce2308c68
         {/* 2. Compact "What You Will Get?" 6-Tile Strip */}
         <div className="space-y-4">
           <div className="flex items-center justify-center gap-3">

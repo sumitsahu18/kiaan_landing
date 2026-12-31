@@ -1,7 +1,8 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { motion } from "framer-motion";
+import { LiveDemoLeadModal } from "@/components/shared/LiveDemoLeadModal";
 import {
   Activity,
   ArrowRight,
@@ -86,6 +87,7 @@ const FEATURED_SOFTWARE_CARDS = [
     demoHref: "https://kiaansoftwaredemo.shop/clinicmanagement/login",
   },
   {
+<<<<<<< HEAD
     title: "Kiaan Dental HealthGrid",
     category: "Multi-Clinic SaaS OS",
     meta: "9 Role Profiles",
@@ -145,6 +147,8 @@ const FEATURED_SOFTWARE_CARDS = [
     demoHref: "https://kiaansoftwaredemo.shop/healthcarebmount/login",
   },
   {
+=======
+>>>>>>> 55e495e126a35a01516cc1a48f7a672ce2308c68
     title: "Spine & Brain Institute CRM",
     category: "Medical Growth & CRM",
     meta: "10+ Modules",
@@ -177,6 +181,14 @@ export function Hero({
   onToggleTheme,
 }: HeroProps) {
   const cardsScrollRef = useRef<HTMLDivElement>(null);
+  const [demoModal, setDemoModal] = useState<{
+    url: string;
+    name: string;
+  } | null>(null);
+
+  const openDemoModal = (url: string, name: string) => {
+    setDemoModal({ url, name });
+  };
 
   const scrollCards = (direction: "left" | "right") => {
     const el = cardsScrollRef.current;
@@ -288,15 +300,21 @@ export function Hero({
               </ul>
 
               <div className="mt-2.5 flex flex-wrap items-center gap-2">
-                <a
-                  href={BRAND.liveDemoHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="gold-button inline-flex items-center justify-center gap-1.5 rounded-lg px-4 py-1.5 text-[12.5px] font-extrabold"
+                <button
+                  type="button"
+                  onClick={() =>
+                    openDemoModal(BRAND.liveDemoHref, BRAND.productName)
+                  }
+                  className="gold-button inline-flex items-center justify-center gap-1.5 rounded-lg px-4 py-1.5 text-[12.5px] font-extrabold cursor-pointer"
                 >
                   <Play className="h-3 w-3 fill-current" />
+<<<<<<< HEAD
                   <span>Free Live Demo</span>
                 </a>
+=======
+                  <span>Live Demo</span>
+                </button>
+>>>>>>> 55e495e126a35a01516cc1a48f7a672ce2308c68
 
                 <a
                   href={BRAND.whatsappHref}
@@ -615,15 +633,19 @@ export function Hero({
                 className="mt-2.5 flex items-center gap-2 border-t pt-2.5"
                 style={{ borderColor: "var(--border)" }}
               >
-                <a
-                  href={card.demoHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="gold-button inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-[12px] font-extrabold"
+                <button
+                  type="button"
+                  onClick={() => openDemoModal(card.demoHref, card.title)}
+                  className="gold-button inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-[12px] font-extrabold cursor-pointer"
                 >
                   <Play className="h-3 w-3 fill-current" />
+<<<<<<< HEAD
                   <span>Free Live Demo</span>
                 </a>
+=======
+                  <span>Live Demo</span>
+                </button>
+>>>>>>> 55e495e126a35a01516cc1a48f7a672ce2308c68
                 <a
                   href="#contact"
                   className="inline-flex items-center justify-center gap-1 rounded-lg border px-2.5 py-1.5 text-[11.5px] font-bold transition-colors hover:border-purple-400"
@@ -721,6 +743,13 @@ export function Hero({
           </div>
         </div>
       </div>
+
+      <LiveDemoLeadModal
+        open={Boolean(demoModal)}
+        demoUrl={demoModal?.url ?? null}
+        softwareName={demoModal?.name ?? BRAND.productName}
+        onClose={() => setDemoModal(null)}
+      />
     </section>
   );
 }

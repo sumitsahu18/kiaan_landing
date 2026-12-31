@@ -1,6 +1,5 @@
 "use client";
 
-import { useRef } from "react";
 import {
   Code2,
   Rocket,
@@ -13,6 +12,7 @@ import {
   ArrowRight,
   MessageCircle,
   Clock,
+<<<<<<< HEAD
   ExternalLink,
   Layers,
   PenTool,
@@ -24,6 +24,8 @@ import {
   Users,
   ChevronLeft,
   ChevronRight,
+=======
+>>>>>>> 55e495e126a35a01516cc1a48f7a672ce2308c68
 } from "lucide-react";
 import { COMPANY, getWhatsAppUrl } from "./company";
 
@@ -136,6 +138,7 @@ const BUILT_FOR_AUDIENCES = [
 ];
 
 export default function OfferSection() {
+<<<<<<< HEAD
   const sliderRef = useRef<HTMLDivElement>(null);
 
   const scrollSlider = (direction: "left" | "right") => {
@@ -150,6 +153,8 @@ export default function OfferSection() {
     });
   };
 
+=======
+>>>>>>> 55e495e126a35a01516cc1a48f7a672ce2308c68
   return (
     <section
       id="special-offer"
@@ -219,6 +224,7 @@ export default function OfferSection() {
           </div>
         </div>
 
+<<<<<<< HEAD
         {/* 2. CONSTRUCTION MANAGEMENT CORE MODULES CAROUSEL */}
         <div>
           <div className="text-center max-w-3xl mx-auto mb-6">
@@ -408,6 +414,9 @@ export default function OfferSection() {
         </div>
 
         {/* 4. COMPACT "WHAT YOU WILL GET?" 6-TILE STRIP */}
+=======
+        {/* 2. COMPACT "WHAT YOU WILL GET?" 6-TILE STRIP */}
+>>>>>>> 55e495e126a35a01516cc1a48f7a672ce2308c68
         <div>
           <div className="flex items-center justify-center gap-3 mb-6">
             <span

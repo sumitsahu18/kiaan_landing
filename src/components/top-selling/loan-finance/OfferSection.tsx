@@ -18,8 +18,6 @@ import {
   BarChart3,
   RefreshCw,
   Database,
-  Landmark,
-  ExternalLink,
 } from "lucide-react";
 import { CORE_FEATURES } from "./platformData";
 import { getWhatsAppUrl } from "./company";
@@ -34,49 +32,6 @@ const WHAT_YOU_GET = [
 ];
 
 const FEATURE_ICONS = [Layers, FileText, ShieldCheck, RefreshCw, BarChart3, Database];
-
-const DEMO_CARDS = [
-  {
-    badge: "Loan & Credit SaaS",
-    title: "Loan & Credit Management Software",
-    desc: "Digital personal loan origination and credit line platform with instant credit limit assessment, e-KYC, EMI schedules, and automated disbursals.",
-    bullets: ["Instant Credit Limits & e-KYC", "Flexible EMI & Automated Disbursals"],
-    demoUrl: "https://loan-credit-management.kiaansoftwaredemo.shop",
-    docUrl: "/documents/demo-docs/intelligent-loan-management.docx",
-    img: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=900&auto=format&fit=crop",
-    alt: "Loan and Credit Management Software analytics dashboard preview",
-  },
-  {
-    badge: "Fintech & Banking",
-    title: "AI-Powered Banking Management Software",
-    desc: "Digital banking and fintech operating platform featuring fraud detection, multi-currency treasury reconciliation, smart KYC, and ledger intelligence.",
-    bullets: ["Fraud Detection & Smart KYC", "Multi-Currency Reconciliation"],
-    demoUrl: "https://ai-banking.kiaansoftwaredemo.shop",
-    docUrl: "/documents/demo-docs/loan-credit-management.docx",
-    img: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=900&auto=format&fit=crop",
-    alt: "AI-Powered Banking Management Software dashboard preview",
-  },
-  {
-    badge: "NBFC & Microfinance",
-    title: "Loan Management Software",
-    desc: "End-to-end loan origination, underwriting, disbursement, and collection management platform for NBFCs, microfinance, and lending institutions.",
-    bullets: ["Loan Origination & Underwriting", "EMI Scheduler & Collection Tracking"],
-    demoUrl: "http://loanfistdemo.kiaansoftware.com",
-    docUrl: "/documents/demo-docs/intelligent-loan-management.docx",
-    img: "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?q=80&w=900&auto=format&fit=crop",
-    alt: "Loan Management Software workflow and EMI tracking preview",
-  },
-  {
-    badge: "Finance & Accounting",
-    title: "Accounting Management Software",
-    desc: "GST-compliant double-entry accounting software with automated invoicing, bank reconciliation, and multi-branch financial reporting.",
-    bullets: ["GST Invoicing & Double-Entry Ledger", "Bank Reconciliation & Reports"],
-    demoUrl: "https://accounting-new.kiaansoftwaredemo.shop",
-    docUrl: "/documents/demo-docs/accounting-management-software.docx",
-    img: "https://images.unsplash.com/photo-1543286386-713bdd548da4?q=80&w=900&auto=format&fit=crop",
-    alt: "Accounting Management Software financial reporting preview",
-  },
-];
 
 export default function OfferSection() {
   return (
@@ -117,6 +72,7 @@ export default function OfferSection() {
           </div>
         </div>
 
+<<<<<<< HEAD
         {/* 1B. 4 Compact Loan & Finance Software Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {DEMO_CARDS.map((card) => (
@@ -228,6 +184,8 @@ export default function OfferSection() {
           ))}
         </div>
 
+=======
+>>>>>>> 55e495e126a35a01516cc1a48f7a672ce2308c68
         {/* 2. Verified Core Platform Features */}
         <div>
           <div className="flex items-center justify-center gap-3 mb-5">
