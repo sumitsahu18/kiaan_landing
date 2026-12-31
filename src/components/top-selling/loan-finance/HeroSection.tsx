@@ -63,12 +63,15 @@ export default function HeroSection() {
             </p>
 
             <div className="flex flex-wrap items-center gap-2.5">
-              <button
-                type="button"
+              <a
+                href="https://kiaansoftwaredemo.shop/loanmanagment"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-software-name="Loan and Finance Software"
                 className="lf-btn-primary !px-5 !py-2 text-[13px]"
               >
                 Live Demo <ArrowRight size={14} />
-              </button>
+              </a>
               <a href="#special-offer" className="lf-btn-outline !px-5 !py-2 text-[13px]">
                 View Special Offer
               </a>

@@ -63,9 +63,15 @@ export default function HeroSection() {
             </p>
 
             <div className="flex flex-wrap items-center gap-2.5">
-              <button type="button" className="pm-btn-primary !px-5 !py-2 text-[13px]">
+              <a
+                href="https://kiaansoftwaredemo.shop/projectmanagment/login"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-software-name="Project Management Software"
+                className="pm-btn-primary !px-5 !py-2 text-[13px]"
+              >
                 Live Demo <ArrowRight size={14} />
-              </button>
+              </a>
               <a href="#special-offer" className="pm-btn-outline !px-5 !py-2 text-[13px]">
                 View Special Offer
               </a>

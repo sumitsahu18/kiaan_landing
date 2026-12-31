@@ -73,38 +73,21 @@ const FEATURED_DOORLOOP_CARDS = [
     demoHref: "https://society-maintenance-service.kiaansoftwaredemo.shop/login",
   },
   {
-    title: "Property Management Platform",
-    category: "Property Management",
-    meta: "Multi-Company",
+    title: "Real Estate & Property SaaS",
+    category: "Property & Leasing OS",
+    meta: "Multi-Role Portals",
     statusLabel: "Live Demo",
-    badgeLabel: "Cloud Platform",
-    image: "/images/top-selling/property-platform-dashboard.jpg",
+    badgeLabel: "Real Estate Suite",
+    image: DOORLOOP_IMAGES.heroProperty,
     description:
-      "Cloud-based residential, commercial, and rental property management software with overview, vacancy, and revenue dashboards.",
+      "Complete real estate & property management platform for listings, tenant leasing, rent collection & accounting.",
     tags: [
-      "Overview & Vacancy",
-      "Revenue Dashboards",
-      "Buildings & Tenants",
-      "Owners & Rent Collection",
-    ],
-    demoHref: "https://propety5.kiaansoftwaredemo.shop/",
-  },
-  {
-    title: "Rental & Tenant Management Software",
-    category: "Leasing & Accounting",
-    meta: "Portfolio Analytics",
-    statusLabel: "Live Demo",
-    badgeLabel: "Rental Suite",
-    image: "/images/top-selling/rental-tenant-dashboard.png",
-    description:
-      "Multi-property rental and tenant management software covering leasing, rent & payments, accounting, owners, and maintenance.",
-    tags: [
-      "Properties & Leasing",
-      "Tenants & Owners",
+      "Property Listings",
+      "Tenant & Leasing",
       "Rent & Accounting",
-      "Maintenance & Reports",
+      "Owner Portals",
     ],
-    demoHref: "https://kiaansoftwaredemo.shop/doorloop/login",
+    demoHref: "https://real-estate-property.kiaansoftwaredemo.shop/login",
   },
 ];
 
