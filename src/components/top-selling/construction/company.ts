@@ -1,10 +1,10 @@
 export const COMPANY = {
   name: "Kiaan Technology",
   shortName: "KT",
-  productName: "Construction Management Platform",
-  tagline: "Unified Field-to-Office Construction Operations Software",
+  productName: "Construction Management Software",
+  tagline: "All-in-One Cloud-Based Construction Operations Platform",
   description:
-    "Multi-tenant construction management software engineered to connect company owners, project managers, foremen, and field crews across projects, blueprints, GPS timesheets, daily logs, and real-time communication.",
+    "Cloud-based construction management software and platform built for contractors, builders, small construction companies, and site engineers. Track multiple projects, Gantt schedules, architectural blueprints, GPS attendance and timesheets, daily logs, purchase orders, and PDF/Excel reports from one dashboard.",
   logoPath: "/images/top-selling/construction/logo.jpg",
   contactBackdropPath: "/images/top-selling/construction/contact-backdrop.jpg",
   email: "info@kiaantechnology.com",

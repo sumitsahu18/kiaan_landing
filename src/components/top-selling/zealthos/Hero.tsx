@@ -73,6 +73,8 @@ const FEATURED_SOFTWARE_CARDS = [
     statusLabel: "HIPAA Ready",
     badgeLabel: "Super Admin Suite",
     image: "/images/top-selling/zealthos/images/kt-health-wellness-preview.jpg",
+    imageAlt:
+      "Medical billing software dashboard with CMS-1500 insurance claims, A/R aging, AI doctor notes, and patient cases",
     description:
       "Clinic dashboard with AI Note Assistant, CMS-1500 claims, A/R aging & legal packets.",
     tags: [
@@ -91,6 +93,8 @@ const FEATURED_SOFTWARE_CARDS = [
     badgeLabel: "Global HQ Panel",
     image:
       "/images/top-selling/zealthos/images/kiaan-dental-healthgrid-preview.png",
+    imageAlt:
+      "Multi-clinic management software with AI diagnostics, billing revenue, lab tracking, and subscriptions",
     description:
       "Multi-clinic dental & healthcare network with AI diagnostics, subscriptions, billing & lab tracking.",
     tags: [
@@ -109,6 +113,8 @@ const FEATURED_SOFTWARE_CARDS = [
     badgeLabel: "3D Teeth Charting",
     image:
       "/images/top-selling/zealthos/images/ki-dental-practice-preview.png",
+    imageAlt:
+      "Clinical practice software with 3D teeth charting, AI voice notes, X-ray imaging, and NHS claims",
     description:
       "3D teeth & periodontal charting, AI voice notes, X-ray imaging, NHS claims & aesthetic clinic workflows.",
     tags: [
@@ -126,6 +132,8 @@ const FEATURED_SOFTWARE_CARDS = [
     statusLabel: "CQC / Audit Ready",
     badgeLabel: "Complex Care Suite",
     image: "/images/top-selling/zealthos/images/karetrust-care-preview.png",
+    imageAlt:
+      "Clinical care management platform with eMAR medication tracking, care plans, HR, and family portal",
     description:
       "Complex care operations, eMAR medication, care plans, risk assessments, HR & family hub portal.",
     tags: [
@@ -143,6 +151,8 @@ const FEATURED_SOFTWARE_CARDS = [
     statusLabel: "HIPAA CRM Live",
     badgeLabel: "Executive Analytics",
     image: "/images/top-selling/zealthos/images/msbi-crm-preview.png",
+    imageAlt:
+      "Healthcare CRM software tracking inbound patient leads, campaign ROI, reputation, and vendor management",
     description:
       "Healthcare marketing CRM with inbound leads, campaign ROI, CallRail tracking, reputation & vendor management.",
     tags: [
@@ -241,19 +251,27 @@ export function Hero({
                 className="text-[clamp(1.35rem,2.35vw,1.95rem)] font-extrabold leading-[1.08] tracking-[-0.025em]"
                 style={{ color: "var(--text-main)" }}
               >
-                Complete Healthcare Practice Software{" "}
+                Medical Billing &amp;{" "}
                 <span className="gold-text-gradient block sm:inline">
-                  with AI Clinical Scribe
+                  Clinical Platform
                 </span>
               </h1>
+
+              <p
+                className="mt-1 text-[11.5px] font-bold uppercase tracking-[0.12em]"
+                style={{ color: "var(--gold)" }}
+              >
+                Complete Healthcare Practice Software with AI Clinical Scribe
+              </p>
 
               <p
                 className="mt-1.5 max-w-2xl text-[12.5px] leading-[1.45] sm:text-[13.5px]"
                 style={{ color: "var(--text-muted)" }}
               >
-                Appointments, AI-assisted SOAP notes, NDIS &amp; Medicare EPC
-                billing workflows, specialty templates, and legacy data migration
-                — unified in one calm workspace.
+                Cloud-based clinic management &amp; medical practice software
+                unifying appointments, AI-assisted SOAP notes, NDIS &amp;
+                Medicare EPC claims, telehealth, encrypted records, and CSV
+                migration.
               </p>
 
               <ul className="mt-2 grid grid-cols-1 gap-x-3 gap-y-0.5 sm:grid-cols-2 xl:grid-cols-3">
@@ -277,7 +295,7 @@ export function Hero({
                   className="gold-button inline-flex items-center justify-center gap-1.5 rounded-lg px-4 py-1.5 text-[12.5px] font-extrabold"
                 >
                   <Play className="h-3 w-3 fill-current" />
-                  <span>Live Demo</span>
+                  <span>Free Live Demo</span>
                 </a>
 
                 <a
@@ -453,7 +471,7 @@ export function Hero({
 
             <div className="flex flex-1 flex-col items-center justify-center gap-1 lg:flex-row lg:gap-5">
               <p className="text-[13px] font-semibold text-slate-200 sm:text-[14px]">
-                Complete Healthcare Software Package at Just
+                Affordable Medical Billing &amp; Clinical Software Pricing
               </p>
               <div className="z-banner-gold text-[clamp(1.4rem,3.4vw,2rem)] font-extrabold leading-none tracking-tight">
                 ₹15,000 – ₹25,000
@@ -534,7 +552,7 @@ export function Hero({
                   <div className="relative overflow-hidden">
                     <img
                       src={card.image}
-                      alt={card.title}
+                      alt={card.imageAlt}
                       className="h-28 w-full object-cover object-top transition-transform duration-500 group-hover:scale-105 sm:h-32"
                     />
                     <div className="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-[#120b2e]/85 to-transparent" />
@@ -604,7 +622,7 @@ export function Hero({
                   className="gold-button inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-[12px] font-extrabold"
                 >
                   <Play className="h-3 w-3 fill-current" />
-                  <span>Live Demo</span>
+                  <span>Free Live Demo</span>
                 </a>
                 <a
                   href="#contact"

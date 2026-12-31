@@ -38,7 +38,7 @@ export function HowItWorksSection() {
             Simple Workflow
           </span>
           <h2 className="mt-3 text-2xl font-bold tracking-tight text-[#292D27] sm:text-3xl">
-            How It Works — From Setup to Live Insights
+            How Employee Activity &amp; Productivity Monitoring Works
           </h2>
         </FadeInUp>
 
@@ -186,7 +186,7 @@ export function FaqSection() {
             Questions &amp; Answers
           </span>
           <h2 className="mt-3 text-2xl font-bold tracking-tight text-[#292D27] sm:text-3xl">
-            Frequently Asked Questions
+            Employee Monitoring Software FAQs
           </h2>
         </FadeInUp>
 

@@ -2,44 +2,7 @@
 
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
-import { siteConfig } from "./siteConfig";
-
-interface FaqItem {
-  question: string;
-  answer: string;
-}
-
-const faqs: FaqItem[] = [
-  {
-    question: "What payment methods can our gym record and accept?",
-    answer:
-      "You can record and settle member invoices using Cash, custom UPI / QR Code (configured with your gym’s own QR image and UPI ID in settings), and Card payments, complete with settlement reference tracking.",
-  },
-  {
-    question: "How does the automated dunning and reminder system work?",
-    answer:
-      "The platform includes a built-in Reminders & Dunning Engine. You can create reusable Email and SMS notification templates for upcoming or overdue dues, send individual or batch reminders, and run dunning evaluations on failed payments.",
-  },
-  {
-    question: "Can we pause or resume a member’s recurring billing schedule?",
-    answer:
-      "Yes. Inside the Memberships & Recurring Billing module, admins can view all active schedules and pause, resume, or cancel a recurring billing schedule, as well as trigger due-billing batch processing.",
-  },
-  {
-    question: "Does the software support Indian Rupees (INR) and other currencies?",
-    answer:
-      "Yes. Facility settings support multiple currencies out of the box, including INR (₹), USD ($), EUR (€), GBP (£), CAD ($), and AUD ($).",
-  },
-  {
-    question: "Can we export our member lists and financial reports?",
-    answer:
-      "Yes. You can export your filtered member roster and payment logs to CSV, and export revenue, membership, and payment performance reports to CSV or PDF/Print.",
-  },
-  {
-    question: "Can we use this for multiple gym branches or as a multi-tenant SaaS?",
-    answer: `Yes. ${siteConfig.productName} includes both a Gym Owner/Admin workspace and a Super Admin Control Plane to manage multiple gym tenants, SaaS subscription plans, and platform-wide reporting.`,
-  },
-];
+import { faqItems } from "./siteConfig";
 
 export default function FaqSection() {
   const [openIndex, setOpenIndex] = useState(0);
@@ -62,12 +25,12 @@ export default function FaqSection() {
             className="g-font-display text-2xl sm:text-3xl font-bold tracking-tight"
             style={{ color: "var(--g-text-primary)" }}
           >
-            Common Questions About {siteConfig.productName}
+            Gym Management Software FAQs
           </h2>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-3.5 items-start">
-          {faqs.map((item, idx) => {
+          {faqItems.map((item, idx) => {
             const isOpen = openIndex === idx;
             return (
               <div

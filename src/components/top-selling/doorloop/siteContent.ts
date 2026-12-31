@@ -13,10 +13,10 @@ export interface CompanyInfo {
 
 export const COMPANY: CompanyInfo = {
   name: "Kiaan Technology",
-  productName: "Kiaan Property Management Platform",
-  shortTagline: "All-in-One Property Management Software",
+  productName: "Kiaan Property Management Software",
+  shortTagline: "All-in-One Cloud-Based Property Management Software",
   description:
-    "A complete SaaS property management platform engineered to unify leasing, rent collection, full-ledger accounting, maintenance workflows, document e-signatures, and self-service portals for owners, tenants, and staff.",
+    "Cloud-based property management software for landlords, rental businesses, and real estate teams—unifying leasing, property CRM, tenant screening, online rent collection, full property accounting, maintenance work orders, document e-signatures, and 5 portals for owners, tenants, and staff.",
   email: "info@kiaantechnology.com",
   phoneDisplay: "+91 97521 00980",
   phoneRaw: "919752100980",
@@ -84,93 +84,93 @@ export const FEATURE_MODULES: FeatureModule[] = [
   {
     id: "properties",
     icon: "Building2",
-    title: "Properties & Units Management",
+    title: "Multi-Property & Unit Management",
     summary:
-      "Organize residential and commercial portfolios across buildings and individual units with bulk import tools and draft property support.",
+      "Manage residential, commercial, apartment, and building portfolios across units with bulk import tools and real-time vacancy tracking.",
     highlights: [
       "Property, building, and unit directories",
       "Bulk CSV/Excel property & unit import",
-      "Vacancy tracking and unit status overview",
+      "Vacancy tracking and multi-property overview",
     ],
   },
   {
     id: "leasing",
     icon: "FileSignature",
-    title: "CRM, Leasing & Inspections",
+    title: "Property CRM, Leasing & Screening",
     summary:
-      "Convert prospects into long-term tenants with lead tracking, rental applications, screening wizards, and standardized inspection checklists.",
+      "Convert rental enquiries into tenants with a property CRM lead pipeline, rental applications, tenant screening wizard, and inspection checklists.",
     highlights: [
-      "CRM lead pipeline & rental applications",
-      "Applicant screening wizard & reports",
-      "Leases, renewals, move-in/out & damage reviews",
+      "Property CRM lead pipeline & rental applications",
+      "Tenant screening wizard & applicant reports",
+      "Rental agreements, renewals & move-in/out inspections",
     ],
   },
   {
     id: "rent",
     icon: "Wallet",
-    title: "Rent Collection & Payments",
+    title: "Online Rent Collection & Payments",
     summary:
-      "Streamline recurring rent charges, invoices, payment plans, security deposits, and online rent collection with clear tenant balance tracking.",
+      "Automate recurring rent charges, property billing, invoices, payment plans, security deposits, and rental payment tracking with balance validation.",
     highlights: [
       "Automated rent charges, invoices & rent ledger",
-      "Online payments with zero-balance validation",
-      "Security deposits, payment plans & refunds",
+      "Online rent collection with zero-balance validation",
+      "Security deposits, payment plans & tenant refunds",
     ],
   },
   {
     id: "accounting",
     icon: "Landmark",
-    title: "Full Property Accounting",
+    title: "Property Accounting & Reporting",
     summary:
-      "Run complete double-entry property accounting with general ledger, bank reconciliation, budgeting, vendor bills, and owner financial statements.",
+      "Run full double-entry rental and landlord accounting with general ledger, bank reconciliation, expense/income tracking, budgets, and owner statements.",
     highlights: [
       "Chart of accounts, general ledger & journal entries",
-      "Bank reconciliation, recurring entries & budgets",
+      "Bank reconciliation, property budgets & recurring entries",
       "Vendor bills, tax tracking, year-end & owner statements",
     ],
   },
   {
     id: "maintenance",
     icon: "Wrench",
-    title: "Maintenance, Assets & Vendors",
+    title: "Property Maintenance & Work Orders",
     summary:
-      "Coordinate maintenance requests, work orders, preventive maintenance schedules, property inspections, and vendor invoices from one hub.",
+      "Manage property repairs, work orders, preventive maintenance schedules, inspections, assets, and vendor invoices from one operations hub.",
     highlights: [
-      "Work orders, preventive maintenance & calendar",
-      "Asset tracking, inventory & violations log",
+      "Work orders, preventive maintenance & schedules",
+      "Property asset tracking, inventory & violations log",
       "Vendor directory, assignments & vendor invoices",
     ],
   },
   {
     id: "documents",
     icon: "FolderLock",
-    title: "Document Hub & E-Signatures",
+    title: "Property Document & E-Signatures",
     summary:
-      "Store, request, share, and electronically sign leases and compliance documents with version history, folder organization, and audit trails.",
+      "Store, request, share, and electronically sign rental agreements, property contracts, and compliance documents with full version history.",
     highlights: [
       "Document folders, templates & version control",
-      "Built-in electronic document signing viewer",
-      "Granular permissions, document requests & audit log",
+      "Built-in electronic contract signing viewer",
+      "Granular permissions, requests & audit trail",
     ],
   },
   {
     id: "communication",
     icon: "MessageSquare",
-    title: "Unified Communication Hub",
+    title: "Tenant & Owner Communication Hub",
     summary:
-      "Keep every conversation organized across a shared inbox, real-time chat hub, email, SMS, announcements, and scheduled communications.",
+      "Keep tenant and owner conversations organized across a shared inbox, real-time chat, email, SMS, scheduled messages, and announcements.",
     highlights: [
       "Real-time unified chat hub & shared inbox",
-      "Email, SMS, templates & scheduled messages",
-      "Property-wide announcements & campaigns",
+      "Email, SMS, templates & scheduled reminders",
+      "Property-wide announcements & updates",
     ],
   },
   {
     id: "reports",
     icon: "BarChart3",
-    title: "Reporting & Export Center",
+    title: "Property Financial Reporting",
     summary:
-      "Generate audit-ready operational and financial reports with PDF and Excel export capabilities isolated by company access controls.",
+      "Export audit-ready operational and property financial reports in PDF and Excel with strict company-level access controls.",
     highlights: [
       "Rent Roll, Occupancy & Delinquency reports",
       "Profit & Loss, Maintenance Log & Payment History",
@@ -273,35 +273,50 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: "Who is this property management software built for?",
     answer:
-      "It is designed for property management companies, residential and commercial landlords, real estate portfolio owners, and building operations teams who need a unified platform for leasing, accounting, maintenance, and stakeholder portals.",
+      "It is designed as all-in-one property management software for small landlords, rental businesses, apartment owners, commercial building operators, property managers, and real estate companies managing single or multiple properties.",
   },
   {
     question:
-      "Does the platform include separate portals for Owners, Tenants, and Maintenance Staff?",
+      "Does it include a tenant portal, owner portal, and maintenance staff workspace?",
     answer:
-      "Yes. In addition to the Property Manager and Super Admin dashboards, the software includes dedicated self-service portals for Property Owners, Tenants, and Maintenance Staff—each with role-specific navigation and permissions.",
+      "Yes. Alongside the Property Manager and Super Admin dashboards, the platform includes dedicated self-service portals for Property Owners, Tenants, and Maintenance Staff—each with role-specific permissions and navigation.",
   },
   {
     question:
-      "Is full property accounting included, or do we need external accounting software?",
+      "Is property accounting and landlord accounting built in?",
     answer:
-      "Full property accounting is built directly into the platform. It includes Chart of Accounts, General Ledger, Journal Entries, Bank Reconciliation, Income & Expense tracking, Vendor Bills, Recurring Transactions, Budgets, Taxes, Year-End closing, and Owner Statements.",
+      "Yes. Full double-entry property accounting is built in, including Chart of Accounts, General Ledger, Journal Entries, Bank Reconciliation, Property Income & Expense Tracking, Vendor Bills, Recurring Entries, Budgets, Taxes, Year-End Closing, and Owner Statements.",
   },
   {
-    question: "How does the built-in AI Assistant work?",
+    question: "Does it support property CRM, tenant screening, and rental agreements?",
     answer:
-      "The built-in AI Assistant allows managers to query operational and financial data—such as overdue rent, expiring leases, vacant units, maintenance requests, and rent rolls—using natural language. Admins also have full control over enabling the assistant and managing conversation history retention.",
+      "Yes. Manage rental enquiries and leads in the built-in property CRM, accept online rental applications, run the applicant screening wizard, prepare rental agreements and renewals, conduct move-in/out inspections, and collect electronic signatures.",
   },
   {
-    question: "Can tenants pay rent and upload documents online?",
+    question: "Can tenants pay rent online and submit maintenance requests?",
     answer:
-      "Yes. Through the Tenant Portal, residents can view balances, pay rent online (with built-in zero-balance validation to prevent duplicate payments), submit maintenance tickets, register visitors, track packages, and upload categorized documents such as rental agreements and ID proofs.",
+      "Yes. Through the Tenant Portal, residents can view balances, pay rent online (with zero-balance validation to prevent duplicate payments), submit maintenance work orders, register visitors, track packages, and upload agreements and ID proofs.",
+  },
+  {
+    question: "How does automated billing and scheduled communication work?",
+    answer:
+      "You can automate recurring rent charges and invoices on the rent ledger and send scheduled email, SMS, or in-app messages and announcements to keep tenants and owners informed.",
+  },
+  {
+    question: "How does the built-in AI Assistant help property managers?",
+    answer:
+      "The built-in AI Assistant lets property managers query operational and financial data—such as overdue rent, expiring leases, vacant units, maintenance requests, and rent rolls—using natural language with admin-controlled history retention.",
+  },
+  {
+    question: "What is the pricing for this affordable property management software?",
+    answer:
+      "Our Limited Time Launch Offer is priced between ₹15,000 and ₹25,000 (regular value ₹50,000+), including complete source code ownership, Web, PWA, Android & iOS apps, a branded business website, deployment support, and basic customization.",
   },
   {
     question:
-      "How can we schedule a live demo or discuss customization with Kiaan Technology?",
+      "Is a property management software free demo available?",
     answer:
-      "You can submit the enquiry form below, email us directly at info@kiaantechnology.com, or message/call us on WhatsApp at +91 97521 00980. Our team will walk you through the live software and discuss deployment options.",
+      "Yes. You can try the free live demo online right now, submit the enquiry form below, email info@kiaantechnology.com, or chat on WhatsApp at +91 97521 00980 for a guided walkthrough and customization quote.",
   },
 ];
 

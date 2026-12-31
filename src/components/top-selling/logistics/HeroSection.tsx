@@ -71,6 +71,8 @@ const FEATURED_WAREHOUSE_CARDS = [
     statusLabel: "Live Sync",
     badgeLabel: "Smart Racking",
     image: siteConfig.images.warehouseTeam,
+    imageAlt:
+      "Multi-warehouse management software with bin-level stock control, putaway, picking, and yard staging",
     description:
       "Complete bin-level stock control, putaway, yard staging & warehouse floor team coordination.",
     tags: [
@@ -88,6 +90,8 @@ const FEATURED_WAREHOUSE_CARDS = [
     statusLabel: "Dispatch Active",
     badgeLabel: "Route Planner",
     image: siteConfig.images.warehouseDispatch,
+    imageAlt:
+      "Warehouse dispatch management software with AI load intake, multi-stop routing, and customer tracking",
     description:
       "AI-assisted load intake, multi-stop route dispatch, carrier assignment & live trip tracking.",
     tags: [
@@ -105,6 +109,8 @@ const FEATURED_WAREHOUSE_CARDS = [
     statusLabel: "VIN / Barcode",
     badgeLabel: "Floor Scanner",
     image: siteConfig.images.warehouseScanning,
+    imageAlt:
+      "Warehouse barcode scanning software for real-time inventory sync, aisle movement, and cycle counts",
     description:
       "High-speed barcode & VIN scanning, aisle movement logs, cycle counts & stock alerts.",
     tags: [
@@ -122,6 +128,8 @@ const FEATURED_WAREHOUSE_CARDS = [
     statusLabel: "POD Verified",
     badgeLabel: "Accounts Suite",
     image: siteConfig.images.warehouseBg,
+    imageAlt:
+      "Warehouse financial and driver POD software with freight invoicing, payroll, GST/PAYG, and real-time P&L",
     description:
       "Mobile driver proof-of-delivery, automated freight invoicing, driver payroll & trip P&L.",
     tags: [
@@ -238,19 +246,27 @@ export default function HeroSection({
                 className="l-font-display text-[clamp(1.35rem,2.35vw,1.95rem)] font-extrabold leading-[1.08] tracking-tight"
                 style={{ color: "var(--l-text-primary)" }}
               >
-                One Unified Operating System for{" "}
+                All-in-One{" "}
                 <span className="l-gold-text-gradient">
-                  Warehouse, Dispatch, Yard &amp; Finance
+                  Warehouse Management Software
                 </span>
               </h1>
+
+              <p
+                className="mt-1 text-[11.5px] font-bold uppercase tracking-[0.12em]"
+                style={{ color: "var(--l-text-accent-strong)" }}
+              >
+                Unified Operating System for Warehouse, Dispatch, Yard &amp; Finance
+              </p>
 
               <p
                 className="mt-1.5 max-w-2xl text-[12.5px] leading-[1.45] sm:text-[13.5px]"
                 style={{ color: "var(--l-text-secondary)" }}
               >
-                Connect every step of your warehouse &amp; logistics chain—from
-                load intake and multi-stop dispatch to barcode scanning, mobile
-                driver POD, customer tracking, invoicing, and real-time P&amp;L.
+                Cloud-based warehouse inventory &amp; WMS software connecting
+                multi-warehouse bin control, barcode scanning, pick &amp; pack
+                queues, multi-stop dispatch, mobile driver POD, invoicing, and
+                real-time P&amp;L.
               </p>
 
               <ul className="mt-2 grid grid-cols-1 gap-x-3 gap-y-0.5 sm:grid-cols-2 xl:grid-cols-3">
@@ -277,7 +293,7 @@ export default function HeroSection({
                   className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-gradient-to-r from-[#C89223] to-[#E0AD3A] px-4 py-1.5 text-[12.5px] font-extrabold text-[#07090E] shadow transition hover:brightness-105"
                 >
                   <Play className="h-3 w-3 fill-current" />
-                  <span>Live Demo</span>
+                  <span>Free Live Demo</span>
                 </a>
 
                 <a
@@ -332,7 +348,7 @@ export default function HeroSection({
                     <img
                       key={slide.src}
                       src={slide.src}
-                      alt={slide.title}
+                      alt={`${slide.title} — ${slide.subtitle}`}
                       className={`absolute inset-0 h-full w-full object-cover transition-all duration-500 ${
                         idx === activeIndex
                           ? "opacity-100 scale-100"
@@ -418,7 +434,7 @@ export default function HeroSection({
                 className="text-[13px] font-semibold sm:text-[14px]"
                 style={{ color: "var(--l-text-secondary)" }}
               >
-                Complete Warehouse &amp; Logistics Software at Just
+                Affordable Warehouse Management Software Pricing
               </p>
               <div className="l-gold-text-gradient text-[clamp(1.4rem,3.4vw,2rem)] font-extrabold leading-none tracking-tight">
                 ₹15,000 – ₹25,000
@@ -502,7 +518,7 @@ export default function HeroSection({
                     <div className="relative overflow-hidden">
                       <img
                         src={card.image}
-                        alt={card.title}
+                        alt={card.imageAlt}
                         className="h-28 w-full object-cover object-center transition-transform duration-500 group-hover:scale-105 sm:h-32"
                       />
                       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-[#07090e]/85 to-transparent" />

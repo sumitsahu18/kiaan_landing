@@ -54,7 +54,7 @@ export default function OfferSection() {
                   Special Offer
                 </span>
                 <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.12em] text-teal-100 text-center lg:text-left">
-                  Complete Business CRM Software Package at Just
+                  Affordable Business CRM Software Pricing
                 </p>
               </div>
 

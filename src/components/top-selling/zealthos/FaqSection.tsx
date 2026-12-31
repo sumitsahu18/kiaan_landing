@@ -26,7 +26,7 @@ export function FaqSection() {
             className="mt-3 text-[clamp(1.8rem,3.2vw,2.45rem)] font-extrabold tracking-[-0.02em]"
             style={{ color: "var(--text-main)" }}
           >
-            Frequently asked questions
+            Medical Billing &amp; Clinical Platform FAQs
           </h2>
           <p
             className="mt-3 text-[15px]"

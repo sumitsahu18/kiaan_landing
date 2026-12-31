@@ -91,11 +91,11 @@ export function EnquirySection() {
             Enquiry &amp; Contact
           </span>
           <h2 className="mt-3 text-2xl font-bold tracking-tight text-[#292D27] sm:text-3xl">
-            Connect With Kiaan Technology
+            Request an Employee Monitoring Software Free Demo &amp; Pricing Quote
           </h2>
           <p className="mt-2 text-sm text-[#77776B]">
-            Send your requirements for a quick walkthrough, source-code offer,
-            or deployment consultation.
+            Send your requirements for a live demo, source-code pricing offer,
+            or remote workforce monitoring deployment.
           </p>
         </FadeInUp>
 
@@ -104,7 +104,7 @@ export function EnquirySection() {
             <div className="relative flex flex-col justify-between overflow-hidden bg-[#161F16] p-6 text-[#F2F0E5] sm:p-8 lg:col-span-5">
               <img
                 src="/images/top-selling/insightfull/contact-backdrop.jpg"
-                alt="Kiaan Technology modern office workspace"
+                alt="Employee monitoring software demo and pricing consultation workspace"
                 className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-75"
               />
               <div

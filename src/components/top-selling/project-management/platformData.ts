@@ -120,22 +120,34 @@ export const DEMO_CARDS = [
 export const FAQ_ITEMS = [
   {
     q: "Who is this Project Management Software designed for?",
-    a: "It is built for creative agencies, production studios, print and branding firms, service teams, and project-based businesses that coordinate admins, designers, and production staff.",
+    a: "It is built as cloud-based project management software for small businesses, creative agencies, production studios, print and branding firms, service teams, and multi-team organizations coordinating admins, designers, and production staff.",
+  },
+  {
+    q: "How do project workspaces, task lists, and job tracking work?",
+    a: "Every project workspace includes Overview, Jobs, and Finance tabs with task lists, job assignments, and stage queues covering Assigned, In Progress, Completed, and Rejected statuses.",
+  },
+  {
+    q: "Can we generate Cost Estimates, Purchase Orders, and PDF Invoices inside a project?",
+    a: "Yes. Every project workspace has a Finance tab supporting Cost Estimates with CE PDF export, Receivable POs, tax and currency settings, and client Invoicing with formatted Invoice PDF exports.",
+  },
+  {
+    q: "How does project time tracking and reporting work across departments?",
+    a: "Designers and production staff log time directly against assigned jobs, while admins review consolidated hours in the Timesheet Overview and Reports & Analytics modules.",
   },
   {
     q: "Does it include separate dashboards for Admin, Designers, and Production?",
-    a: "Yes. It provides dedicated portals for Admin/Finance, Designers, and Production teams with role-based permissions and stage-specific queues.",
+    a: "Yes. It provides 3 dedicated role-based portals for Admin/Finance, Designers, and Production teams with granular permissions and stage-specific queues.",
   },
   {
-    q: "Can we generate Cost Estimates, Purchase Orders, and Invoices inside a project?",
-    a: "Yes. Every project workspace has a Finance tab supporting Cost Estimates with PDF export, Receivable POs, and Invoicing with Invoice PDF export and tax settings.",
+    q: "Can we manage clients, suppliers, and multi-tenant access in one system?",
+    a: "Yes. Maintain client and supplier directories with role-based user access, granular permissions, and multi-tenant support.",
   },
   {
-    q: "How does time tracking work across departments?",
-    a: "Designers and production staff log time directly against assigned jobs, and admins review consolidated hours in the Timesheet Overview and Reports & Analytics modules.",
+    q: "Can Kiaan Technology brand and deploy this project management system for our company?",
+    a: "Yes. We customize the platform with your logo, colors, custom domain, and server hosting with complete source code ownership options.",
   },
   {
-    q: "Can Kiaan Technology brand and deploy this software for our company?",
-    a: "Yes. We customize the platform with your logo, colors, domain, and server hosting with optional complete source code ownership.",
+    q: "What is the Project Management Software pricing and is a free demo available?",
+    a: "Our Limited Time Launch Offer provides affordable project management software pricing between ₹15,000 and ₹25,000 (regular value ₹50,000+), including complete source code ownership, responsive web app, and branded business website. Request a free demo walkthrough via the enquiry form or WhatsApp.",
   },
 ];

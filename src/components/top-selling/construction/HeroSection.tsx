@@ -5,9 +5,9 @@ import { COMPANY } from "./company";
 
 export default function HeroSection() {
   const heroPillars = [
-    { icon: Layers, label: "Projects & Jobs", sub: "Multi-site control" },
-    { icon: Clock, label: "GPS Timesheets", sub: "Crew & worker punch" },
-    { icon: PenTool, label: "Live Blueprints", sub: "PDF viewer & bids" },
+    { icon: Layers, label: "Project Tracking & Jobs", sub: "Multi-site control & Gantt" },
+    { icon: Clock, label: "GPS Attendance & Timesheets", sub: "Worker punch & crew clock" },
+    { icon: PenTool, label: "Blueprints, Bids & Reports", sub: "PDF viewer, RFIs & POs" },
   ];
 
   return (
@@ -18,7 +18,7 @@ export default function HeroSection() {
       {/* Full-Width Background Image */}
       <img
         src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=1400&auto=format&fit=crop"
-        alt="Modern construction site managed with digital construction software"
+        alt="Cloud-based construction management software for multi-site job tracking, scheduling, and field teams"
         className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
       />
 
@@ -59,13 +59,16 @@ export default function HeroSection() {
               </span>
             </div>
 
-            <h1 className="c-animate-fade-up c-delay-100 c-font-display text-[34px] sm:text-[44px] xl:text-[52px] leading-[0.92] tracking-wide text-white mb-2.5">
-              BUILD SMARTER.
+            <h1 className="c-animate-fade-up c-delay-100 c-font-display text-[34px] sm:text-[44px] xl:text-[52px] leading-[0.94] tracking-wide text-white mb-2.5">
+              ALL-IN-ONE{" "}
+              <span className="text-[#3b82f6]">CONSTRUCTION</span>
               <br />
-              <span className="text-[#3b82f6]">CONTROL EVERY</span>
-              <br />
-              JOB SITE.
+              MANAGEMENT SOFTWARE.
             </h1>
+
+            <p className="c-animate-fade-up c-delay-100 text-[12px] sm:text-[13px] font-bold uppercase tracking-[0.14em] text-blue-300 mb-2">
+              Build Smarter. Control Every Job Site.
+            </p>
 
             <p className="c-animate-fade-up c-delay-200 text-[13px] sm:text-sm leading-snug text-slate-200 max-w-xl mb-3.5">
               {COMPANY.description}
@@ -78,10 +81,10 @@ export default function HeroSection() {
                 rel="noopener noreferrer"
                 className="c-btn-primary !px-5 !py-2 text-[13px]"
               >
-                Live Demo <ArrowRight size={14} />
+                Free Live Demo <ArrowRight size={14} />
               </a>
               <a href="#special-offer" className="c-btn-hero-outline !px-5 !py-2 text-[13px]">
-                View Special Offer
+                View Pricing &amp; Offer
               </a>
             </div>
 

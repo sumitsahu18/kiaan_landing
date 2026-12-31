@@ -47,14 +47,14 @@ export function FeaturesBento() {
             className="mt-3 text-[clamp(1.85rem,3.4vw,2.65rem)] font-extrabold leading-[1.15] tracking-[-0.025em]"
             style={{ color: "var(--text-main)" }}
           >
-            Everything your healthcare practice runs on
+            Medical Billing &amp; Clinical Software Capabilities
           </h2>
           <p
             className="mt-4 text-[15.5px] leading-relaxed"
             style={{ color: "var(--text-muted)" }}
           >
-            Designed to replace scattered calendars, generic forms, and manual
-            spreadsheet tracking with one cohesive workspace.
+            Replace scattered calendars, generic forms, and manual billing with
+            one cloud-based clinic and medical practice management workspace.
           </p>
         </div>
 

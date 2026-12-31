@@ -1,7 +1,7 @@
 export const BRAND = {
   company: "KIAAN Technology",
   productName: "KIAAN HealthOS",
-  tagline: "Healthcare Practice Management",
+  tagline: "Medical Billing & Clinical Practice Management Platform",
   logoPath: "/images/top-selling/zealthos/images/kiaan-logo.png",
   email: "info@kiaantechnology.com",
   emailHref: "mailto:info@kiaantechnology.com",
@@ -261,9 +261,9 @@ export interface CoreFeature {
 
 export const CORE_FEATURES: CoreFeature[] = [
   {
-    title: "Multi-Clinician Scheduling",
+    title: "Multi-Clinician Appointment Scheduling",
     description:
-      "Manage shared calendars, treatment rooms, telehealth slots, and live appointment statuses across every practitioner from one clear view.",
+      "Manage shared calendars, treatment rooms, telehealth slots, and live patient appointment statuses across every practitioner from one clear view.",
     icon: "calendar",
     accent: "indigo",
     span: "md:col-span-2",
@@ -281,25 +281,25 @@ export const CORE_FEATURES: CoreFeature[] = [
   {
     title: "Discipline-Specific Templates",
     description:
-      "Skip generic medical forms. Use tailored note layouts built around physiotherapy, psychology, podiatry, speech pathology, and OT workflows.",
+      "Skip generic medical forms. Use tailored clinical note layouts built around physiotherapy, psychology, podiatry, speech pathology, and OT workflows.",
     icon: "fileText",
     accent: "emerald",
     span: "md:col-span-1",
     highlights: ["Custom note blocks", "Outcome tracking"],
   },
   {
-    title: "Billing & Scheme Workflows",
+    title: "Medical Billing & Claims Workflows",
     description:
-      "Organize NDIS support items, Medicare EPC claims, and private health invoices with structured item-code lookups and clean batch exports.",
+      "Organize NDIS support items, Medicare EPC claims, CMS-1500/NHS workflows, and private health invoices with item-code lookups and clean batch exports.",
     icon: "creditCard",
     accent: "violet",
     span: "md:col-span-2",
-    highlights: ["Plan & self-managed", "EPC item codes", "Batch export prep"],
+    highlights: ["Plan & self-managed", "EPC & claims export", "Batch billing prep"],
   },
   {
-    title: "Security-First Client Records",
+    title: "Encrypted Clinical & Patient Records",
     description:
-      "Engineered around modern encryption standards (AES-256 at rest, TLS 1.3 in transit) and privacy-principle aligned access controls.",
+      "Engineered around modern encryption standards (AES-256 at rest, TLS 1.3 in transit) and privacy-principle aligned role-based access controls.",
     icon: "shield",
     accent: "emerald",
     span: "md:col-span-1",
@@ -339,27 +339,35 @@ export const WORKFLOW_STEPS = [
 
 export const FAQS = [
   {
-    q: "What types of clinics is this platform designed for?",
-    a: "It is designed specifically for healthcare clinics — including physiotherapy, psychology and mental health, podiatry, speech pathology, and occupational therapy practices ranging from solo clinicians to multi-location teams.",
+    q: "What types of clinics is this medical billing and clinical platform designed for?",
+    a: "It is designed for small clinics, private practices, allied health clinics, and multi-clinic healthcare networks—including physiotherapy, psychology and mental health, podiatry, speech pathology, and occupational therapy teams.",
   },
   {
-    q: "How do NDIS and Medicare billing workflows work?",
-    a: "The platform structure supports NDIS support item lookups and separate workflows for Plan-Managed, Self-Managed, and Agency-Managed participants, alongside Medicare EPC item code organization and exportable invoice records.",
+    q: "How do medical billing, NDIS, Medicare EPC, and insurance claims workflows work?",
+    a: "The platform supports NDIS support item lookups across Plan-Managed, Self-Managed, and Agency-Managed participants, Medicare EPC item code organization, private health receipts, and exportable invoice records, alongside CMS-1500, A/R aging, and NHS/UDA workflows across featured clinic suites.",
+  },
+  {
+    q: "Does the clinical management software include telehealth and encrypted patient records?",
+    a: "Yes. Clinicians can manage telehealth appointment slots alongside in-clinic schedules, document structured SOAP notes with AI Scribe assistance, and protect clinical records using AES-256 encryption at rest, TLS 1.3 in transit, and role-based access controls.",
   },
   {
     q: "Can clinics migrate data from Cliniko, Halaxy, or Power Diary?",
     a: "Yes. Standard CSV and JSON export files containing client profiles, appointments, contacts, and historical clinical notes can be imported through a structured migration workflow.",
   },
   {
-    q: "How is clinical data protected?",
-    a: "The architecture is designed around AES-256 encryption at rest, TLS 1.3 encryption in transit, and privacy-principle aligned role-based access controls. Reach out to KIAAN Technology for deployment region and compliance requirements specific to your clinic.",
+    q: "Is this suitable for both solo clinicians and multi-clinic networks?",
+    a: "Yes. You can configure solo practitioner schedules or scale up to multi-clinician, multi-room, and multi-clinic operations with centralized dashboards and role-based permissions.",
   },
   {
     q: "Is the interactive sandbox on this page connected to live patient data?",
     a: "No. Everything in the preview sandbox uses sample placeholder data strictly to demonstrate workflow structure and user experience. No real client or medical records are displayed or processed on this page.",
   },
   {
-    q: "How do we request a demo, custom deployment, or pricing?",
-    a: "Contact KIAAN Technology directly by email at info@kiaantechnology.com, by phone or WhatsApp at +91 97521 00980, and our team in Indore will walk through your clinic's requirements.",
+    q: "What is the medical billing and clinical platform pricing?",
+    a: "Our Limited Time Launch Offer provides affordable healthcare software pricing between ₹15,000 and ₹25,000 (regular value ₹50,000+), designed to help clinics launch modern billing and clinical workflows quickly.",
+  },
+  {
+    q: "How do we access a free live demo or request custom deployment?",
+    a: "Click Free Live Demo to explore the online preview right away, or contact KIAAN Technology at info@kiaantechnology.com or +91 97521 00980 (phone/WhatsApp) to discuss your clinic's requirements and migration setup.",
   },
 ];

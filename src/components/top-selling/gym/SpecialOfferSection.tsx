@@ -13,6 +13,10 @@ import {
   Dumbbell,
   ExternalLink,
   FileText,
+  Users,
+  Repeat,
+  BarChart2,
+  Building2,
   type LucideIcon,
 } from "lucide-react";
 import { siteConfig, getWhatsAppUrl } from "./siteConfig";
@@ -22,6 +26,59 @@ interface Deliverable {
   title: string;
   subtitle: string;
 }
+
+const gymCoreModules: Array<{
+  badge: string;
+  icon: LucideIcon;
+  title: string;
+  description: string;
+  bullets: string[];
+}> = [
+  {
+    badge: "Membership Suite",
+    icon: Users,
+    title: "Gym Membership & Plan Management",
+    description:
+      "Onboard gym members, track active, expiring, and PT plans, assign tiered workout plans, and export filtered member databases to CSV.",
+    bullets: [
+      "Member Onboarding & Database Roster",
+      "Active, Expiring & PT Plan Tracking",
+    ],
+  },
+  {
+    badge: "Billing & Renewals",
+    icon: Repeat,
+    title: "Automated Gym Billing & Dunning",
+    description:
+      "Manage recurring billing schedules with pause/resume/cancel controls, UPI QR, Cash & Card payments, and Email/SMS renewal reminders.",
+    bullets: [
+      "Recurring Invoices & Batch Processing",
+      "Auto-Dunning Engine & Payment Tracking",
+    ],
+  },
+  {
+    badge: "Revenue & Branches",
+    icon: BarChart2,
+    title: "Multi-Branch Revenue & Reports",
+    description:
+      "Track live MRR, renewals, and churn across single gyms or multi-branch chains with multi-currency billing (INR, USD, EUR, GBP, CAD, AUD).",
+    bullets: [
+      "Owner Admin & Super Admin Control Plane",
+      "CSV & PDF/Print Financial Reports",
+    ],
+  },
+];
+
+const gymAudiences: Array<{
+  icon: LucideIcon;
+  title: string;
+  subtitle: string;
+}> = [
+  { icon: Dumbbell, title: "Gym Owners & Small Gyms", subtitle: "Simple billing & member rosters" },
+  { icon: Building2, title: "Fitness Centers & Clubs", subtitle: "Recurring plans & instant invoices" },
+  { icon: Users, title: "Fitness Studios", subtitle: "Tiered workout & PT plan tracking" },
+  { icon: BarChart2, title: "Multi-Branch Gym Chains", subtitle: "Multi-tenant SaaS & multi-currency" },
+];
 
 const deliverables: Deliverable[] = [
   {
@@ -85,7 +142,7 @@ export default function SpecialOfferSection() {
                   <span>Special Offer</span>
                 </div>
                 <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.12em] text-stone-200 text-center lg:text-left">
-                  Complete {siteConfig.productName} Package at Just
+                  Affordable Gym Management Software Pricing
                 </p>
               </div>
 
@@ -211,7 +268,7 @@ export default function SpecialOfferSection() {
                 />
 
                 <a
-                  href="#enquiry"
+                  href="#contact"
                   className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider hover:opacity-80 transition-opacity"
                   style={{ color: "var(--g-text-muted)" }}
                 >
@@ -221,6 +278,132 @@ export default function SpecialOfferSection() {
               </div>
             </div>
           </div>
+
+          {gymCoreModules.map((mod) => {
+            const Icon = mod.icon;
+            return (
+              <div
+                key={mod.title}
+                className="g-deliverable-card group relative flex flex-col rounded-2xl overflow-hidden"
+              >
+                {/* Branded Ember Header */}
+                <div
+                  className="relative w-full h-32 overflow-hidden border-b bg-gradient-to-br from-[#090A0D] via-[#24100B] to-[#FF4D1C]/35 flex items-center justify-between px-4"
+                  style={{ borderColor: "var(--g-text-divider)" }}
+                >
+                  <div className="w-12 h-12 rounded-2xl bg-[#FF4D1C]/20 border border-[#FF4D1C]/50 text-[#FF6E42] flex items-center justify-center shadow-lg">
+                    <Icon className="w-6 h-6" />
+                  </div>
+                  <span className="text-[9.5px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-white/10 text-amber-300 border border-white/15 backdrop-blur-sm">
+                    {mod.badge}
+                  </span>
+                </div>
+
+                <div className="flex flex-col flex-1 p-3.5 sm:p-4">
+                  <div className="flex items-center justify-between gap-2 mb-2.5">
+                    <span className="inline-flex items-center gap-1.5 text-[9px] sm:text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md border border-[#FF4D1C]/40 bg-[#FF4D1C]/15 text-[#FF6E42] truncate">
+                      {mod.badge}
+                    </span>
+                  </div>
+
+                  <h3
+                    className="font-sans font-bold text-[13.5px] sm:text-[14px] leading-snug tracking-tight mb-2"
+                    style={{ color: "var(--g-text-primary)" }}
+                  >
+                    {mod.title}
+                  </h3>
+
+                  <p
+                    className="text-[11.5px] leading-snug mb-2.5"
+                    style={{ color: "var(--g-text-muted)" }}
+                  >
+                    {mod.description}
+                  </p>
+
+                  <div className="flex flex-col gap-1 mb-3">
+                    {mod.bullets.map((bullet) => (
+                      <div
+                        key={bullet}
+                        className="flex items-center gap-1.5 text-[10.5px] font-medium"
+                        style={{ color: "var(--g-text-muted)" }}
+                      >
+                        <span className="w-1.5 h-1.5 rounded-full shrink-0 bg-[#FF4D1C]" />
+                        <span className="truncate">{bullet}</span>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="mt-auto" />
+
+                  <a
+                    href={siteConfig.liveDemoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="g-btn-ember w-full inline-flex items-center justify-center gap-2 py-2 px-3 rounded-xl text-[10.5px] font-bold uppercase tracking-wider"
+                  >
+                    <ExternalLink size={12} />
+                    Try Free Live Demo
+                  </a>
+
+                  <div
+                    className="flex items-center justify-center gap-2.5 sm:gap-3 mt-2.5 pt-2.5 border-t"
+                    style={{ borderColor: "var(--g-text-divider)" }}
+                  >
+                    <a
+                      href="#workflow"
+                      className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-[#FF6E42] hover:opacity-80 transition-opacity"
+                    >
+                      How It Works
+                      <ArrowRight size={10} />
+                    </a>
+                    <div
+                      className="w-px h-3"
+                      style={{ backgroundColor: "var(--g-text-divider)" }}
+                    />
+                    <a
+                      href="#contact"
+                      className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider hover:opacity-80 transition-opacity"
+                      style={{ color: "var(--g-text-muted)" }}
+                    >
+                      Enquire Now
+                      <ArrowRight size={10} />
+                    </a>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Built For Audience Strip */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          {gymAudiences.map((aud) => {
+            const Icon = aud.icon;
+            return (
+              <div
+                key={aud.title}
+                className="g-deliverable-card px-4 py-3.5 rounded-xl flex items-center gap-3"
+              >
+                <div className="g-deliverable-icon w-9 h-9 rounded-lg flex items-center justify-center shrink-0">
+                  <Icon className="w-4 h-4" />
+                </div>
+                <div className="min-w-0">
+                  <h3
+                    className="text-xs sm:text-[13px] font-bold leading-snug truncate"
+                    style={{ color: "var(--g-text-primary)" }}
+                  >
+                    {aud.title}
+                  </h3>
+                  <p
+                    className="text-[11px] leading-snug truncate"
+                    style={{ color: "var(--g-text-muted)" }}
+                  >
+                    {aud.subtitle}
+                  </p>
+                </div>
+              </div>
+            );
+          })}
         </div>
 
         {/* 2. Compact "What You Will Get?" 6-Tile Strip */}

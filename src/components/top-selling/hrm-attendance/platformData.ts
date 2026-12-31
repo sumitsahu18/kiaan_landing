@@ -119,23 +119,35 @@ export const DEMO_CARDS = [
 
 export const FAQ_ITEMS = [
   {
+    q: "Who is this cloud-based HRM software designed for?",
+    a: "It is built as an online human resource management system for small businesses, startups, IT companies, agencies, manufacturing firms, and multi-branch organizations that need centralized HR administration, biometric attendance, and automated payroll.",
+  },
+  {
     q: "Does this HRM software connect directly with biometric attendance machines?",
     a: "Yes. The backend includes ADMS / iClock routes and device serial-number mapping so compatible biometric terminals (such as ZKTeco) can push punch logs directly to your cloud server.",
   },
   {
-    q: "Can payroll handle both hourly and daily employee pay rates?",
-    a: "Yes. Employee records support both hourly and daily salary types, Morning/Evening/Night shifts, overtime, deductions, UIF amounts, and advance repayments per payroll cycle.",
+    q: "How does shift-based HR administration and employee record management work?",
+    a: "Admins manage centralized employee directories with EMP ID, machine ID, department, Morning/Evening/Night shifts, saved e-signatures, and daily Present/Absent/Late/Half-Day attendance statuses.",
   },
   {
-    q: "Do employees get their own login portal?",
+    q: "Can automated payroll handle both hourly and daily employee pay rates?",
+    a: "Yes. Employee records support both hourly and daily salary types, shift tracking, overtime, deductions, UIF amounts, and advance repayments per payroll cycle.",
+  },
+  {
+    q: "Do employees get their own self-service HR portal?",
     a: "Yes. Employees have a dedicated self-service dashboard with My Attendance, My Salary, and Profile views separate from Admin controls.",
   },
   {
-    q: "Can multiple branches or admins use the system separately?",
-    a: "Yes. The database schema supports multi-admin record isolation and branch biometric device serial-number tracking.",
+    q: "Can multiple branches or admins use the HR management system separately?",
+    a: "Yes. The database schema supports multi-admin data isolation and branch biometric device serial-number tracking across departments and locations.",
   },
   {
-    q: "Can Kiaan Technology brand and deploy this with our domain?",
-    a: "Yes. We customize the software with your logo, brand colors, domain, and server hosting with optional complete source code ownership.",
+    q: "Can Kiaan Technology brand and deploy this HRM platform with our domain?",
+    a: "Yes. We customize the software with your logo, brand colors, domain, and server hosting with complete source code ownership options.",
+  },
+  {
+    q: "What is the HRM software pricing and is a free demo available?",
+    a: "Our Limited Time Launch Offer provides affordable HRM software pricing between ₹15,000 and ₹25,000 (regular value ₹50,000+), including complete source code ownership, responsive web app, and branded business website. Request a free demo walkthrough through the enquiry form or WhatsApp.",
   },
 ];

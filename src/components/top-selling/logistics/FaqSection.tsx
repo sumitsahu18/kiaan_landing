@@ -29,7 +29,7 @@ export default function FaqSection() {
               className="l-font-display text-2xl sm:text-3xl font-bold tracking-tight"
               style={{ color: "var(--l-text-primary)" }}
             >
-              Common Questions from Transport &amp; Logistics Teams
+              Warehouse Management Software FAQs
             </h2>
           </div>
           <p className="text-sm max-w-md" style={{ color: "var(--l-text-body)" }}>

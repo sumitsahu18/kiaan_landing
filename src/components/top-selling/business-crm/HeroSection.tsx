@@ -18,7 +18,7 @@ export default function HeroSection() {
       {/* Full-Width Background Image */}
       <img
         src="https://images.unsplash.com/photo-1551434678-e076c223a692?q=80&w=1400&auto=format&fit=crop"
-        alt="Business team collaborating on CRM leads, projects, invoices, and client portals"
+        alt="Cloud-based Business CRM software for lead management, client portals, projects, and invoices"
         className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
       />
 
@@ -51,12 +51,13 @@ export default function HeroSection() {
             </div>
 
             <h1 className="cm-font-display text-3xl sm:text-4xl lg:text-[2.45rem] font-bold leading-[1.03] tracking-tight text-white mb-2">
-              Unify Every Lead.
-              <br />
-              <span className="text-teal-400">Deliver Every Project</span>
-              <br />
-              &amp; Bill Seamlessly.
+              All-in-One Business{" "}
+              <span className="text-teal-400">CRM Software</span>
             </h1>
+
+            <p className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] text-teal-300 mb-2">
+              Unify Every Lead. Deliver Every Project &amp; Bill Seamlessly.
+            </p>
 
             <p className="text-xs sm:text-[13px] leading-snug text-teal-50/85 max-w-xl mb-3">
               {COMPANY.description}

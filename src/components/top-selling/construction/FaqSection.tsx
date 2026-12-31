@@ -28,7 +28,7 @@ export default function FaqSection() {
             className="c-font-display text-4xl sm:text-5xl lg:text-[54px] leading-[1]"
             style={{ color: "var(--c-text-primary)" }}
           >
-            CLEAR ANSWERS BEFORE YOU START
+            CONSTRUCTION MANAGEMENT SOFTWARE FAQS
           </h2>
         </div>
 

@@ -2,9 +2,9 @@ export const COMPANY = {
   name: "Kiaan Technology",
   shortName: "KT",
   productName: "Loan & Finance Management Software",
-  tagline: "End-to-End Loan Origination, Verification, Disbursement & Recovery Platform",
+  tagline: "Cloud-Based Loan Origination, Credit, Disbursement & Recovery Platform",
   description:
-    "Role-based loan and finance management software connecting borrowers, HR verifiers, credit officers, finance teams, recovery agents, administrators, and executives across one unified lending platform.",
+    "Cloud-based loan and finance management software for NBFCs, microfinance institutions, and lending businesses—connecting 7 role portals for loan origination, credit assessment, disbursement payouts, EMI repayment tracking, recovery, and portfolio analytics.",
   logoPath: "/images/top-selling/construction/logo.jpg",
   email: "info@kiaantechnology.com",
   phoneDisplay: "+91 97521 00980",

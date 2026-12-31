@@ -60,6 +60,8 @@ const FEATURED_MONITORING_CARDS = [
     statusLabel: "Live Tracking",
     badgeLabel: "Agent Sync",
     image: "/images/top-selling/insightfull/contact-backdrop.jpg",
+    imageAlt:
+      "Employee activity monitoring software tracking live presence, active and idle status, and app usage",
     description:
       "Track active, idle, and offline employee states in real time across hybrid and remote teams.",
     tags: [
@@ -77,6 +79,8 @@ const FEATURED_MONITORING_CARDS = [
     statusLabel: "AI Classified",
     badgeLabel: "Focus Score",
     image: "/images/top-selling/insightfull/contact-backdrop.jpg",
+    imageAlt:
+      "Employee productivity monitoring software classifying productive, neutral, and unproductive app usage",
     description:
       "Classify productive, neutral, and unproductive work patterns with department utilization scores.",
     tags: [
@@ -94,6 +98,8 @@ const FEATURED_MONITORING_CARDS = [
     statusLabel: "7-Day Heatmap",
     badgeLabel: "Shift Tracker",
     image: "/images/top-selling/insightfull/contact-backdrop.jpg",
+    imageAlt:
+      "Employee time and shift tracking software showing clock-in logs, daily strips, and 7-day focus heatmaps",
     description:
       "Inspect daily shift strips, clock-in/out logs, and 7-day rolling focus heatmaps per member.",
     tags: [
@@ -111,6 +117,8 @@ const FEATURED_MONITORING_CARDS = [
     statusLabel: "Balanced",
     badgeLabel: "Burnout Guard",
     image: "/images/top-selling/insightfull/contact-backdrop.jpg",
+    imageAlt:
+      "Employee workload monitoring software with overtime alerts, team capacity balance, and CSV reports",
     description:
       "Spot overworked contributors early, balance team capacity, and export executive reports.",
     tags: [
@@ -207,16 +215,20 @@ export function HeroSection({
               className="min-w-0 lg:col-span-7"
             >
               <h1 className="text-[clamp(1.35rem,2.35vw,1.95rem)] font-bold leading-[1.08] tracking-tight text-[#292D27]">
-                See Your Workforce Clearly.{" "}
+                All-in-One{" "}
                 <span className="bg-gradient-to-r from-[#354332] via-[#B99A5D] to-[#D4C39B] bg-clip-text text-transparent">
-                  Improve Productivity Intelligently.
+                  Employee Monitoring Software
                 </span>
               </h1>
 
+              <p className="mt-1 text-[11.5px] font-semibold uppercase tracking-[0.12em] text-[#B99A5D]">
+                See Your Workforce Clearly. Improve Productivity Intelligently.
+              </p>
+
               <p className="mt-1.5 max-w-2xl text-[12.5px] leading-[1.45] text-[#77776B] sm:text-[13.5px]">
-                Monitor employee activity, understand workforce performance, and
-                make smarter operational decisions with real-time insights — all
-                from one intelligent platform.
+                Cloud-based workforce monitoring &amp; employee productivity
+                analytics for remote, hybrid, and office teams—tracking live
+                activity, app &amp; website usage, shifts, and real-time reports.
               </p>
 
               <ul className="mt-2 grid grid-cols-1 gap-x-3 gap-y-0.5 sm:grid-cols-2 xl:grid-cols-3">
@@ -239,7 +251,7 @@ export function HeroSection({
                   className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#293729] px-4 py-1.5 text-[12.5px] font-bold text-[#F2F0E5] shadow transition hover:bg-[#354332]"
                 >
                   <Play className="h-3 w-3 fill-current text-[#D4C39B]" />
-                  <span>Live Demo</span>
+                  <span>Free Live Demo</span>
                 </a>
 
                 <a
@@ -343,7 +355,7 @@ export function HeroSection({
 
             <div className="flex flex-1 flex-col items-center justify-center gap-1 lg:flex-row lg:gap-5">
               <p className="text-[13px] font-semibold text-[#D4C39B] sm:text-[14px]">
-                Complete Employee Monitoring Package at Just
+                Affordable Employee Monitoring Software Pricing
               </p>
               <div className="font-mono text-[clamp(1.4rem,3.4vw,2rem)] font-extrabold leading-none tracking-tight text-[#F2E6C4]">
                 ₹15,000 – ₹25,000
@@ -419,7 +431,7 @@ export function HeroSection({
                     <div className="relative overflow-hidden">
                       <img
                         src={card.image}
-                        alt={card.title}
+                        alt={card.imageAlt}
                         className="h-28 w-full object-cover object-center transition-transform duration-500 group-hover:scale-105 sm:h-32"
                       />
                       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-[#1C261C]/85 to-transparent" />

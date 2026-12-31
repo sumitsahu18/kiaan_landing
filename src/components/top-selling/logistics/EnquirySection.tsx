@@ -215,7 +215,7 @@ export default function EnquirySection() {
             className="l-font-display text-2xl sm:text-3xl font-bold tracking-tight"
             style={{ color: "var(--l-text-primary)" }}
           >
-            Request a Demo or Claim the Launch Offer
+            Request a Warehouse Management Software Free Demo &amp; Pricing Quote
           </h2>
         </div>
 

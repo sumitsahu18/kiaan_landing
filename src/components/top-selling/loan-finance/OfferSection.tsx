@@ -97,7 +97,7 @@ export default function OfferSection() {
                   Special Offer
                 </span>
                 <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.12em] text-emerald-100 text-center lg:text-left">
-                  Complete Loan &amp; Finance Software Package at Just
+                  Affordable Loan Management Software Pricing
                 </p>
               </div>
 
@@ -183,13 +183,15 @@ export default function OfferSection() {
 
                 <div className="mt-auto" />
 
-                <button
-                  type="button"
+                <a
+                  href={card.demoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="lf-btn-primary w-full !py-2 !px-3 text-[10.5px] uppercase tracking-wider"
                 >
                   <ExternalLink size={12} />
                   VIEW LIVE DEMO
-                </button>
+                </a>
 
                 <div
                   className="flex items-center justify-center gap-2.5 sm:gap-3 mt-2.5 pt-2.5 border-t"

@@ -53,7 +53,7 @@ export default function OfferSection() {
                   Special Offer
                 </span>
                 <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.12em] text-indigo-100 text-center lg:text-left">
-                  Complete HRM &amp; Attendance Package at Just
+                  Affordable HRM Software Pricing
                 </p>
               </div>
 

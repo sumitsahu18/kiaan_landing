@@ -52,7 +52,7 @@ export default function OfferSection() {
                   Special Offer
                 </span>
                 <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.12em] text-amber-100 text-center lg:text-left">
-                  Complete Project Management Package at Just
+                  Affordable Project Management Software Pricing
                 </p>
               </div>
 

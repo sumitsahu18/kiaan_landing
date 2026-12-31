@@ -25,7 +25,7 @@ export default function FaqSection() {
             className="pm-font-display text-2xl sm:text-3xl font-bold tracking-tight"
             style={{ color: "var(--pm-text-primary)" }}
           >
-            Common Questions About Project Management Software
+            Project Management Software FAQs
           </h2>
         </div>
 

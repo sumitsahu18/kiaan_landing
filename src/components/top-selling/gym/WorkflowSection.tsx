@@ -65,10 +65,11 @@ export default function WorkflowSection() {
             className="g-font-display text-2xl sm:text-3xl font-bold tracking-tight"
             style={{ color: "var(--g-text-primary)" }}
           >
-            From Setup to Automated Collections in 4 Steps
+            Gym Membership Tracking &amp; Automated Billing in 4 Steps
           </h2>
           <p className="text-sm" style={{ color: "var(--g-text-muted)" }}>
-            Built for gym owners and front-desk teams—zero steep learning curve.
+            Online gym billing software built for gym owners and front-desk teams—from plan setup
+            and automated renewals to revenue reporting.
           </p>
         </div>
 
@@ -123,7 +124,7 @@ export default function WorkflowSection() {
             >
               <img
                 src={siteConfig.images.workflow}
-                alt="Modern gym front desk running Kiaan GymOS"
+                alt="Gym management software workflow for membership billing, automated renewals, and revenue reports"
                 className="w-full h-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#090A0D]/90 via-[#090A0D]/25 to-transparent" />

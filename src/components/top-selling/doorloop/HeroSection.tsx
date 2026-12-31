@@ -61,6 +61,8 @@ const FEATURED_DOORLOOP_CARDS = [
     statusLabel: "EN / ES Ready",
     badgeLabel: "Tenant Suite",
     image: DOORLOOP_IMAGES.heroProperty,
+    imageAlt:
+      "Property management software tenant portal with online applications, e-leases, tenant screening, and rent collection",
     description:
       "Online applications, e-leases, tenant screening, rent autopay & unit occupancy tracking.",
     tags: [
@@ -78,6 +80,8 @@ const FEATURED_DOORLOOP_CARDS = [
     statusLabel: "Full Ledger",
     badgeLabel: "PropTech AI",
     image: DOORLOOP_IMAGES.aiProptech,
+    imageAlt:
+      "Property accounting software dashboard showing rent roll, general ledger, bank reconciliation, and owner statements",
     description:
       "Full general ledger, rent roll, bank reconciliation, owner distributions & tax-ready P&L.",
     tags: [
@@ -95,6 +99,8 @@ const FEATURED_DOORLOOP_CARDS = [
     statusLabel: "Mobile Ready",
     badgeLabel: "Work Orders",
     image: DOORLOOP_IMAGES.heroProperty,
+    imageAlt:
+      "Property maintenance management software with repair requests, work orders, and vendor dispatch",
     description:
       "Tenant repair requests, vendor assignment, photo proof & automated status updates.",
     tags: [
@@ -112,6 +118,8 @@ const FEATURED_DOORLOOP_CARDS = [
     statusLabel: "Cloud SaaS",
     badgeLabel: "Source Code",
     image: DOORLOOP_IMAGES.aiProptech,
+    imageAlt:
+      "Multi-property management software and owner portal with portfolio statements and branded mobile apps",
     description:
       "Owner statements, multi-property dashboards, custom domain & branded mobile apps.",
     tags: [
@@ -199,15 +207,32 @@ export default function HeroSection({
             {/* Left Copy Column */}
             <div className="min-w-0 lg:col-span-7">
               <h1 className="text-[clamp(1.35rem,2.35vw,1.95rem)] font-extrabold leading-[1.08] tracking-tight text-white">
-                Get a Complete Property Management Software{" "}
+                All-in-One Property Management Software{" "}
                 <span className="dl-text-gold-gradient">with Source Code</span>
               </h1>
 
               <p className="mt-1.5 max-w-2xl text-[12.5px] leading-[1.45] text-teal-100/85 sm:text-[13.5px]">
-                Launch your own branded {COMPANY.productName} for your business
-                or clients — with leasing, rent collection, full accounting,
-                maintenance &amp; 5 portals at an Unbeatable Price!
+                Launch your own cloud-based rental &amp; real estate management
+                software for landlords, apartment owners, and property managers —
+                with online rent collection, property CRM, accounting,
+                maintenance &amp; 5 portals.
               </p>
+
+              <div className="mt-2 flex flex-wrap gap-1.5">
+                {[
+                  "Residential & Commercial",
+                  "Landlords & Rental Businesses",
+                  "Apartments & Multi-Property",
+                  "Property Managers & Teams",
+                ].map((chip) => (
+                  <span
+                    key={chip}
+                    className="rounded-full border border-teal-300/25 bg-teal-950/65 px-2.5 py-0.5 text-[10px] font-semibold text-teal-100/95"
+                  >
+                    {chip}
+                  </span>
+                ))}
+              </div>
 
               <ul className="mt-2 grid grid-cols-1 gap-x-3 gap-y-0.5 sm:grid-cols-2 xl:grid-cols-3">
                 {OFFER_HERO_POINTS.map((item) => (
@@ -229,7 +254,7 @@ export default function HeroSection({
                   className="inline-flex items-center justify-center gap-1.5 rounded-lg dl-bg-emerald-gradient px-4 py-1.5 text-[12.5px] font-extrabold text-white dl-shadow-emerald-glow transition hover:brightness-110"
                 >
                   <PlayCircle className="h-3.5 w-3.5" />
-                  <span>Live Demo</span>
+                  <span>Free Live Demo</span>
                 </a>
 
                 <a
@@ -321,7 +346,7 @@ export default function HeroSection({
 
             <div className="flex flex-1 flex-col items-center justify-center gap-1 lg:flex-row lg:gap-5">
               <p className="text-[13px] font-bold uppercase tracking-wider text-teal-200 sm:text-[14px]">
-                Complete Software Package at Just
+                Affordable Property Management Software Pricing
               </p>
               <div className="text-[clamp(1.4rem,3.4vw,2rem)] font-black leading-none tracking-tight dl-text-gold-gradient">
                 ₹15,000 – ₹25,000
@@ -397,7 +422,7 @@ export default function HeroSection({
                     <div className="relative overflow-hidden">
                       <img
                         src={card.image}
-                        alt={card.title}
+                        alt={card.imageAlt}
                         className="h-28 w-full object-cover object-center transition-transform duration-500 group-hover:scale-105 sm:h-32"
                       />
                       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-[#04141a]/85 to-transparent" />

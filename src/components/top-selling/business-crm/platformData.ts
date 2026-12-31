@@ -135,22 +135,34 @@ export const DEMO_CARDS = [
 export const FAQ_ITEMS = [
   {
     q: "Who is this Business CRM Software designed for?",
-    a: "It is built for agencies, IT service firms, consulting companies, B2B teams, and SaaS businesses that want CRM, project delivery, invoicing, HR, and client portals inside one platform.",
+    a: "It is built as cloud-based CRM software for small businesses, startups, agencies, IT service firms, consulting companies, B2B teams, and growing enterprises that want customer relationship management, project delivery, invoicing, HR, and client portals in one platform.",
+  },
+  {
+    q: "Can we manage leads, clients, proposals, estimates, and contracts together?",
+    a: "Yes. The CRM & Sales suite covers lead management, client accounts, proposals, estimates, contracts, and billing—letting teams convert prospects into active projects seamlessly.",
+  },
+  {
+    q: "How do project delivery, tasks, time tracking, and finance billing work inside the CRM?",
+    a: "Assign tasks across departments, track project progress, log billable hours, coordinate shared calendars, and manage invoices, payments, credit notes, expenses, bank accounts, items, store orders, and subscriptions.",
   },
   {
     q: "Does the platform include separate portals for Admin, Employees, and Clients?",
-    a: "Yes. It includes dedicated portals for Super Admin (multi-tenant SaaS management), Company Admin, Employees, and Clients with role-appropriate menus.",
+    a: "Yes. It includes 4 dedicated portals for Super Admin (multi-tenant SaaS management), Company Admin, Employees, and Clients—with role-appropriate menus and support ticket access.",
   },
   {
-    q: "Can we manage invoices, proposals, expenses, and contracts together?",
-    a: "Yes. The Finance suite includes Proposals, Estimates, Invoices, Payments, Credit Notes, Expenses, Bank Accounts, Items, Store, Contracts, and Orders.",
+    q: "Does it support multi-company SaaS subscriptions and multiple branches?",
+    a: "Yes. The Super Admin panel manages subscription packages, onboarded company workspaces, centralized billing, platform users, website requests, and global settings.",
   },
   {
-    q: "Does it support multi-company SaaS subscriptions?",
-    a: "Yes. The Super Admin panel manages subscription packages, onboarded companies, billing, platform users, website requests, and global settings.",
+    q: "Can employees track attendance, leaves, and internal messages in the CRM?",
+    a: "Yes. The Employee Portal combines personal tasks, projects, calendars, time logs, documents, daily attendance, leave requests, internal messages, and support tickets.",
   },
   {
-    q: "Can Kiaan Technology customize the branding and deploy it on our domain?",
-    a: "Yes. We provide deployment support, logo and color branding customization, and optional complete source code ownership.",
+    q: "Can Kiaan Technology customize branding and deploy this CRM on our domain?",
+    a: "Yes. We provide deployment support, logo and color branding customization, and complete source code ownership options.",
+  },
+  {
+    q: "What is the Business CRM Software pricing and is a free demo available?",
+    a: "Our Limited Time Launch Offer provides affordable business CRM software pricing between ₹15,000 and ₹25,000 (regular value ₹50,000+), including complete source code ownership, responsive web app, and branded business website. Request a free demo walkthrough via the enquiry form or WhatsApp.",
   },
 ];

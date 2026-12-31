@@ -43,12 +43,12 @@ export default function PortalsSection() {
             </p>
           </div>
           <h2 className="dl-heading mt-3 text-2xl font-extrabold tracking-tight sm:text-3xl lg:text-4xl">
-            Five Dedicated Workspaces Tailored to Every Stakeholder
+            Tenant Portal, Owner Portal &amp; Property Manager Dashboards
           </h2>
           <p className="dl-secondary mt-3 text-base">
-            Everyone logs into a purpose-built interface with the exact tools
-            and permissions they need—nothing cluttered, nothing exposed to the
-            wrong role.
+            Give property managers, landlords, owners, tenants, and maintenance
+            staff a dedicated online workspace with exact role-based tools and
+            permissions.
           </p>
         </div>
 
@@ -107,7 +107,7 @@ export default function PortalsSection() {
                 <div className="aspect-[16/10] w-full overflow-hidden">
                   <img
                     src={DOORLOOP_IMAGES.portalWorkspace}
-                    alt={`${activePortal.label} workspace visual`}
+                    alt={`${activePortal.label} portal inside Kiaan Property Management Software`}
                     className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                 </div>

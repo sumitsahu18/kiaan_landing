@@ -2,9 +2,9 @@ export const COMPANY = {
   name: "Kiaan Technology",
   shortName: "KT",
   productName: "Project Management Software",
-  tagline: "Projects, Job Tracking, Cost Estimates, POs, Invoicing & Production Workflows",
+  tagline: "Cloud-Based Project Management, Job Tracking, Cost Estimates, POs & Invoicing",
   description:
-    "Unified project and production management software connecting admins, designers, and production teams across project workspaces, job tracking, cost estimates, purchase orders, invoices, PDF generation, and timesheets.",
+    "Cloud-based project management software connecting admins, designers, and production teams across project workspaces, task and job tracking, cost estimates, receivable purchase orders, PDF invoices, and timesheets.",
   logoPath: "/images/top-selling/construction/logo.jpg",
   email: "info@kiaantechnology.com",
   phoneDisplay: "+91 97521 00980",
