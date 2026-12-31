@@ -1,3 +1,7 @@
+"use client";
+
+import { useState } from "react";
+import { LiveDemoLeadModal } from "@/components/shared/LiveDemoLeadModal";
 import {
   Code2,
   Rocket,
@@ -57,6 +61,7 @@ const deliverables: Deliverable[] = [
 ];
 
 export default function SpecialOfferSection() {
+  const [demoModalOpen, setDemoModalOpen] = useState(false);
   const offerWhatsAppUrl = getWhatsAppUrl(
     `Hello ${siteConfig.companyName}, I want to claim the Special Launch Offer (₹15,000 – ₹25,000) for ${siteConfig.productName} with complete source code, apps, and website.`
   );
@@ -179,15 +184,14 @@ export default function SpecialOfferSection() {
               <div className="mt-auto" />
 
               {/* Primary CTA */}
-              <a
-                href="https://kiaansoftwaredemo.shop/gym/dashboard"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="g-btn-ember w-full inline-flex items-center justify-center gap-2 py-2 px-3 rounded-xl text-[10.5px] font-bold uppercase tracking-wider"
+              <button
+                type="button"
+                onClick={() => setDemoModalOpen(true)}
+                className="g-btn-ember w-full inline-flex items-center justify-center gap-2 py-2 px-3 rounded-xl text-[10.5px] font-bold uppercase tracking-wider cursor-pointer"
               >
                 <ExternalLink size={12} />
                 VIEW LIVE DEMO
-              </a>
+              </button>
 
               {/* Secondary Links */}
               <div
@@ -326,6 +330,12 @@ export default function SpecialOfferSection() {
           </div>
         </div>
       </div>
+      <LiveDemoLeadModal
+        open={demoModalOpen}
+        demoUrl="https://kiaansoftwaredemo.shop/gym/dashboard"
+        softwareName="Gym & Fitness Management Software"
+        onClose={() => setDemoModalOpen(false)}
+      />
     </section>
   );
 }

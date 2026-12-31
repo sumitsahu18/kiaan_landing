@@ -85,59 +85,6 @@ const FEATURED_SOFTWARE_CARDS = [
     demoHref: "https://kiaansoftwaredemo.shop/clinicmanagement/login",
   },
   {
-    title: "Kiaan Dental HealthGrid",
-    category: "Multi-Clinic SaaS OS",
-    meta: "9 Role Profiles",
-    statusLabel: "Cloud Sync Live",
-    badgeLabel: "Global HQ Panel",
-    image:
-      "/images/top-selling/zealthos/images/kiaan-dental-healthgrid-preview.png",
-    description:
-      "Multi-clinic dental & healthcare network with AI diagnostics, subscriptions, billing & lab tracking.",
-    tags: [
-      "Multi-Clinic HQ",
-      "AI Diagnostics",
-      "Dentist & Lab Coord",
-      "Billing & Revenue",
-    ],
-    demoHref: "https://clinic-pro.softwaredemolive.live/",
-  },
-  {
-    title: "KI Dental Practice Portal",
-    category: "Dental & Aesthetic OS",
-    meta: "4 Role Portals",
-    statusLabel: "Cloud v4.2 Live",
-    badgeLabel: "3D Teeth Charting",
-    image:
-      "/images/top-selling/zealthos/images/ki-dental-practice-preview.png",
-    description:
-      "3D teeth & periodontal charting, AI voice notes, X-ray imaging, NHS claims & aesthetic clinic workflows.",
-    tags: [
-      "3D Teeth & Perio Chart",
-      "AI Voice & X-Ray",
-      "NHS & UDAs Claims",
-      "Aesthetics & PRP",
-    ],
-    demoHref: "https://dental-clinic.kiaansoftwaredemo.shop/",
-  },
-  {
-    title: "KareTrust Care Group",
-    category: "Care & Governance OS",
-    meta: "5 Role Portals",
-    statusLabel: "CQC / Audit Ready",
-    badgeLabel: "Complex Care Suite",
-    image: "/images/top-selling/zealthos/images/karetrust-care-preview.png",
-    description:
-      "Complex care operations, eMAR medication, care plans, risk assessments, HR & family hub portal.",
-    tags: [
-      "Care Plans & eMAR",
-      "Safeguarding & Risk",
-      "HR, Staff & Training",
-      "Family Hub & Audits",
-    ],
-    demoHref: "https://kiaansoftwaredemo.shop/healthcarebmount/login",
-  },
-  {
     title: "Spine & Brain Institute CRM",
     category: "Medical Growth & CRM",
     meta: "10+ Modules",

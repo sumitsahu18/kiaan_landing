@@ -1,7 +1,9 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Loader2, Mail, Phone, Play, User, X } from "lucide-react";
+
+const DEMO_LEAD_STORAGE_KEY = "kiaan_demo_lead_submitted";
 
 interface LiveDemoLeadModalProps {
   open: boolean;
@@ -21,8 +23,40 @@ export function LiveDemoLeadModal({
   const [phone, setPhone] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const autoOpenedRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    if (!open || !demoUrl) {
+      autoOpenedRef.current = null;
+      return;
+    }
+
+    let alreadySubmitted = false;
+    try {
+      alreadySubmitted = window.localStorage.getItem(DEMO_LEAD_STORAGE_KEY) === "true";
+    } catch {
+      // ignore storage errors
+    }
+
+    if (alreadySubmitted && autoOpenedRef.current !== demoUrl) {
+      autoOpenedRef.current = demoUrl;
+      window.open(demoUrl, "_blank", "noopener,noreferrer");
+      onClose();
+    }
+  }, [open, demoUrl, onClose]);
 
   if (!open || !demoUrl) return null;
+
+  try {
+    if (
+      typeof window !== "undefined" &&
+      window.localStorage.getItem(DEMO_LEAD_STORAGE_KEY) === "true"
+    ) {
+      return null;
+    }
+  } catch {
+    // ignore storage errors
+  }
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -73,6 +107,12 @@ export function LiveDemoLeadModal({
       }
     } catch {
       // Allow demo launch even if network request fails
+    }
+
+    try {
+      window.localStorage.setItem(DEMO_LEAD_STORAGE_KEY, "true");
+    } catch {
+      // ignore storage errors
     }
 
     setSubmitting(false);

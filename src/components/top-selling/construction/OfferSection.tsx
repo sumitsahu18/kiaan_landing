@@ -1,6 +1,7 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
+import { LiveDemoLeadModal } from "@/components/shared/LiveDemoLeadModal";
 import {
   Code2,
   Rocket,
@@ -58,6 +59,15 @@ const WHAT_YOU_GET = [
 
 export default function OfferSection() {
   const sliderRef = useRef<HTMLDivElement>(null);
+  const [demoModal, setDemoModal] = useState<{
+    open: boolean;
+    url: string | null;
+    name: string;
+  }>({ open: false, url: null, name: "" });
+
+  const openDemoModal = (url: string, name: string) => {
+    setDemoModal({ open: true, url, name });
+  };
 
   const scrollSlider = (direction: "left" | "right") => {
     const el = sliderRef.current;
@@ -253,15 +263,19 @@ export default function OfferSection() {
               <div className="mt-auto" />
 
               {/* Primary CTA */}
-              <a
-                href="https://society-maintenance-service.kiaansoftwaredemo.shop/login"
-                target="_blank"
-                rel="noopener noreferrer"
+              <button
+                type="button"
+                onClick={() =>
+                  openDemoModal(
+                    "https://society-maintenance-service.kiaansoftwaredemo.shop/login",
+                    "Kiaan Facility & Property Maintenance Management Software"
+                  )
+                }
                 className="c-btn-primary w-full !py-2 !px-3 text-[10.5px] uppercase tracking-wider"
               >
                 <ExternalLink size={13} />
                 VIEW LIVE DEMO
-              </a>
+              </button>
 
               {/* Secondary Links */}
               <div
@@ -372,15 +386,19 @@ export default function OfferSection() {
 
               <div className="mt-auto" />
 
-              <a
-                href="https://propety5.kiaansoftwaredemo.shop/"
-                target="_blank"
-                rel="noopener noreferrer"
+              <button
+                type="button"
+                onClick={() =>
+                  openDemoModal(
+                    "https://propety5.kiaansoftwaredemo.shop/",
+                    "Property Management Platform"
+                  )
+                }
                 className="c-btn-primary w-full !py-2 !px-3 text-[10.5px] uppercase tracking-wider"
               >
                 <ExternalLink size={13} />
                 VIEW LIVE DEMO
-              </a>
+              </button>
 
               <div
                 className="flex items-center justify-center gap-2.5 sm:gap-3 mt-2.5 pt-2.5 border-t"
@@ -490,15 +508,19 @@ export default function OfferSection() {
 
               <div className="mt-auto" />
 
-              <a
-                href="https://kiaansoftwaredemo.shop/propertytracker/"
-                target="_blank"
-                rel="noopener noreferrer"
+              <button
+                type="button"
+                onClick={() =>
+                  openDemoModal(
+                    "https://kiaansoftwaredemo.shop/propertytracker/",
+                    "Real Estate Acquisition & Property Tracker"
+                  )
+                }
                 className="c-btn-primary w-full !py-2 !px-3 text-[10.5px] uppercase tracking-wider"
               >
                 <ExternalLink size={13} />
                 VIEW LIVE DEMO
-              </a>
+              </button>
 
               <div
                 className="flex items-center justify-center gap-2.5 sm:gap-3 mt-2.5 pt-2.5 border-t"
@@ -608,15 +630,19 @@ export default function OfferSection() {
 
               <div className="mt-auto" />
 
-              <a
-                href="https://kiaansoftwaredemo.shop/doorloop/login"
-                target="_blank"
-                rel="noopener noreferrer"
+              <button
+                type="button"
+                onClick={() =>
+                  openDemoModal(
+                    "https://kiaansoftwaredemo.shop/doorloop/login",
+                    "Rental & Tenant Management Software"
+                  )
+                }
                 className="c-btn-primary w-full !py-2 !px-3 text-[10.5px] uppercase tracking-wider"
               >
                 <ExternalLink size={13} />
                 VIEW LIVE DEMO
-              </a>
+              </button>
 
               <div
                 className="flex items-center justify-center gap-2.5 sm:gap-3 mt-2.5 pt-2.5 border-t"
@@ -726,15 +752,19 @@ export default function OfferSection() {
 
               <div className="mt-auto" />
 
-              <a
-                href="https://kiaansoftwaredemo.shop/realestatex/login"
-                target="_blank"
-                rel="noopener noreferrer"
+              <button
+                type="button"
+                onClick={() =>
+                  openDemoModal(
+                    "https://kiaansoftwaredemo.shop/realestatex/login",
+                    "Real Estate Business Management Software"
+                  )
+                }
                 className="c-btn-primary w-full !py-2 !px-3 text-[10.5px] uppercase tracking-wider"
               >
                 <ExternalLink size={13} />
                 VIEW LIVE DEMO
-              </a>
+              </button>
 
               <div
                 className="flex items-center justify-center gap-2.5 sm:gap-3 mt-2.5 pt-2.5 border-t"
@@ -868,6 +898,12 @@ export default function OfferSection() {
           </div>
         </div>
       </div>
+      <LiveDemoLeadModal
+        open={demoModal.open}
+        demoUrl={demoModal.url}
+        softwareName={demoModal.name}
+        onClose={() => setDemoModal((prev) => ({ ...prev, open: false }))}
+      />
     </section>
   );
 }
