@@ -186,11 +186,11 @@ export default function EnquirySection() {
             Enquiry &amp; Live Demo
           </div>
           <h2 className="dl-heading mt-3 text-2xl font-extrabold tracking-tight sm:text-3xl">
-            Schedule a Demo or Claim the Launch Offer
+            Request a Property Management Software Free Demo or Pricing Quote
           </h2>
           <p className="dl-secondary mt-2 text-sm">
-            Fill out the form below and our team at {COMPANY.name} will get back
-            to you quickly.
+            Book a guided walkthrough of our online property management platform
+            or claim the launch offer with {COMPANY.name}.
           </p>
         </div>
 

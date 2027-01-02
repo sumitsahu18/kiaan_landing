@@ -1,10 +1,10 @@
 export const COMPANY = {
   name: "Kiaan Technology",
   shortName: "KT",
-  productName: "Human Resource & Attendance Management",
-  tagline: "Biometric Attendance, Live Workforce Monitoring & Automated Payroll Software",
+  productName: "Human Resource Management Software",
+  tagline: "Cloud-Based HRM Software for Biometric Attendance & Automated Payroll",
   description:
-    "Unified HRM and attendance management software connecting biometric hardware devices, live punch monitoring, shift-based employee records, automated payroll cycles, invoices, and employee self-service portals.",
+    "Cloud-based HRM software and human resource management system connecting biometric ADMS/iClock hardware, live attendance monitoring, multi-shift employee records, automated payroll cycles, invoices, and employee self-service portals.",
   logoPath: "/images/top-selling/construction/logo.jpg",
   email: "info@kiaantechnology.com",
   phoneDisplay: "+91 97521 00980",

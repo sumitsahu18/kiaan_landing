@@ -18,7 +18,7 @@ export default function HeroSection() {
       {/* Full-Width Background Image */}
       <img
         src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1400&auto=format&fit=crop"
-        alt="Modern HR team managing employee attendance, shifts, and payroll"
+        alt="Cloud-based HRM software for human resource management, biometric attendance, shifts, and automated payroll"
         className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
       />
 
@@ -51,12 +51,13 @@ export default function HeroSection() {
             </div>
 
             <h1 className="hm-font-display text-3xl sm:text-4xl lg:text-[2.45rem] font-bold leading-[1.03] tracking-tight text-white mb-2">
-              Smart Workforce.
-              <br />
-              <span className="text-indigo-400">Live Attendance</span>
-              <br />
-              &amp; Automated Payroll.
+              HRM &amp; Attendance{" "}
+              <span className="text-indigo-400">Software</span>
             </h1>
+
+            <p className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] text-indigo-300 mb-2">
+              Smart Workforce. Live Attendance &amp; Automated Payroll.
+            </p>
 
             <p className="text-xs sm:text-[13px] leading-snug text-indigo-50/85 max-w-xl mb-3">
               {COMPANY.description}

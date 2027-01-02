@@ -1,9 +1,9 @@
 export const siteConfig = {
   companyName: "Kiaan Technology",
-  productName: "Kiaan Logistics Suite",
-  tagline: "End-to-End Transport, Dispatch, Warehouse & Fleet Operations Platform",
+  productName: "Kiaan Warehouse Management Software",
+  tagline: "Cloud-Based Warehouse Management, Dispatch, Yard & Fleet Platform",
   description:
-    "A unified SaaS logistics operating system engineered by Kiaan Technology to connect load intake, dispatch planning, mobile driver POD, yard & warehouse stock control, accounts, payroll, and customer self-service.",
+    "Cloud-based warehouse management software engineered by Kiaan Technology to connect multi-warehouse bin-level stock control, barcode scanning, pick and pack queues, yard staging, multi-stop dispatch, mobile driver POD, freight invoicing, payroll, and real-time P&L.",
   logoPath: "/images/top-selling/logistics/kiaan-logo.jpg",
   images: {
     warehouseBg: "/images/top-selling/logistics/images/warehouse-bg.jpg",
@@ -18,10 +18,10 @@ export const siteConfig = {
   whatsappNumber: "919752100980",
   location: "Indore, MP, India",
   defaultWhatsAppMessage:
-    "Hello Kiaan Technology, I would like to enquire about your Transport & Logistics Management Software and schedule a demo.",
-  defaultEmailSubject: "Enquiry: Kiaan Logistics Management Software",
+    "Hello Kiaan Technology, I would like to enquire about your Warehouse Management Software (WMS & Logistics Suite) and schedule a free demo.",
+  defaultEmailSubject: "Enquiry: Kiaan Warehouse Management Software",
   defaultEmailBody:
-    "Hello Kiaan Technology Team,\n\nI am interested in learning more about your Transport & Logistics Management Software and would like to request a product demonstration.\n\nRegards,",
+    "Hello Kiaan Technology Team,\n\nI am interested in your Warehouse Management Software (WMS & Logistics Suite) and would like to request a product demonstration and pricing details.\n\nRegards,",
 };
 
 export function buildWhatsAppUrl(customMessage?: string): string {

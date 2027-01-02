@@ -162,10 +162,11 @@ export default function EnquirySection() {
             className="g-font-display text-2xl sm:text-3xl font-bold tracking-tight"
             style={{ color: "var(--g-text-primary)" }}
           >
-            Launch {siteConfig.productName} for Your Gym
+            Request a Gym Management Software Free Demo &amp; Pricing Quote
           </h2>
           <p className="text-sm" style={{ color: "var(--g-text-muted)" }}>
-            Request a live walkthrough, claim the launch offer, or discuss multi-branch setup.
+            Book a live walkthrough of {siteConfig.productName}, claim the launch offer, or
+            discuss multi-branch gym deployment.
           </p>
         </div>
 

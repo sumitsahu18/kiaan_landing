@@ -27,7 +27,7 @@ const dockCapabilities: DockCapability[] = [
   },
   {
     icon: QrCode,
-    title: "UPI QR & Cash POS",
+    title: "UPI QR & Cash Billing",
     subtitle: "Instant front-desk invoices",
   },
   {
@@ -51,7 +51,7 @@ export default function HeroSection() {
       {/* Full-Bleed Cinematic Gym Background Image */}
       <img
         src={siteConfig.images.heroBg}
-        alt="Modern luxury gym floor with dumbbells and barbell rack"
+        alt="Cloud-based gym management software built for modern gyms, fitness clubs, and studios"
         className="absolute inset-0 w-full h-full object-cover object-center scale-[1.01]"
       />
 
@@ -84,16 +84,19 @@ export default function HeroSection() {
             </div>
 
             <h1 className="g-font-display text-2xl sm:text-4xl lg:text-[2.65rem] font-bold tracking-tight text-white leading-[1.08]">
-              Built to Power{" "}
-              <span className="g-ember-text-grad">
-                Modern Gyms &amp;
-              </span>{" "}
-              Fitness Clubs
+              All-in-One{" "}
+              <span className="g-ember-text-grad">Gym Management</span>{" "}
+              Software
             </h1>
 
+            <p className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] text-amber-400">
+              Built to Power Modern Gyms, Fitness Clubs &amp; Studios
+            </p>
+
             <p className="text-xs sm:text-sm text-stone-300 max-w-xl mx-auto lg:mx-0 leading-relaxed">
-              Run member onboarding, tiered workout plans, UPI QR &amp; cash billing, automated
-              renewal reminders, and multi-branch revenue tracking from one dedicated gym platform.
+              Cloud-based gym membership &amp; billing software to manage member onboarding,
+              tiered workout plans, UPI QR &amp; cash payments, automated renewal reminders,
+              and multi-branch revenue tracking from one system.
             </p>
 
             {/* CTAs */}
@@ -103,7 +106,7 @@ export default function HeroSection() {
                 className="g-btn-ember-glow w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm"
               >
                 <Flame className="w-4 h-4 fill-current" />
-                <span>Claim Launch Offer</span>
+                <span>View Pricing &amp; Offer</span>
                 <ArrowRight className="w-4 h-4" />
               </a>
               <a
@@ -112,7 +115,7 @@ export default function HeroSection() {
                 rel="noopener noreferrer"
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl border border-white/25 bg-white/10 hover:bg-white/15 backdrop-blur-md text-white font-bold text-xs sm:text-sm transition-all"
               >
-                <span>Live Demo</span>
+                <span>Free Live Demo</span>
                 <ExternalLink className="w-4 h-4" />
               </a>
             </div>
@@ -127,7 +130,7 @@ export default function HeroSection() {
               <div className="relative h-36 sm:h-40 w-full">
                 <img
                   src={siteConfig.images.workflow}
-                  alt="Kiaan GymOS modern gym front desk"
+                  alt="Gym front desk using Kiaan GymOS membership and billing software"
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#090A0D]/90 via-[#090A0D]/25 to-transparent" />
@@ -140,14 +143,14 @@ export default function HeroSection() {
                 <div className="absolute bottom-3 left-3 right-3 flex items-end justify-between gap-3">
                   <div>
                     <p className="text-[10px] font-bold uppercase tracking-wider text-amber-400">
-                      Front-Desk &amp; Member App
+                      Front-Desk &amp; Admin Panel
                     </p>
                     <p className="g-font-display text-sm sm:text-base font-bold text-white">
-                      Instant UPI QR Check-in &amp; Billing
+                      UPI QR Payments &amp; Front-Desk Billing
                     </p>
                   </div>
                   <span className="px-2.5 py-1 rounded-lg bg-[#FF4D1C] text-white text-[11px] font-bold shrink-0">
-                    POS Ready
+                    Billing Ready
                   </span>
                 </div>
               </div>

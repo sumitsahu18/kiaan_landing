@@ -203,9 +203,9 @@ export function SpecialOfferSection() {
                     Limited Time Launch Offer!
                   </h3>
                   <p className="mt-1 max-w-xl text-xs leading-relaxed text-[#E5E3D6]/85 sm:text-sm">
-                    Own a complete workforce monitoring software +
-                    multi-platform apps + business website at a fraction of the
-                    actual cost.
+                    Own a complete employee monitoring software with Web, PWA
+                    &amp; mobile apps plus a business website at a fraction of
+                    the actual cost.
                   </p>
                   <div className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-[#D4C39B]/35 bg-[#1B251B]/60 px-3 py-1 text-[11px] font-semibold text-[#E8D7A7]">
                     <Clock className="h-3.5 w-3.5 text-[#D4C39B]" />

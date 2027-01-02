@@ -52,7 +52,7 @@ export default function OfferSection() {
                   Special Offer
                 </span>
                 <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.12em] text-emerald-100 text-center lg:text-left">
-                  Complete Loan &amp; Finance Software Package at Just
+                  Affordable Loan Management Software Pricing
                 </p>
               </div>
 

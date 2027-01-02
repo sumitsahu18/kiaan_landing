@@ -38,6 +38,17 @@ const formatSlug = (slug: string): string => {
         'saas-development-company-indore': 'SaaS Development Company in Indore',
         'web-development-company-indore': 'Web Development Company in Indore',
         'software-development-company-india': 'Software Development Company in India',
+        'top-selling': 'Top Selling',
+        'business-crm': 'Business CRM Software',
+        'construction-management': 'Construction Management Software',
+        'employee-monitoring': 'Employee Monitoring Software',
+        'gym-management': 'Gym Management Software',
+        'human-resource-management': 'Human Resource Management Software',
+        'loan-and-finance': 'Loan & Finance Management Software',
+        'logistics-wms': 'Warehouse Management Software',
+        'project-management': 'Project Management Software',
+        'property-management-doorloop': 'Property Management Software',
+        'zealthos-allied-health': 'Medical Billing & Clinical Platform',
         'refund-policy': 'Refund Policy',
         'cancellation-policy': 'Cancellation Policy',
         'privacy': 'Privacy Policy',
@@ -99,7 +110,8 @@ export function Breadcrumbs() {
     // Build the items list for visual render and schema markup
     const nonNavigablePaths = new Set([
         '/global', '/industries', '/compare', '/podcast/embed',
-        '/products/category', '/solutions/fintech', '/solutions/industry', '/tools'
+        '/products/category', '/solutions/fintech', '/solutions/industry', '/tools',
+        '/top-selling'
     ]);
 
     const itemList: Array<Record<string, string | number>> = [
@@ -160,18 +172,29 @@ export function Breadcrumbs() {
             </div>
             
             {/* Dynamic Breadcrumb Schema Markup */}
-            <Script
-                id={`dynamic-breadcrumb-schema-${segments.join('-')}`}
-                type="application/ld+json"
-                strategy="afterInteractive"
-                dangerouslySetInnerHTML={{
-                    __html: JSON.stringify({
-                        "@context": "https://schema.org",
-                        "@type": "BreadcrumbList",
-                        "itemListElement": itemList
-                    })
-                }}
-            />
+            {pathname.replace(/\/$/, '') !== '/top-selling/business-crm'
+                && pathname.replace(/\/$/, '') !== '/top-selling/construction-management'
+                && pathname.replace(/\/$/, '') !== '/top-selling/employee-monitoring'
+                && pathname.replace(/\/$/, '') !== '/top-selling/gym-management'
+                && pathname.replace(/\/$/, '') !== '/top-selling/human-resource-management'
+                && pathname.replace(/\/$/, '') !== '/top-selling/loan-and-finance'
+                && pathname.replace(/\/$/, '') !== '/top-selling/logistics-wms'
+                && pathname.replace(/\/$/, '') !== '/top-selling/project-management'
+                && pathname.replace(/\/$/, '') !== '/top-selling/property-management-doorloop'
+                && pathname.replace(/\/$/, '') !== '/top-selling/zealthos-allied-health' && (
+                <Script
+                    id={`dynamic-breadcrumb-schema-${segments.join('-')}`}
+                    type="application/ld+json"
+                    strategy="afterInteractive"
+                    dangerouslySetInnerHTML={{
+                        __html: JSON.stringify({
+                            "@context": "https://schema.org",
+                            "@type": "BreadcrumbList",
+                            "itemListElement": itemList
+                        })
+                    }}
+                />
+            )}
         </div>
     );
 }

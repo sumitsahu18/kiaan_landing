@@ -184,11 +184,11 @@ export default function EnquirySection() {
             className="c-font-display text-4xl sm:text-5xl lg:text-[54px] leading-none mb-2"
             style={{ color: "var(--c-text-primary)" }}
           >
-            REQUEST A DEMO OR CUSTOM QUOTE
+            REQUEST A FREE DEMO OR PRICING QUOTE
           </h2>
           <p className="text-sm" style={{ color: "var(--c-text-secondary)" }}>
-            Speak directly with {COMPANY.name} in {COMPANY.location} for a live walkthrough,
-            white-label deployment, or custom pricing.
+            Speak directly with {COMPANY.name} in {COMPANY.location} for a construction
+            management software live demo, white-label deployment, or custom pricing.
           </p>
         </div>
 
@@ -205,7 +205,7 @@ export default function EnquirySection() {
           <div className="lg:col-span-5 relative flex flex-col justify-between p-7 sm:p-8 text-white overflow-hidden">
             <img
               src={COMPANY.contactBackdropPath}
-              alt="Construction Architecture"
+              alt="Construction management software demo and custom pricing consultation"
               className="absolute inset-0 w-full h-full object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-br from-[#0b1222]/90 via-[#0f1c38]/85 to-[#0b1222]/94 backdrop-blur-[3px]" />

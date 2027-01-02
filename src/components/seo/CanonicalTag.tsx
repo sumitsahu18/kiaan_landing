@@ -18,6 +18,16 @@ export const CanonicalTag = () => {
         '/resources/saas-development-checklist',
         '/tools/ai-automation-roi-calculator',
         '/tools/software-outsourcing-vendor-scorecard',
+        '/top-selling/business-crm',
+        '/top-selling/construction-management',
+        '/top-selling/employee-monitoring',
+        '/top-selling/gym-management',
+        '/top-selling/human-resource-management',
+        '/top-selling/loan-and-finance',
+        '/top-selling/logistics-wms',
+        '/top-selling/project-management',
+        '/top-selling/property-management-doorloop',
+        '/top-selling/zealthos-allied-health',
         '/webinar',
     ]);
     const hasMetadataCanonical = metadataCanonicalPaths.has(cleanPath)

@@ -22,7 +22,7 @@ export default function FaqSection() {
               </p>
             </div>
             <h2 className="dl-heading mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">
-              Common Questions About the Platform
+              Property Management Software FAQs
             </h2>
           </div>
           <p className="dl-secondary max-w-md text-sm">

@@ -57,7 +57,7 @@ export default function EnquirySection() {
                 className="pm-font-display text-2xl sm:text-3xl font-bold tracking-tight mb-2"
                 style={{ color: "var(--pm-text-primary)" }}
               >
-                Request a Demo &amp; Pricing Quote
+                Request a Project Management Software Free Demo &amp; Pricing Quote
               </h2>
               <p
                 className="text-xs sm:text-sm leading-relaxed"

@@ -137,8 +137,8 @@ export default function SpecialOfferSection() {
                   Limited Time Launch Offer!
                 </h3>
                 <p className="mt-0.5 text-xs sm:text-sm text-slate-300 max-w-xl">
-                  Own a complete logistics software + apps + business website at a fraction of the
-                  actual cost.
+                  Own a complete warehouse management software with dispatch &amp; fleet apps plus
+                  a business website at a fraction of the actual cost.
                 </p>
                 <p className="mt-1.5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#E9C366]">
                   <Clock className="h-3.5 w-3.5 shrink-0" />

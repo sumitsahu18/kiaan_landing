@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type KeyboardEvent, type MouseEvent } from "react";
+import { useState, type KeyboardEvent, type MouseEvent } from "react";
 import { LiveDemoLeadModal } from "@/components/shared/LiveDemoLeadModal";
 import {
   ArrowRight,
@@ -76,7 +76,6 @@ export default function HeroSection({
   onToggleTheme,
 }: HeroSectionProps) {
   const [activeIndex, setActiveIndex] = useState(0);
-  const cardsScrollRef = useRef<HTMLDivElement>(null);
   const [demoModal, setDemoModal] = useState<{
     url: string;
     name: string;
@@ -96,16 +95,6 @@ export default function HeroSection({
     setActiveIndex(
       (prev) => (prev - 1 + warehouseSlides.length) % warehouseSlides.length
     );
-  };
-
-  const scrollCards = (direction: "left" | "right") => {
-    const el = cardsScrollRef.current;
-    if (!el) return;
-    const offset = Math.max(el.clientWidth * 0.75, 300);
-    el.scrollBy({
-      left: direction === "left" ? -offset : offset,
-      behavior: "smooth",
-    });
   };
 
   return (
@@ -172,19 +161,27 @@ export default function HeroSection({
                 className="l-font-display text-[clamp(1.35rem,2.35vw,1.95rem)] font-extrabold leading-[1.08] tracking-tight"
                 style={{ color: "var(--l-text-primary)" }}
               >
-                One Unified Operating System for{" "}
+                All-in-One{" "}
                 <span className="l-gold-text-gradient">
-                  Warehouse, Dispatch, Yard &amp; Finance
+                  Warehouse Management Software
                 </span>
               </h1>
+
+              <p
+                className="mt-1 text-[11.5px] font-bold uppercase tracking-[0.12em]"
+                style={{ color: "var(--l-text-accent-strong)" }}
+              >
+                Unified Operating System for Warehouse, Dispatch, Yard &amp; Finance
+              </p>
 
               <p
                 className="mt-1.5 max-w-2xl text-[12.5px] leading-[1.45] sm:text-[13.5px]"
                 style={{ color: "var(--l-text-secondary)" }}
               >
-                Connect every step of your warehouse &amp; logistics chain—from
-                load intake and multi-stop dispatch to barcode scanning, mobile
-                driver POD, customer tracking, invoicing, and real-time P&amp;L.
+                Cloud-based warehouse inventory &amp; WMS software connecting
+                multi-warehouse bin control, barcode scanning, pick &amp; pack
+                queues, multi-stop dispatch, mobile driver POD, invoicing, and
+                real-time P&amp;L.
               </p>
 
               <ul className="mt-2 grid grid-cols-1 gap-x-3 gap-y-0.5 sm:grid-cols-2 xl:grid-cols-3">
@@ -215,7 +212,7 @@ export default function HeroSection({
                   className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-gradient-to-r from-[#C89223] to-[#E0AD3A] px-4 py-1.5 text-[12.5px] font-extrabold text-[#07090E] shadow transition hover:brightness-105 cursor-pointer"
                 >
                   <Play className="h-3 w-3 fill-current" />
-                  <span>Live Demo</span>
+                  <span>Free Live Demo</span>
                 </button>
 
                 <a
@@ -270,7 +267,7 @@ export default function HeroSection({
                     <img
                       key={slide.src}
                       src={slide.src}
-                      alt={slide.title}
+                      alt={`${slide.title} — ${slide.subtitle}`}
                       className={`absolute inset-0 h-full w-full object-cover transition-all duration-500 ${
                         idx === activeIndex
                           ? "opacity-100 scale-100"
@@ -356,7 +353,7 @@ export default function HeroSection({
                 className="text-[13px] font-semibold sm:text-[14px]"
                 style={{ color: "var(--l-text-secondary)" }}
               >
-                Complete Warehouse &amp; Logistics Software at Just
+                Affordable Warehouse Management Software Pricing
               </p>
               <div className="l-gold-text-gradient text-[clamp(1.4rem,3.4vw,2rem)] font-extrabold leading-none tracking-tight">
                 ₹15,000 – ₹25,000
@@ -383,7 +380,7 @@ export default function HeroSection({
           </div>
         </div>
 
-        {/* CAR RENTAL MANAGEMENT SOFTWARE CARD */}
+        {/* SINGLE FEATURED CARD — CAR RENTAL MANAGEMENT SOFTWARE */}
         <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <div
             className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border p-3 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-[#E0AD3A]/60"
@@ -416,7 +413,7 @@ export default function HeroSection({
                 <div className="relative overflow-hidden">
                   <img
                     src="/images/top-selling/car-rental-dashboard.png"
-                    alt="Car Rental Management Software dashboard overview showing available cars, fleet status, schedule, and payments"
+                    alt="Car Rental Management Software dashboard"
                     loading="lazy"
                     className="h-28 w-full object-cover object-top transition-transform duration-500 group-hover:scale-105 sm:h-32"
                   />
@@ -445,8 +442,9 @@ export default function HeroSection({
                   className="mt-1 line-clamp-2 text-[11px] leading-[1.45]"
                   style={{ color: "var(--l-text-body)" }}
                 >
-                  Self-drive and chauffeur-driven car rental platform with fleet availability
-                  calendar, dynamic pricing, and digital rental agreements.
+                  Self-drive and chauffeur-driven car rental platform with fleet
+                  availability calendar, dynamic pricing, and digital rental
+                  agreements.
                 </p>
               </div>
 
@@ -478,7 +476,7 @@ export default function HeroSection({
                 type="button"
                 onClick={() =>
                   setDemoModal({
-                    url: "http://car-drive.kiaansoftwaredemo.shop",
+                    url: "https://car-drive.kiaansoftwaredemo.shop/login",
                     name: "Car Rental Management Software",
                   })
                 }
@@ -487,29 +485,6 @@ export default function HeroSection({
                 <Play className="h-3 w-3 fill-current" />
                 <span>VIEW LIVE DEMO</span>
               </button>
-
-              <div className="mt-2 flex items-center justify-center gap-3">
-                <a
-                  href="/documents/demo-docs/car-rental-management-software.docx"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider transition hover:opacity-80"
-                  style={{ color: "var(--l-text-accent-strong)" }}
-                >
-                  Overview <ArrowRight className="h-2.5 w-2.5" />
-                </a>
-                <span
-                  className="h-3 w-px"
-                  style={{ backgroundColor: "var(--l-divider-subtle)" }}
-                />
-                <a
-                  href="/demo/"
-                  className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider transition hover:opacity-80"
-                  style={{ color: "var(--l-text-muted)" }}
-                >
-                  How It Works <ArrowRight className="h-2.5 w-2.5" />
-                </a>
-              </div>
             </div>
           </div>
         </div>

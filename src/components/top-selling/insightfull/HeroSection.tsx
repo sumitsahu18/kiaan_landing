@@ -1,18 +1,14 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { LiveDemoLeadModal } from "@/components/shared/LiveDemoLeadModal";
 import {
   ArrowRight,
   Sparkles,
   Activity,
-  ShieldCheck,
   BarChart3,
-  Clock,
   CheckCircle2,
-  ChevronLeft,
-  ChevronRight,
   Play,
   Sun,
   Moon,
@@ -64,21 +60,10 @@ export function HeroSection({
   mounted = false,
   onToggleTheme,
 }: HeroSectionProps) {
-  const cardsScrollRef = useRef<HTMLDivElement>(null);
   const [demoModal, setDemoModal] = useState<{
     url: string;
     name: string;
   } | null>(null);
-
-  const scrollCards = (direction: "left" | "right") => {
-    const el = cardsScrollRef.current;
-    if (!el) return;
-    const offset = Math.max(el.clientWidth * 0.75, 300);
-    el.scrollBy({
-      left: direction === "left" ? -offset : offset,
-      behavior: "smooth",
-    });
-  };
 
   return (
     <section id="if-top" className="relative overflow-x-clip pb-10 sm:pb-12">
@@ -141,16 +126,20 @@ export function HeroSection({
               className="min-w-0 lg:col-span-7"
             >
               <h1 className="text-[clamp(1.35rem,2.35vw,1.95rem)] font-bold leading-[1.08] tracking-tight text-[#292D27]">
-                See Your Workforce Clearly.{" "}
+                All-in-One{" "}
                 <span className="bg-gradient-to-r from-[#354332] via-[#B99A5D] to-[#D4C39B] bg-clip-text text-transparent">
-                  Improve Productivity Intelligently.
+                  Employee Monitoring Software
                 </span>
               </h1>
 
+              <p className="mt-1 text-[11.5px] font-semibold uppercase tracking-[0.12em] text-[#B99A5D]">
+                See Your Workforce Clearly. Improve Productivity Intelligently.
+              </p>
+
               <p className="mt-1.5 max-w-2xl text-[12.5px] leading-[1.45] text-[#77776B] sm:text-[13.5px]">
-                Monitor employee activity, understand workforce performance, and
-                make smarter operational decisions with real-time insights — all
-                from one intelligent platform.
+                Cloud-based workforce monitoring &amp; employee productivity
+                analytics for remote, hybrid, and office teams—tracking live
+                activity, app &amp; website usage, shifts, and real-time reports.
               </p>
 
               <ul className="mt-2 grid grid-cols-1 gap-x-3 gap-y-0.5 sm:grid-cols-2 xl:grid-cols-3">
@@ -177,7 +166,7 @@ export function HeroSection({
                   className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#293729] px-4 py-1.5 text-[12.5px] font-bold text-[#F2F0E5] shadow transition hover:bg-[#354332] cursor-pointer"
                 >
                   <Play className="h-3 w-3 fill-current text-[#D4C39B]" />
-                  <span>Live Demo</span>
+                  <span>Free Live Demo</span>
                 </button>
 
                 <a
@@ -281,7 +270,7 @@ export function HeroSection({
 
             <div className="flex flex-1 flex-col items-center justify-center gap-1 lg:flex-row lg:gap-5">
               <p className="text-[13px] font-semibold text-[#D4C39B] sm:text-[14px]">
-                Complete Employee Monitoring Package at Just
+                Affordable Employee Monitoring Software Pricing
               </p>
               <div className="font-mono text-[clamp(1.4rem,3.4vw,2rem)] font-extrabold leading-none tracking-tight text-[#F2E6C4]">
                 ₹15,000 – ₹25,000

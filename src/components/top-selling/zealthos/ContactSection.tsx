@@ -79,14 +79,15 @@ export function ContactSection() {
               className="mt-3 text-[clamp(1.75rem,3vw,2.45rem)] font-extrabold leading-[1.15] tracking-[-0.025em]"
               style={{ color: "var(--text-main)" }}
             >
-              Ready to modernize your clinic workspace?
+              Request a Medical Billing &amp; Clinical Platform Free Demo
             </h2>
             <p
               className="mt-4 max-w-md text-[15px] leading-[1.68]"
               style={{ color: "var(--text-muted)" }}
             >
-              Connect directly with {BRAND.company} for a walkthrough, custom
-              workflow setup, or data migration guidance.
+              Connect directly with {BRAND.company} for a live walkthrough,
+              pricing quote, custom billing setup, or clinic data migration
+              guidance.
             </p>
 
             <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-1">

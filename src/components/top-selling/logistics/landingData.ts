@@ -57,34 +57,44 @@ export const howItWorksSteps: HowItWorksStep[] = [
 
 export const faqs: FaqItem[] = [
   {
-    question: "Which types of transport businesses can use this platform?",
+    question: "Does this warehouse management software support multi-warehouse stock and barcode scanning?",
     answer:
-      "The platform natively supports Car Carrying, General Freight, and Dangerous Goods. Field labels and operational terminology adapt to your selected niche—such as VIN, Rego, and Stock Number for car carriers, or Pallet Count, Weight, Dimensions, and Zone/Aisle/Bin for general freight.",
+      "Yes. It provides multi-branch warehouse inventory control with Zone/Aisle/Bin tracking, putaway, pick and pack queues, yard and dock staging, barcode and VIN scanning, aisle movement logs, stock alerts, and cycle-count audits.",
   },
   {
-    question: "How does the AI automation maintain accuracy and control?",
+    question: "Which warehouse and transport businesses can use this platform?",
     answer:
-      "Every AI feature—including the AI Load Inbox, Receipt Scan OCR, and Odometer Detection—follows a strict human-in-the-loop workflow. Operators always see confidence indicators and can Review, Confirm, Edit, or Reject AI-extracted results before they become live records.",
+      "The platform natively supports General Freight, Car Carrying, and Dangerous Goods. Field labels and workflows adapt to your operation—such as Pallet Count, Weight, Dimensions, and Zone/Aisle/Bin for freight warehouses, or VIN, Rego, and Stock Number for car carriers.",
   },
   {
-    question: "Can drivers use the system in areas with poor mobile reception?",
+    question: "How does the AI Load Inbox and OCR automation maintain accuracy?",
     answer:
-      "Yes. The mobile-first Driver Portal includes a dedicated Offline Sync Queue so drivers can capture delivery photos, signatures, and status updates in low-signal areas and synchronize them with the central system once back online.",
+      "Every AI feature—including the AI Load Inbox, Receipt Scan OCR, and Odometer Detection—follows a strict human-in-the-loop workflow. Operators see confidence indicators and can Review, Confirm, Edit, or Reject extracted details before they become live records.",
   },
   {
-    question: "How are customer billing and driver/contractor payroll handled?",
+    question: "Can drivers capture Proof of Delivery (POD) offline in low-signal areas?",
     answer:
-      "Customer invoicing and worker pay are intentionally separated. Invoices are generated per customer and go through an Accounts Invoice Review step before sending, while Employee Pay, Contractor Pay, Timesheets, Expenses, GST/PAYG, and Vehicle Costs feed directly into your P&L.",
+      "Yes. The mobile-first Driver Portal includes a dedicated Offline Sync Queue so drivers can capture delivery photos, digital signatures, and stop status updates offline and sync automatically once back online.",
   },
   {
-    question: "Can our customers track their own shipments and download PODs?",
+    question: "How are warehouse billing, freight invoicing, and payroll handled?",
     answer:
-      "Yes. The built-in Customer Portal lets your clients submit load requests, track active deliveries, download Proof of Delivery documents, view invoices and payments, and message dispatch—while strictly isolating their view so they never see other customers or internal financials.",
+      "Customer invoicing and worker pay are cleanly separated. Invoices are generated per customer with an Accounts Invoice Review step, while employee/contractor payroll, timesheets, expenses, GST/PAYG, and vehicle costs feed directly into real-time P&L.",
   },
   {
-    question: "Can Kiaan Technology customize or white-label the platform for our company?",
+    question: "Can customers track shipments and download Proof of Delivery documents?",
     answer:
-      "Yes. The platform includes multi-tenant and white-label capabilities (custom logos, domains, themes, and branded PDF documents), and Kiaan Technology can configure, deploy, and tailor the solution to match your operational workflows.",
+      "Yes. The built-in Customer Portal lets clients submit load requests, track active deliveries, download POD documents, view invoices and payments, and message dispatch—with strict data isolation from other customers and internal financials.",
+  },
+  {
+    question: "Can Kiaan Technology customize or white-label the warehouse management system?",
+    answer:
+      "Yes. The platform includes multi-tenant and white-label capabilities (custom logos, domains, themes, and branded PDF documents), and Kiaan Technology deploys and tailors it to your warehouse and dispatch workflows.",
+  },
+  {
+    question: "What is the warehouse management software pricing and is a free demo available?",
+    answer:
+      "Our Limited Time Launch Offer provides affordable warehouse management software pricing between ₹15,000 and ₹25,000 (regular value ₹50,000+), including complete source code ownership, Web/PWA/Android/iOS apps, a branded business website, and deployment support. Try the free live demo online or request a guided walkthrough.",
   },
 ];
 

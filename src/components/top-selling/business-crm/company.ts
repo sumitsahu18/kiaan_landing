@@ -2,9 +2,9 @@ export const COMPANY = {
   name: "Kiaan Technology",
   shortName: "KT",
   productName: "Business CRM Software",
-  tagline: "Multi-Tenant CRM, Project Management, Finance, HR & Client Portal Suite",
+  tagline: "Cloud-Based Business CRM, Projects, Finance, HR & Client Portal Suite",
   description:
-    "All-in-one multi-tenant business CRM software unifying leads, clients, projects, tasks, proposals, invoices, contracts, store orders, team attendance, support tickets, and client portals.",
+    "Cloud-based, multi-tenant business CRM software for customer relationship management—unifying leads, clients, proposals, estimates, contracts, projects, invoices, store orders, team attendance, support tickets, and client portals.",
   logoPath: "/images/top-selling/construction/logo.jpg",
   email: "info@kiaantechnology.com",
   phoneDisplay: "+91 97521 00980",

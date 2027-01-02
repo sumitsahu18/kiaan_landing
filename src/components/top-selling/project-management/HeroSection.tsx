@@ -18,7 +18,7 @@ export default function HeroSection() {
       {/* Full-Width Background Image */}
       <img
         src="https://images.unsplash.com/photo-1507925921958-8a62f3d1a50d?q=80&w=1400&auto=format&fit=crop"
-        alt="Team organizing project tasks, production jobs, estimates, and timesheets"
+        alt="Cloud-based project management software for task tracking, production jobs, cost estimates, POs, and timesheets"
         className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
       />
 
@@ -51,12 +51,13 @@ export default function HeroSection() {
             </div>
 
             <h1 className="pm-font-display text-3xl sm:text-4xl lg:text-[2.45rem] font-bold leading-[1.03] tracking-tight text-white mb-2">
-              Track Every Job.
-              <br />
-              <span className="text-amber-400">Align Design &amp; Production</span>
-              <br />
-              &amp; Bill Faster.
+              All-in-One Project{" "}
+              <span className="text-amber-400">Management Software</span>
             </h1>
+
+            <p className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] text-amber-300 mb-2">
+              Track Every Job. Align Design &amp; Production &amp; Bill Faster.
+            </p>
 
             <p className="text-xs sm:text-[13px] leading-snug text-amber-50/85 max-w-xl mb-3">
               {COMPANY.description}

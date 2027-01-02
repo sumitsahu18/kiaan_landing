@@ -10,6 +10,10 @@ import {
   MessageCircle,
   Clock,
   Sparkles,
+  Dumbbell,
+  Users,
+  BarChart2,
+  Building2,
   type LucideIcon,
 } from "lucide-react";
 import { siteConfig, getWhatsAppUrl } from "./siteConfig";
@@ -19,6 +23,17 @@ interface Deliverable {
   title: string;
   subtitle: string;
 }
+
+const gymAudiences: Array<{
+  icon: LucideIcon;
+  title: string;
+  subtitle: string;
+}> = [
+  { icon: Dumbbell, title: "Gym Owners & Small Gyms", subtitle: "Simple billing & member rosters" },
+  { icon: Building2, title: "Fitness Centers & Clubs", subtitle: "Recurring plans & instant invoices" },
+  { icon: Users, title: "Fitness Studios", subtitle: "Tiered workout & PT plan tracking" },
+  { icon: BarChart2, title: "Multi-Branch Gym Chains", subtitle: "Multi-tenant SaaS & multi-currency" },
+];
 
 const deliverables: Deliverable[] = [
   {
@@ -82,7 +97,7 @@ export default function SpecialOfferSection() {
                   <span>Special Offer</span>
                 </div>
                 <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.12em] text-stone-200 text-center lg:text-left">
-                  Complete {siteConfig.productName} Package at Just
+                  Affordable Gym Management Software Pricing
                 </p>
               </div>
 
@@ -109,6 +124,37 @@ export default function SpecialOfferSection() {
       </div>
 
       <div className="g-section-container relative z-10 space-y-6">
+        {/* Built For Audience Strip */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          {gymAudiences.map((aud) => {
+            const Icon = aud.icon;
+            return (
+              <div
+                key={aud.title}
+                className="g-deliverable-card px-4 py-3.5 rounded-xl flex items-center gap-3"
+              >
+                <div className="g-deliverable-icon w-9 h-9 rounded-lg flex items-center justify-center shrink-0">
+                  <Icon className="w-4 h-4" />
+                </div>
+                <div className="min-w-0">
+                  <h3
+                    className="text-xs sm:text-[13px] font-bold leading-snug truncate"
+                    style={{ color: "var(--g-text-primary)" }}
+                  >
+                    {aud.title}
+                  </h3>
+                  <p
+                    className="text-[11px] leading-snug truncate"
+                    style={{ color: "var(--g-text-muted)" }}
+                  >
+                    {aud.subtitle}
+                  </p>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
         {/* 2. Compact "What You Will Get?" 6-Tile Strip */}
         <div className="space-y-4">
           <div className="flex items-center justify-center gap-3">

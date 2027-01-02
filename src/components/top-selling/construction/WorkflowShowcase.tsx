@@ -11,7 +11,7 @@ export default function WorkflowShowcase() {
         <div className="lg:col-span-4 relative min-h-[240px] lg:min-h-0 overflow-hidden">
           <img
             src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1200&auto=format&fit=crop"
-            alt="Architectural glass high-rise structure"
+            alt="Construction project tracking, scheduling, and site coordination workflow across commercial projects"
             className="w-full h-full object-cover block"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-[#0b1222]/25 via-[#0b1222]/55 to-[#0b1222]" />
@@ -36,11 +36,13 @@ export default function WorkflowShowcase() {
             </div>
 
             <h2 className="c-font-display text-3xl sm:text-4xl lg:text-[44px] leading-[1] text-white mb-2">
-              FROM PROJECT SETUP TO <span className="text-[#3b82f6]">VERIFIED HANDOVER</span>
+              CONSTRUCTION PROJECT TRACKING FROM{" "}
+              <span className="text-[#3b82f6]">SETUP TO HANDOVER</span>
             </h2>
             <p className="text-slate-400 text-xs sm:text-sm leading-relaxed mb-5 max-w-2xl">
-              A practical, repeatable workflow built around how construction teams plan,
-              track labor, share blueprints, and resolve site issues.
+              An easy-to-use construction project workflow built for contractors, builders,
+              and site engineers to schedule tasks, track workforce attendance, share
+              blueprints, manage purchase orders, and export reports.
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-6">

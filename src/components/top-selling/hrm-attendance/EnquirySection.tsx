@@ -57,7 +57,7 @@ export default function EnquirySection() {
                 className="hm-font-display text-2xl sm:text-3xl font-bold tracking-tight mb-2"
                 style={{ color: "var(--hm-text-primary)" }}
               >
-                Request a Demo &amp; Pricing Quote
+                Request an HRM Software Free Demo &amp; Pricing Quote
               </h2>
               <p
                 className="text-xs sm:text-sm leading-relaxed"

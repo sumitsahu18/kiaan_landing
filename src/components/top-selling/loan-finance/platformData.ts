@@ -145,22 +145,34 @@ export const CORE_FEATURES = [
 export const FAQ_ITEMS = [
   {
     q: "Who is this Loan & Finance Management Software built for?",
-    a: "It is designed for lending organizations, microfinance institutions, NBFCs, employer-backed loan programs, and finance teams that need structured workflows from application to recovery.",
+    a: "It is designed as cloud-based loan management software for NBFCs, microfinance institutions, lending businesses, employer-backed loan programs, and finance teams that need structured workflows from application to recovery.",
   },
   {
-    q: "Does the platform support separate dashboards for different departments?",
-    a: "Yes. It includes dedicated portals for Borrowers/Employees, HR Verification, Credit & Risk Officers, Finance & Treasury, Recovery & Collections, Executive Management, and System Administrators.",
+    q: "Does the platform include loan origination, credit assessment, and disbursement workflows?",
+    a: "Yes. Borrowers submit guided loan applications with net-income calculations, document uploads, and digital signatures. Applications flow through HR verification, credit and risk assessment, approval/decline outcome letters, and finance payout queues.",
+  },
+  {
+    q: "How are EMI tracking, repayments, settlements, and recovery collections handled?",
+    a: "Finance teams run per-company batch processing, repayment reconciliation, settlement capture, and journal write-offs, while Recovery portals monitor overdue accounts, follow-ups, write-off eligibility, and payroll reinstatement controls.",
+  },
+  {
+    q: "Does the software support separate portals for different lending departments?",
+    a: "Yes. It includes 7 role-based portals for Borrowers/Employees, HR Verification, Credit & Risk Officers, Finance & Treasury, Recovery & Collections, Executive Management, and System Administrators.",
   },
   {
     q: "How are loan documents and digital signatures handled?",
-    a: "Applicants can upload supporting documents and sign by drawing, uploading an image, or using a mobile link. The platform generates downloadable PDF statements, final settlement letters, decline letters, and remittance advices.",
+    a: "Applicants can upload supporting documents and sign by drawing, uploading an image, or using a mobile link. The automated PDF engine generates statements, final settlement letters, decline letters, and remittance advices on demand.",
   },
   {
-    q: "Can finance and management teams filter reports by company and date range?",
-    a: "Yes. Reports across HR, Finance, and Management support company-level filtering and date-range selection, including 30/60/90/120+ day age analysis and investor reporting views.",
+    q: "Can finance and management teams view aging reports and investor analytics?",
+    a: "Yes. Reports across HR, Finance, and Management support company-level filtering and date-range selection, including 30/60/90/120+ day age analysis, audit trails, system backups, and Investor Center portfolio charts.",
   },
   {
-    q: "Can this software be customized with our own branding and domain?",
-    a: "Yes. Kiaan Technology deploys the platform with your logo, brand colors, domain, server configuration, and complete source code ownership options.",
+    q: "Can this loan management system be customized with our branding and domain?",
+    a: "Yes. Kiaan Technology deploys the platform with your logo, brand colors, custom domain, server setup, and complete source code ownership options.",
+  },
+  {
+    q: "What is the loan management software pricing and is a free demo available?",
+    a: "Our Limited Time Launch Offer provides affordable loan & finance management software pricing between ₹15,000 and ₹25,000 (regular value ₹50,000+), including complete source code, responsive web app, and branded business website. Explore the free live demo online or request a guided walkthrough.",
   },
 ];

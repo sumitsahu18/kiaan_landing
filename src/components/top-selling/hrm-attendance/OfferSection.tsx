@@ -1,7 +1,5 @@
 "use client";
 
-import { useState } from "react";
-import { LiveDemoLeadModal } from "@/components/shared/LiveDemoLeadModal";
 import {
   Code2,
   Rocket,
@@ -20,7 +18,6 @@ import {
   Wallet,
   FileText,
   UserCheck,
-  ExternalLink,
 } from "lucide-react";
 import { CORE_FEATURES } from "./platformData";
 import { getWhatsAppUrl } from "./company";
@@ -37,8 +34,6 @@ const WHAT_YOU_GET = [
 const FEATURE_ICONS = [Fingerprint, Activity, Users, Wallet, FileText, UserCheck];
 
 export default function OfferSection() {
-  const [demoModalOpen, setDemoModalOpen] = useState(false);
-
   return (
     <section
       id="special-offer"
@@ -57,7 +52,7 @@ export default function OfferSection() {
                   Special Offer
                 </span>
                 <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.12em] text-indigo-100 text-center lg:text-left">
-                  Complete HRM &amp; Attendance Package at Just
+                  Affordable HRM Software Pricing
                 </p>
               </div>
 
@@ -72,123 +67,6 @@ export default function OfferSection() {
                 <span className="inline-flex items-center px-3 py-1 rounded-full bg-indigo-500/25 border border-indigo-400/40 text-indigo-200 text-xs font-bold">
                   Save Up to 70%
                 </span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* SMART WORKFORCE MANAGEMENT SOFTWARE CARD */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="hm-card group relative flex flex-col overflow-hidden">
-            <div
-              className="relative w-full h-32 overflow-hidden border-b bg-[#0a0919]"
-              style={{ borderColor: "var(--hm-border-subtle)" }}
-            >
-              <img
-                src="/images/top-selling/smart-workforce-dashboard.jpg"
-                alt="Smart Workforce Management Software dashboard showing live attendance, clock-ins, leave requests, and hours worked"
-                loading="lazy"
-                className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
-              />
-            </div>
-
-            <div className="flex flex-col flex-1 p-3.5 sm:p-4">
-              <div className="flex items-center justify-between gap-2 mb-2.5">
-                <span
-                  className="inline-flex items-center gap-1.5 text-[9px] sm:text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md border truncate"
-                  style={{
-                    backgroundColor: "var(--hm-accent-soft)",
-                    borderColor: "var(--hm-accent-border)",
-                    color: "var(--hm-accent)",
-                  }}
-                >
-                  HR &amp; Employee
-                </span>
-              </div>
-
-              <div className="flex items-start gap-2.5 mb-2">
-                <div className="hm-icon-box !w-7 !h-7 !rounded-lg shrink-0 mt-0.5">
-                  <Users size={14} />
-                </div>
-                <h3
-                  className="font-sans font-bold text-[13.5px] sm:text-[14px] leading-snug tracking-tight line-clamp-2"
-                  style={{ color: "var(--hm-text-primary)" }}
-                >
-                  Smart Workforce Management Software
-                </h3>
-              </div>
-
-              <p
-                className="text-[11.5px] leading-snug line-clamp-2 mb-2.5"
-                style={{ color: "var(--hm-text-secondary)" }}
-              >
-                Intelligent workforce management platform with GPS geofencing mobile attendance,
-                real-time field staff tracking, roster scheduling, and automated payroll.
-              </p>
-
-              <div className="flex flex-col gap-1 mb-3">
-                <div
-                  className="flex items-center gap-1.5 text-[10.5px] font-medium"
-                  style={{ color: "var(--hm-text-secondary)" }}
-                >
-                  <span
-                    className="w-1.5 h-1.5 rounded-full shrink-0"
-                    style={{ backgroundColor: "var(--hm-accent)" }}
-                  />
-                  <span className="truncate">GPS Geofenced Attendance</span>
-                </div>
-                <div
-                  className="flex items-center gap-1.5 text-[10.5px] font-medium"
-                  style={{ color: "var(--hm-text-secondary)" }}
-                >
-                  <span
-                    className="w-1.5 h-1.5 rounded-full shrink-0"
-                    style={{ backgroundColor: "var(--hm-accent)" }}
-                  />
-                  <span className="truncate">Field Workforce Live Tracking</span>
-                </div>
-              </div>
-
-              <div className="mt-auto" />
-
-              <button
-                type="button"
-                onClick={() => setDemoModalOpen(true)}
-                className="hm-btn-primary w-full !py-2 !px-3 text-[10.5px] uppercase tracking-wider"
-              >
-                <ExternalLink size={12} />
-                VIEW LIVE DEMO
-              </button>
-
-              <div
-                className="flex items-center justify-center gap-2.5 sm:gap-3 mt-2.5 pt-2.5 border-t"
-                style={{ borderColor: "var(--hm-border-subtle)" }}
-              >
-                <a
-                  href="/documents/demo-docs/employee-management-software.docx"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider hover:opacity-80 transition-opacity"
-                  style={{ color: "var(--hm-accent)" }}
-                >
-                  <FileText size={11} />
-                  Overview
-                  <ArrowRight size={10} />
-                </a>
-
-                <div
-                  className="w-px h-3"
-                  style={{ backgroundColor: "var(--hm-border-strong)" }}
-                />
-
-                <a
-                  href="/demo/"
-                  className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider hover:opacity-80 transition-opacity"
-                  style={{ color: "var(--hm-text-muted)" }}
-                >
-                  How It Works
-                  <ArrowRight size={10} />
-                </a>
               </div>
             </div>
           </div>
@@ -312,12 +190,6 @@ export default function OfferSection() {
           </div>
         </div>
       </div>
-      <LiveDemoLeadModal
-        open={demoModalOpen}
-        demoUrl="https://hrms-attendance-location.kiaansoftwaredemo.shop"
-        softwareName="Smart Workforce Management Software"
-        onClose={() => setDemoModalOpen(false)}
-      />
     </section>
   );
 }

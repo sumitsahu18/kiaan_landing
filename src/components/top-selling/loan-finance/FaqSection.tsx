@@ -25,7 +25,7 @@ export default function FaqSection() {
             className="lf-font-display text-2xl sm:text-3xl font-bold tracking-tight"
             style={{ color: "var(--lf-text-primary)" }}
           >
-            Common Questions About Loan &amp; Finance Software
+            Loan &amp; Finance Management Software FAQs
           </h2>
         </div>
 
@@ -37,6 +37,7 @@ export default function FaqSection() {
                 <button
                   type="button"
                   onClick={() => setOpenIndex(isOpen ? null : idx)}
+                  aria-expanded={isOpen}
                   className="w-full flex items-center justify-between gap-4 px-5 py-4 text-left cursor-pointer"
                 >
                   <span

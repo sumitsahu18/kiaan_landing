@@ -12,8 +12,13 @@ import {
   ArrowRight,
   MessageCircle,
   Clock,
+  HardHat,
+  Building2,
+  Briefcase,
+  Compass,
+  Users,
 } from "lucide-react";
-import { getWhatsAppUrl } from "./company";
+import { COMPANY, getWhatsAppUrl } from "./company";
 
 const WHAT_YOU_GET = [
   {
@@ -48,6 +53,34 @@ const WHAT_YOU_GET = [
   },
 ];
 
+const BUILT_FOR_AUDIENCES = [
+  {
+    icon: HardHat,
+    title: "General & Civil Contractors",
+    subtitle: "Control crews, tasks, RFIs & site logs online",
+  },
+  {
+    icon: Building2,
+    title: "Builders & Developers",
+    subtitle: "Manage multiple projects from one dashboard",
+  },
+  {
+    icon: Briefcase,
+    title: "Small Construction Companies",
+    subtitle: "Affordable cloud software built to scale",
+  },
+  {
+    icon: Compass,
+    title: "Site Engineers & Foremen",
+    subtitle: "Mobile blueprints, GPS attendance & daily logs",
+  },
+  {
+    icon: Users,
+    title: "Construction Firms & PMs",
+    subtitle: "Role-based access, approvals & PDF/Excel reports",
+  },
+];
+
 export default function OfferSection() {
   return (
     <section
@@ -75,16 +108,20 @@ export default function OfferSection() {
             <div className="absolute inset-0 blueprint-grid-subtle pointer-events-none" />
             <div
               className="absolute -right-14 -top-14 w-60 h-60 rounded-full blur-3xl opacity-30 pointer-events-none"
-              style={{ background: "radial-gradient(circle, #155dff 0%, transparent 70%)" }}
+              style={{
+                background: "radial-gradient(circle, #155dff 0%, transparent 70%)",
+              }}
             />
             <div
               className="absolute -left-10 -bottom-14 w-52 h-52 rounded-full blur-3xl opacity-20 pointer-events-none"
-              style={{ background: "radial-gradient(circle, #e6b84c 0%, transparent 70%)" }}
+              style={{
+                background: "radial-gradient(circle, #e6b84c 0%, transparent 70%)",
+              }}
             />
 
             <div className="relative z-10">
               <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] text-blue-300 mb-1">
-                Complete Construction Software Package at Just
+                Affordable Construction Management Software Pricing
               </p>
 
               {/* Bold Price Range */}
@@ -96,7 +133,9 @@ export default function OfferSection() {
               <div className="flex flex-wrap items-center justify-center gap-3 mb-2">
                 <span className="text-sm sm:text-base text-slate-300 font-medium">
                   Actual Value:{" "}
-                  <span className="line-through text-slate-400 font-semibold">₹50,000+</span>
+                  <span className="line-through text-slate-400 font-semibold">
+                    ₹50,000+
+                  </span>
                 </span>
                 <span className="inline-flex items-center gap-1.5 px-3.5 py-0.5 rounded-full text-xs font-bold bg-gradient-to-r from-[#155dff] to-[#3b82f6] text-white shadow-md shadow-[#155dff]/30">
                   <Sparkles size={13} />
@@ -105,14 +144,59 @@ export default function OfferSection() {
               </div>
 
               <p className="text-xs sm:text-sm text-slate-300/90 max-w-4xl mx-auto">
-                Full Construction Management SaaS + Mobile-Ready Field Apps + Branded Website
-                with Complete Source Code.
+                Buy All-in-One Construction Management SaaS + Mobile-Ready Field Apps +
+                Branded Website with Complete Source Code.
               </p>
             </div>
           </div>
         </div>
 
-        {/* 2. COMPACT "WHAT YOU WILL GET?" 6-TILE STRIP */}
+        {/* 3. WHO IS IT BUILT FOR? AUDIENCE STRIP */}
+        <div>
+          <div className="flex items-center justify-center gap-3 mb-5">
+            <span
+              className="h-[1px] w-10 sm:w-16"
+              style={{ backgroundColor: "var(--c-border-strong)" }}
+            />
+            <h2
+              className="c-font-display text-2xl sm:text-3xl tracking-wide text-center"
+              style={{ color: "var(--c-text-primary)" }}
+            >
+              BUILT FOR CONTRACTORS, BUILDERS &amp; SITE TEAMS
+            </h2>
+            <span
+              className="h-[1px] w-10 sm:w-16"
+              style={{ backgroundColor: "var(--c-border-strong)" }}
+            />
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+            {BUILT_FOR_AUDIENCES.map(({ icon: Icon, title, subtitle }) => (
+              <div
+                key={title}
+                className="saas-card p-4 text-center flex flex-col items-center justify-start"
+              >
+                <div className="module-icon-box !w-10 !h-10 !rounded-xl mb-2.5">
+                  <Icon size={18} />
+                </div>
+                <h3
+                  className="text-[13px] font-bold leading-snug mb-1"
+                  style={{ color: "var(--c-text-primary)" }}
+                >
+                  {title}
+                </h3>
+                <p
+                  className="text-[11px] leading-snug"
+                  style={{ color: "var(--c-text-muted)" }}
+                >
+                  {subtitle}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* 4. COMPACT "WHAT YOU WILL GET?" 6-TILE STRIP */}
         <div>
           <div className="flex items-center justify-center gap-3 mb-6">
             <span
@@ -157,12 +241,14 @@ export default function OfferSection() {
           </div>
         </div>
 
-        {/* 3. LIMITED TIME LAUNCH OFFER CTA BAR WITH GIFT BOX */}
+        {/* 5. LIMITED TIME LAUNCH OFFER CTA BAR WITH GIFT BOX */}
         <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#0b1222] via-[#155dff] to-[#1d4ed8] text-white px-6 py-6 sm:px-8 sm:py-7 border border-[#3b82f6]/40 shadow-[0_18px_42px_rgba(21,93,255,0.28)]">
           <div className="absolute inset-0 blueprint-grid-subtle opacity-40 pointer-events-none" />
           <div
             className="absolute right-10 -bottom-16 w-64 h-64 rounded-full blur-3xl opacity-30 pointer-events-none"
-            style={{ background: "radial-gradient(circle, #e6b84c 0%, transparent 70%)" }}
+            style={{
+              background: "radial-gradient(circle, #e6b84c 0%, transparent 70%)",
+            }}
           />
 
           <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-5">
@@ -176,8 +262,9 @@ export default function OfferSection() {
                   LIMITED TIME LAUNCH OFFER!
                 </h3>
                 <p className="text-sm text-blue-100/95 max-w-xl leading-snug">
-                  Own the complete Construction Management Software + Web, PWA, Android &amp;
-                  iOS apps + Business Website at a fraction of the actual cost.
+                  Own this all-in-one Construction Management Software with Web, PWA,
+                  Android &amp; iOS apps plus a branded website at a fraction of the
+                  actual cost.
                 </p>
                 <div className="inline-flex items-center gap-1.5 mt-2 text-xs font-bold text-[#fde68a]">
                   <Clock size={13} />

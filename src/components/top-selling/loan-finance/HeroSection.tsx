@@ -18,7 +18,7 @@ export default function HeroSection() {
       {/* Full-Width Fintech Background Image */}
       <img
         src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?q=80&w=1400&auto=format&fit=crop"
-        alt="Loan and finance management dashboard analytics and digital lending operations"
+        alt="Cloud-based loan and finance management software for NBFCs, microfinance, and digital lending"
         className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
       />
 
@@ -51,12 +51,13 @@ export default function HeroSection() {
             </div>
 
             <h1 className="lf-font-display text-3xl sm:text-4xl lg:text-[2.45rem] font-bold leading-[1.03] tracking-tight text-white mb-2">
-              Power Every Loan.
-              <br />
-              <span className="text-emerald-400">Control Every Repayment</span>
-              <br />
-              &amp; Portfolio.
+              Loan &amp; Finance{" "}
+              <span className="text-emerald-400">Management Software</span>
             </h1>
+
+            <p className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] text-emerald-300 mb-2">
+              Power Every Loan. Control Every Repayment &amp; Portfolio.
+            </p>
 
             <p className="text-xs sm:text-[13px] leading-snug text-emerald-50/85 max-w-xl mb-3">
               {COMPANY.description}
@@ -73,7 +74,7 @@ export default function HeroSection() {
                 Live Demo <ArrowRight size={14} />
               </a>
               <a href="#special-offer" className="lf-btn-outline !px-5 !py-2 text-[13px]">
-                View Special Offer
+                View Pricing &amp; Offer
               </a>
             </div>
 

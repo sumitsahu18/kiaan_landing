@@ -25,7 +25,7 @@ export default function FaqSection() {
             className="hm-font-display text-2xl sm:text-3xl font-bold tracking-tight"
             style={{ color: "var(--hm-text-primary)" }}
           >
-            Common Questions About HRM &amp; Attendance Software
+            HRM Software &amp; Attendance FAQs
           </h2>
         </div>
 

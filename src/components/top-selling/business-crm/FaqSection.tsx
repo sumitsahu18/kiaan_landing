@@ -25,7 +25,7 @@ export default function FaqSection() {
             className="cm-font-display text-2xl sm:text-3xl font-bold tracking-tight"
             style={{ color: "var(--cm-text-primary)" }}
           >
-            Common Questions About Business CRM Software
+            Business CRM Software FAQs
           </h2>
         </div>
 
